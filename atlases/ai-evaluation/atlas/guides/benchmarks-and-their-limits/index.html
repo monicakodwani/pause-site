@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchmarks and Their Limits — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="What a benchmark actually fixes, the ways its numbers decay — contamination, saturation, configuration sensitivity — and when it is still exactly the right tool."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/guides/benchmarks-and-their-limits/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Benchmarks and Their Limits — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="What a benchmark actually fixes, the ways its numbers decay — contamination, saturation, configuration sensitivity — and when it is still exactly the right tool."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/guides/benchmarks-and-their-limits/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Benchmarks and Their Limits — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="What a benchmark actually fixes, the ways its numbers decay — contamination, saturation, configuration sensitivity — and when it is still exactly the right tool."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/" aria-current="page"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <p class="kicker">Guide 04</p> <h1>Benchmarks and Their Limits</h1> <p class="summary">What a benchmark actually fixes, the ways its numbers decay — contamination, saturation, configuration sensitivity — and when it is still exactly the right tool.</p> <div class="guide-meta-line"> <span class="badge badge-status-draft" title="An early draft. Structure is in place; content and sources are incomplete."> Draft </span> <span>Outline</span> <span>2 min read</span> <span>
+Last reviewed July 31, 2026  by Monica Kodwani </span> <button type="button" class="theme-toggle" id="print-guide" aria-label="Print this guide">
+Print
+</button> </div> <script type="module">document.getElementById("print-guide")?.addEventListener("click",()=>window.print());</script> <p class="key-terms"> <span class="badge badge-maturity">benchmark</span><span class="badge badge-maturity">contamination</span><span class="badge badge-maturity">saturation</span><span class="badge badge-maturity">leaderboard</span> </p> </header> <aside class="draft-notice"><p><strong>Outline · Draft.
+</strong> This entry is part of the Atlas’s Version 0 structure and is still being written. Its claims have not yet been independently checked against primary sources and may change on review. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <div class="guide-layout" style="margin-top: 1.5rem;"> <article class="guide-prose"> <p><em>This guide is a structured outline. Each section states what it will argue
+and the evidence it needs; full prose is in progress.</em></p>
+<h2 id="what-a-benchmark-fixes">What a benchmark fixes</h2>
+<p>A benchmark holds three things constant — an item set, a task format, and a
+scoring rule — so that everything else can vary and still be compared. This
+section will argue that this fixing is both the source of a benchmark’s
+power (comparability, repeatability, cheapness) and the exact boundary of
+what its numbers mean. Needed: a worked example tracing one published score
+back to its items, prompt, and scoring rule.</p>
+<h2 id="contamination">Contamination</h2>
+<p>When test items leak into training corpora, the instrument silently starts
+measuring memorization. This section will cover leakage routes, detection
+approaches (n-gram overlap, membership inference), and the design responses
+— private splits, rotating item sets. Needed: verified figures from the
+contamination-detection literature.</p>
+<h2 id="saturation">Saturation</h2>
+<p>Once frontier systems cluster near the ceiling, remaining gaps reflect
+label errors and chance more than capability. This section will explain why
+saturation retires an instrument’s comparative value even though the number
+is still produced, and why “make it harder” resets the clock without fixing
+validity. Needed: verified saturation histories for named benchmarks.</p>
+<h2 id="sensitivity-to-configuration">Sensitivity to configuration</h2>
+<p>Scores move with prompt phrasing, answer order, few-shot choices, and
+decoding settings — often without any of these being reported. This section
+will argue that an unreported configuration makes a score unreproducible in
+principle. Needed: verified sensitivity studies quantifying these effects.</p>
+<h2 id="what-leaderboards-optimize">What leaderboards optimize</h2>
+<p>Leaderboards convert instruments into targets. This section will treat
+leaderboard overfitting as a predictable institutional effect rather than
+misconduct, including judge-based leaderboards inheriting judge biases.
+Needed: documented cases with sources.</p>
+<h2 id="when-benchmarks-are-the-right-tool">When benchmarks are the right tool</h2>
+<p>The closing section will defend benchmarks against their own mythology:
+for model comparison under matched conditions, regression testing, and
+tracking field-wide progress, a well-maintained benchmark remains the best
+instrument available — provided its results are spent on claims at the
+model level, in its construct’s territory, away from its ceiling.</p>   <hr> <h2 id="related-entries">Related Atlas entries</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/methods/benchmark-based-evaluation/">Benchmark-based evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/benchmark-contamination/">Benchmark contamination</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/benchmark-saturation/">Benchmark saturation</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/mmlu/">MMLU</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/livebench/">LiveBench</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/swe-bench/">SWE-bench</a></li></ul>  </article> <nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol><li class="depth-2"><a href="#what-a-benchmark-fixes">What a benchmark fixes</a></li><li class="depth-2"><a href="#contamination">Contamination</a></li><li class="depth-2"><a href="#saturation">Saturation</a></li><li class="depth-2"><a href="#sensitivity-to-configuration">Sensitivity to configuration</a></li><li class="depth-2"><a href="#what-leaderboards-optimize">What leaderboards optimize</a></li><li class="depth-2"><a href="#when-benchmarks-are-the-right-tool">When benchmarks are the right tool</a></li></ol></nav> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

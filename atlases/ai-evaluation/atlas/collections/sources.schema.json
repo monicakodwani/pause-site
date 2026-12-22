@@ -1,0 +1,111 @@
+{
+  "$ref": "#/definitions/sources",
+  "definitions": {
+    "sources": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "organization": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "peer-reviewed-article",
+            "preprint",
+            "standard",
+            "regulation",
+            "government-report",
+            "technical-report",
+            "benchmark-paper",
+            "repository",
+            "documentation",
+            "nonprofit-report",
+            "company-publication",
+            "secondary-analysis"
+          ]
+        },
+        "peer_review_status": {
+          "type": "string",
+          "enum": [
+            "peer-reviewed",
+            "not-peer-reviewed",
+            "unknown"
+          ],
+          "default": "unknown"
+        },
+        "publication": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "related_entries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source_type",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

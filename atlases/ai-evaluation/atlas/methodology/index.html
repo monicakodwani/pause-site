@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Methodology — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="How the AI Evaluation Atlas selects entries, assigns evidence classes and maturity, evaluates sources, represents disagreement, and handles corrections."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/methodology/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Methodology — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="How the AI Evaluation Atlas selects entries, assigns evidence classes and maturity, evaluates sources, represents disagreement, and handles corrections."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/methodology/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Methodology — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="How the AI Evaluation Atlas selects entries, assigns evidence classes and maturity, evaluates sources, represents disagreement, and handles corrections."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/" aria-current="page"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <p class="kicker">How the Atlas works</p> <h1>Methodology</h1> <p class="summary">
+What qualifies for inclusion, how entries are categorized, how sources
+      are weighed, and why the Atlas refuses to collapse evidence into a
+      single score. <span class="version-label">Version 0.4</span> </p> </header> <aside class="why-matters" aria-label="Why this matters"> <p class="kicker">Why this matters</p> <p>
+A reference work that classifies other people's evidence owes readers
+      its own rules. This page is the Atlas holding itself to the standard
+      it applies — how entries qualify, how classes are assigned, and how to
+      challenge a call. For the spirit behind the rules, see the
+<a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">editorial philosophy</a>.
+</p> </aside> <div class="guide-layout" style="margin-top: 1.5rem;"> <article class="guide-prose"> <h2 id="inclusion">Inclusion scope</h2> <p>The Atlas includes:</p> <ul> <li>evaluation methods;</li> <li>benchmarks and suites;</li> <li>evaluation infrastructures and harnesses;</li> <li>human-evaluation methods;</li> <li>automated evaluators, including AI judges;</li> <li>red-team and safety-testing methods;</li> <li>standards and governance frameworks;</li> <li>observatories and monitoring systems;</li> <li>audits and assurance approaches;</li> <li>documentation artifacts such as model and system cards;</li> <li>research concepts relevant to evaluation validity.</li> </ul> <p>
+Inclusion is not endorsement. An entry appears because the practice is
+        consequential in how AI systems are evaluated — including practices
+        the evidence suggests are weak.
+</p> <h2 id="categorization">How entries are categorized</h2> <p>
+Every entry is classified along the controlled vocabularies defined in
+        the <a href="/atlases/ai-evaluation/atlas/taxonomy/">taxonomy</a>: entry type,
+        evaluation level, lifecycle stage, purpose, evaluator, environment,
+        scoring mechanism, and claimed construct. An entry can hold several
+        values on most dimensions; the first listed is treated as primary.
+        These vocabularies are versioned with the site so that
+        reclassification is visible in the change history.
+</p> <h2 id="evidence-classes">How evidence classes are assigned</h2> <p>
+Each entry receives exactly one of five evidence classes describing
+        how formalized and adopted the practice is. The classes are not a
+        quality ranking: a formal standard may still be underspecified, and an
+        experimental method may be technically strong.
+</p> <ul> <li> <strong>Formal standard or legal requirement.</strong> Codified in a published standard, regulation, or binding legal requirement. Formal status does not guarantee that methods or thresholds are fully specified. </li><li> <strong>Widely adopted industry practice.</strong> Routinely used by major developers or deployers, but not codified as a formal standard. Adoption may reflect convenience as much as validity. </li><li> <strong>Research-community convention.</strong> An accepted default in the research literature, such as held-out test sets or execution-based code scoring. Conventions can persist despite known weaknesses. </li><li> <strong>Emerging or experimental method.</strong> Actively developed and used in early or exploratory settings. May be technically strong while still lacking broad adoption or validation. </li><li> <strong>Proposed but not widely validated.</strong> Articulated in the literature or policy discussion but with little adoption or validation evidence to date. </li> </ul> <p>
+Assignment follows the strongest defensible reading of the evidence:
+        “formal standard or legal requirement” requires a published standard
+        or binding rule; “widely adopted industry practice” requires adoption
+        evidence beyond a handful of organizations; anything supported mainly
+        by proposals or early studies stays in the emerging or proposed
+        classes. Where a practice genuinely spans classes, the entry is
+        assigned the class that best describes its dominant use, and the
+        overlap is discussed in the entry text.
+</p> <h2 id="maturity">How maturity is assigned</h2> <ul> <li> <strong>Established.</strong> Long-standing and stable in its community of use. </li><li> <strong>Common but contested.</strong> Widely used while its validity or interpretation is actively disputed. </li><li> <strong>Emerging.</strong> Gaining adoption; methods and norms still forming. </li><li> <strong>Experimental.</strong> Early-stage; used mainly in research settings. </li><li> <strong>Draft entry.</strong> This Atlas entry itself is still being drafted and reviewed. </li> </ul> <p>
+Maturity is about the practice; the evidence class is about its
+        formal and institutional standing. “Common but contested” is a
+        deliberate category: much of AI evaluation is exactly that.
+</p> <h2 id="sources">How sources are evaluated</h2> <p>In support of any claim, the Atlas prefers, in order:</p> <ol> <li>the original peer-reviewed paper;</li> <li>the official standard or regulation;</li> <li>official technical documentation;</li> <li>the original benchmark repository;</li> <li>official government or institutional reports;</li> <li>well-supported preprints;</li> <li>secondary analyses.</li> </ol> <p>
+Company technical reports are clearly labeled as such and treated as a
+        separate evidence class from peer-reviewed work. Commercial marketing
+        pages are not used as primary evidence for broad claims. Every source
+        record carries its own verification status, peer-review status, and
+        source type; see any entry’s Sources section.
+</p> <h2 id="disagreement">How disagreements are represented</h2> <p>
+Where the literature disagrees — on the validity of AI judges, on what
+        red-team findings imply about risk, on whether a benchmark measures
+        its named construct — entries state the disagreement rather than
+        resolving it. The “What it does not establish” section exists partly
+        for this: it records the claims that remain contested even when a
+        method is widely used.
+</p> <h2 id="statuses">Entry status</h2> <p>Each entry carries a source-verification status:</p> <ul> <li> <strong>Verified.</strong> Key claims are supported by checked primary sources. </li><li> <strong>Partially verified.</strong> Some claims are supported by checked sources; others still need verification. </li><li> <strong>Needs source verification.</strong> Drafted from working research material; primary sources not yet independently checked. </li><li> <strong>Draft.</strong> An early draft. Structure is in place; content and sources are incomplete. </li> </ul> <p>And a content status:</p> <ul> <li> <strong>Complete.</strong> </li><li> <strong>Substantive draft.</strong> </li><li> <strong>Outline.</strong> </li><li> <strong>Stub.</strong> </li> </ul> <p>
+Every entry records a created date, a last-reviewed date, a reviewer,
+        and a source status. Honest incompleteness is preferred to polished
+        fabrication: a stub with accurate metadata is more useful than a
+        confident paragraph without sources.
+</p> <h2 id="no-single-score">Why there is no single score</h2> <p>
+The Atlas does not compute a trust score, a quality grade, or a
+        composite ranking for entries. Evidence about reliability, validity,
+        reproducibility, and adoption answers different questions; collapsing
+        them into one number would repeat the exact mistake the Atlas
+        documents in AI evaluation itself — treating an aggregate as a
+        measurement without establishing what it measures.
+</p> <h2 id="corrections">Corrections</h2> <p>
+Corrections, source suggestions, and disputes are welcome via the
+<a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">issue tracker</a>. A correction that survives
+        review updates the entry and its last-reviewed date; material changes
+        are noted in the <a href="/atlases/ai-evaluation/atlas/changelog/">changelog</a>.
+</p> </article> <nav class="toc" aria-label="Table of contents"> <h2>Contents</h2> <ol> <li><a href="#inclusion">Inclusion scope</a></li> <li><a href="#categorization">Categorization</a></li> <li><a href="#evidence-classes">Evidence classes</a></li> <li><a href="#maturity">Maturity</a></li> <li><a href="#sources">Source hierarchy</a></li> <li><a href="#disagreement">Disagreement</a></li> <li><a href="#statuses">Statuses</a></li> <li><a href="#no-single-score">No single score</a></li> <li><a href="#corrections">Corrections</a></li> </ol> </nav> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

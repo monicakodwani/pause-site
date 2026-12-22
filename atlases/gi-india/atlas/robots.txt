@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atpause.org/atlases/gi-india/atlas/sitemap-index.xml

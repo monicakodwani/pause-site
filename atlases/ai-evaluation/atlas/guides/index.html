@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guides — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="Editorial guides to AI evaluation: what counts as evaluation, why evaluation is measurement, benchmark limits, AI judges, red teaming, agents, and assurance."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/guides/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Guides — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="Editorial guides to AI evaluation: what counts as evaluation, why evaluation is measurement, benchmark limits, AI judges, red teaming, agents, and assurance."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/guides/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Guides — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="Editorial guides to AI evaluation: what counts as evaluation, why evaluation is measurement, benchmark limits, AI judges, red teaming, agents, and assurance."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/" aria-current="page"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <p class="kicker">Editorial</p> <h1>Guides</h1> <p class="summary">
+Longer-form explanations of the ideas the Atlas is built on. Guides are
+      written to be read start to finish; entries are written to be looked up.
+      Early guides carry visible draft status until their content and sources
+      are complete.
+</p> </header> <aside class="why-matters" aria-label="Why this matters"> <p class="kicker">Why this matters</p> <p>
+The reference entries tell you what each instrument is; the guides
+      teach the reasoning that connects them — how to think about
+      measurement, judges, red teams, and assurance rather than just look
+      them up.
+</p> </aside> <ul class="card-grid as-list" style="margin-top: 2rem;"> <li class="entry-card guide-card"> <p class="type-line"> <span>Guide 01</span> <span> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/what-counts-as-ai-evaluation/">What Counts as AI Evaluation?</a> </h2> <p class="summary">AI evaluation is no longer adequately described as running a model on a benchmark and reporting accuracy. This guide maps what the term now covers — and why the right method depends on the claim being made.</p> <div class="card-foot"> <span> Complete ·  5 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 02</span> <span> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/evaluation-is-measurement/">Evaluation Is Measurement</a> </h2> <p class="summary">A score is not automatically a measurement. This guide applies the basic machinery of measurement science — constructs, reliability, validity, uncertainty — to AI evaluation, and ends with a checklist for evaluating any evaluation.</p> <div class="card-foot"> <span> Complete ·  5 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 03</span> <span> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/reading-an-ai-evaluation-report/">Reading an AI Evaluation Report</a> </h2> <p class="summary">A working method for critiquing an evaluation paper, leaderboard claim, or system card — ten things to check, in order, ending with a printable checklist.</p> <div class="card-foot"> <span> Complete ·  5 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 04</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/benchmarks-and-their-limits/">Benchmarks and Their Limits</a> </h2> <p class="summary">What a benchmark actually fixes, the ways its numbers decay — contamination, saturation, configuration sensitivity — and when it is still exactly the right tool.</p> <div class="card-foot"> <span> Outline ·  2 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 05</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/human-judgment-and-disagreement/">Human Judgment and Disagreement</a> </h2> <p class="summary">Human evaluation is the reference standard for contested qualities — yet its own reliability is rarely measured. On disagreement as data, rater populations, and what adequate reporting looks like.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 06</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/ai-as-a-judge/">When Is AI-as-a-Judge Appropriate?</a> </h2> <p class="summary">AI judges made evaluation scale — and imported a new class of systematic bias. Where judge-based scoring is defensible, where it breaks, and how to draw an acceptable-use boundary.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 07</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/constitutions-and-model-specifications/">Constitutions and Model Specifications</a> </h2> <p class="summary">Written behavior specifications have become central governance artifacts — simultaneously training signal, evaluation target, and public commitment. What spec-adherence results can and cannot establish.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 08</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/red-teaming-versus-risk-estimation/">Red Teaming Versus Risk Estimation</a> </h2> <p class="summary">Red teaming proves failures exist; risk estimation asks how likely and how costly they are. Confusing the two is one of the field&#39;s most consequential category errors.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 09</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/evaluating-agents-and-tool-use/">Evaluating Agents and Tool Use</a> </h2> <p class="summary">Agents act over many steps, call tools, and hold permissions — and inherited single-turn evaluation habits break on every one of those properties.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 10</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/from-model-scores-to-system-assurance/">From Model Scores to System Assurance</a> </h2> <p class="summary">The road from a benchmark number to a justified deployment decision runs through system evaluation, documentation, and a structured assurance argument. Most claims skip the road.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 11</span> <span> <span class="badge badge-status-draft">Draft in progress</span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/evaluation-after-deployment/">Evaluation After Deployment</a> </h2> <p class="summary">Release-time evidence decays. On monitoring, drift, sampled review, incidents, and observatories — the evaluation that starts when the system ships.</p> <div class="card-foot"> <span> Outline ·  1 min read
+</span> </div> </li><li class="entry-card guide-card"> <p class="type-line"> <span>Guide 12</span> <span> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> </span> </p> <h2 style="font-family:var(--serif); font-size:1.3rem;"> <a href="/atlases/ai-evaluation/atlas/guides/how-governments-evaluate-ai/">How Governments Evaluate AI</a> </h2> <p class="summary">Governments everywhere now run AI evaluation machinery — but the same technical activities serve four different institutional functions: binding mandates, pre-launch gates, published methodology, and forced transparency. This guide maps the patterns and what each one&#39;s evidence can support.</p> <div class="card-foot"> <span> Substantive draft ·  7 min read
+</span> </div> </li> </ul>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

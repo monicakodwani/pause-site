@@ -1,0 +1,494 @@
+{
+  "$ref": "#/definitions/benchmarks",
+  "definitions": {
+    "benchmarks": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "entry_type": {
+          "type": "string",
+          "enum": [
+            "method",
+            "benchmark",
+            "infrastructure",
+            "standard",
+            "institution",
+            "observatory",
+            "documentation",
+            "concept"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "partially-verified",
+            "needs-verification",
+            "draft"
+          ]
+        },
+        "content_status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "substantive-draft",
+            "outline",
+            "stub"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string"
+        },
+        "why_it_matters": {
+          "type": "string"
+        },
+        "claimed_constructs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "capability",
+              "accuracy",
+              "reasoning",
+              "factuality",
+              "reliability",
+              "calibration",
+              "robustness",
+              "safety",
+              "security",
+              "privacy",
+              "fairness",
+              "harmful-content",
+              "misuse",
+              "alignment",
+              "human-oversight",
+              "social-impact",
+              "compliance",
+              "transparency"
+            ]
+          },
+          "default": []
+        },
+        "evaluation_levels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "data",
+              "model",
+              "prompt-configuration",
+              "output",
+              "interaction",
+              "task",
+              "agent-trajectory",
+              "tool-call",
+              "application",
+              "workflow",
+              "organization",
+              "societal-impact"
+            ]
+          },
+          "default": []
+        },
+        "lifecycle_stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "design",
+              "data-preparation",
+              "training",
+              "pre-deployment",
+              "release",
+              "deployment",
+              "monitoring",
+              "incident-response",
+              "retirement"
+            ]
+          },
+          "default": []
+        },
+        "purposes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "scientific-understanding",
+              "model-comparison",
+              "product-selection",
+              "release-decision",
+              "risk-discovery",
+              "safety-assurance",
+              "mitigation-testing",
+              "regulatory-compliance",
+              "procurement",
+              "certification",
+              "public-accountability",
+              "post-deployment-oversight"
+            ]
+          },
+          "default": []
+        },
+        "evaluator_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "model-developer",
+              "application-developer",
+              "independent-researcher",
+              "external-evaluator",
+              "regulator",
+              "auditor",
+              "domain-expert",
+              "affected-stakeholder",
+              "end-user",
+              "crowd-worker",
+              "ai-judge",
+              "human-ai-team"
+            ]
+          },
+          "default": []
+        },
+        "evaluator_filters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "human",
+              "expert",
+              "crowd",
+              "ai-judge",
+              "automated-verifier",
+              "mixed-human-ai",
+              "auditor",
+              "regulator"
+            ]
+          },
+          "default": []
+        },
+        "environments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "public-benchmark",
+              "private-benchmark",
+              "laboratory",
+              "sandbox",
+              "simulation",
+              "staged-deployment",
+              "real-world-deployment",
+              "retrospective-audit",
+              "continuous-monitoring"
+            ]
+          },
+          "default": []
+        },
+        "scoring_mechanisms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "exact-match",
+              "execution-based",
+              "reference-based-metric",
+              "reference-free-metric",
+              "human-rating",
+              "expert-adjudication",
+              "ai-judge",
+              "reward-model",
+              "policy-rule-checking",
+              "formal-constraint-checking",
+              "observed-outcome"
+            ]
+          },
+          "default": []
+        },
+        "evidence_class": {
+          "type": "string",
+          "enum": [
+            "formal-standard",
+            "industry-practice",
+            "research-convention",
+            "emerging",
+            "proposed"
+          ]
+        },
+        "maturity": {
+          "type": "string",
+          "enum": [
+            "established",
+            "common-contested",
+            "emerging",
+            "experimental",
+            "draft"
+          ]
+        },
+        "human_involvement": {
+          "type": "string",
+          "enum": [
+            "none",
+            "in-the-loop",
+            "on-the-loop",
+            "human-led"
+          ]
+        },
+        "access_model": {
+          "type": "string",
+          "enum": [
+            "fully-open",
+            "partially-open",
+            "api-only",
+            "confidential-external",
+            "regulator-only",
+            "internal",
+            "third-party-controlled"
+          ]
+        },
+        "organization": {
+          "type": "string"
+        },
+        "benchmark_family": {
+          "type": "string"
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "appropriate_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "inappropriate_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "evidence_produced": {
+          "type": "string"
+        },
+        "combine_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "misconception": {
+                "type": "string"
+              },
+              "reality": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "misconception",
+              "reality"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "questions_to_ask": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "debates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string"
+              },
+              "positions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "view": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "view"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "question",
+              "positions"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "reliability_evidence": {
+          "type": "string"
+        },
+        "validity_evidence": {
+          "type": "string"
+        },
+        "reproducibility_notes": {
+          "type": "string"
+        },
+        "adoption_evidence": {
+          "type": "string"
+        },
+        "known_failure_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "related_entries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "related_guides": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "primary_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "secondary_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "source_status": {
+          "type": "string"
+        },
+        "created": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "last_reviewed": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "entry_type",
+        "status",
+        "content_status",
+        "summary",
+        "evidence_class",
+        "maturity",
+        "created",
+        "last_reviewed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

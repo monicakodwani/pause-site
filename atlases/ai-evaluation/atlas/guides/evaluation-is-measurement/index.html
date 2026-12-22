@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evaluation Is Measurement — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="A score is not automatically a measurement. This guide applies the basic machinery of measurement science — constructs, reliability, validity, uncertainty — to AI evaluation, and ends with a checklist for evaluating any evaluation."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/guides/evaluation-is-measurement/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Evaluation Is Measurement — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="A score is not automatically a measurement. This guide applies the basic machinery of measurement science — constructs, reliability, validity, uncertainty — to AI evaluation, and ends with a checklist for evaluating any evaluation."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/guides/evaluation-is-measurement/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Evaluation Is Measurement — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="A score is not automatically a measurement. This guide applies the basic machinery of measurement science — constructs, reliability, validity, uncertainty — to AI evaluation, and ends with a checklist for evaluating any evaluation."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/" aria-current="page"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <p class="kicker">Guide 02</p> <h1>Evaluation Is Measurement</h1> <p class="summary">A score is not automatically a measurement. This guide applies the basic machinery of measurement science — constructs, reliability, validity, uncertainty — to AI evaluation, and ends with a checklist for evaluating any evaluation.</p> <div class="guide-meta-line"> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> <span>Complete</span> <span>5 min read</span> <span>
+Last reviewed July 31, 2026  by Monica Kodwani </span> <button type="button" class="theme-toggle" id="print-guide" aria-label="Print this guide">
+Print
+</button> </div> <script type="module">document.getElementById("print-guide")?.addEventListener("click",()=>window.print());</script> <p class="key-terms"> <span class="badge badge-maturity">construct</span><span class="badge badge-maturity">operationalization</span><span class="badge badge-maturity">reliability</span><span class="badge badge-maturity">validity</span><span class="badge badge-maturity">uncertainty</span> </p> </header> <aside class="draft-notice"><p><strong>Complete · Needs source verification.
+</strong> Its claims have not yet been independently checked against primary sources and may change on review. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <div class="guide-layout" style="margin-top: 1.5rem;"> <article class="guide-prose"> <p>AI evaluation produces numbers in industrial quantities. Whether it
+produces <em>measurements</em> is a different question — and most of the field’s
+overstated claims begin exactly at the point where that difference is
+ignored.</p>
+<h2 id="a-score-is-not-automatically-a-measurement">A score is not automatically a measurement</h2>
+<p>Four things are routinely collapsed into one:</p>
+<ul>
+<li><strong>The numerical result</strong> — “87.4”.</li>
+<li><strong>The instrument</strong> — the dataset, task format, prompts, and scoring rule
+that produced it.</li>
+<li><strong>The construct</strong> — the underlying property the number is taken to
+indicate: “reasoning,” “safety,” “helpfulness.”</li>
+<li><strong>The inference</strong> — the claim someone then makes: <em>this model reasons
+better</em>, <em>this system is safe to ship</em>.</li>
+</ul>
+<p>A score becomes a measurement only when the instrument has a known,
+defensible relationship to the construct, and the inference stays within
+what that relationship supports. Absent that, a score is just a fact about
+the instrument: this model produced these outputs on these items under
+these settings, and the scoring rule returned this value. That fact can be
+useful. It is not, by itself, evidence about anything beyond itself.</p>
+<h2 id="constructs-and-operationalization">Constructs and operationalization</h2>
+<p>Words like <em>safety</em>, <em>reliability</em>, <em>fairness</em>, <em>alignment</em>, <em>usefulness</em>,
+and <em>reasoning</em> name constructs — properties nobody can observe directly.
+To measure one you must operationalize it: decide what observable behavior
+will count as evidence of it, and build an instrument that elicits and
+scores that behavior.</p>
+<p>Every operationalization is a choice, and every choice loses something. A
+multiple-choice item set operationalizes “knowledge” as answer selection.
+A preference vote operationalizes “quality” as whatever raters happen to
+prefer. A refusal test operationalizes “safety” as declining scripted
+requests. None of these is wrong — but each measures its
+operationalization, not the word attached to it. The recurring failure
+mode of AI evaluation is that the instrument’s name does the arguing: a
+dataset called a “reasoning benchmark” is treated as measuring reasoning
+because that is what it is called.</p>
+<h2 id="reliability">Reliability</h2>
+<p>Reliability asks: if we measured again, would we get the same answer?
+“Again” has many dimensions, each a real source of variance in AI
+evaluation:</p>
+<ul>
+<li><strong>Repeated runs</strong> of a stochastic system, where single-run results can
+flatter substantially;</li>
+<li><strong>Prompt sensitivity</strong> — paraphrases, formatting, answer ordering, and
+few-shot example choice can all move scores;</li>
+<li><strong>Random seeds</strong> and sampling settings;</li>
+<li><strong>Model-version drift</strong>, especially behind stable API names;</li>
+<li><strong>Scorer variation</strong>, when the scorer is an AI judge with its own biases;</li>
+<li><strong>Human-rater disagreement</strong>, which is pervasive and often unreported;</li>
+<li><strong>Environment variation</strong> in agent evaluations, where run-to-run
+variance is notoriously high;</li>
+<li><strong>Rank stability</strong> — whether the <em>ordering</em> of systems survives all of
+the above, which is what leaderboard claims actually depend on.</li>
+</ul>
+<p>Large-scale reviews of benchmark practice summarized in the working
+reports find that only a small minority of evaluations report uncertainty
+or statistical tests at all. An unreliable measurement cannot support a
+strong claim — no matter how well designed the instrument is otherwise.</p>
+<h2 id="validity">Validity</h2>
+<p>Reliability is about consistency; validity is about truth. The classical
+families all apply:</p>
+<ul>
+<li><strong>Construct validity</strong>: does the instrument measure the construct it
+names? This is the field’s central unsolved problem — construct claims
+are usually asserted, rarely established.</li>
+<li><strong>Content validity</strong>: does the item set cover the construct’s territory,
+or only its easily scored corner?</li>
+<li><strong>Criterion validity</strong>: do scores agree with an independent standard —
+expert judgment, ground-truth outcomes?</li>
+<li><strong>Ecological validity</strong>: do test conditions resemble deployment
+conditions — real users, real stakes, real inputs?</li>
+<li><strong>External validity</strong>: do results generalize beyond the tested
+population of items, users, and settings?</li>
+</ul>
+<p>A crucial property of validity: it attaches to <em>inferences</em>, not
+instruments. The same benchmark can be valid for “model A outperforms
+model B at this task format” and invalid for “model A is ready for
+clinical use.” Asking “is this benchmark valid?” is incomplete; the
+answerable question is “valid <em>for what claim</em>?”</p>
+<h2 id="common-sources-of-invalid-claims">Common sources of invalid claims</h2>
+<p>The recurring mechanisms by which plausible-looking results support false
+conclusions:</p>
+<ul>
+<li><strong>Benchmark contamination</strong> — test items present in training data, so
+the score measures memorization;</li>
+<li><strong>Benchmark saturation</strong> — scores at the ceiling, where remaining
+differences are noise and label error;</li>
+<li><strong>Answer-order effects</strong> in multiple-choice and pairwise formats;</li>
+<li><strong>Prompt formatting</strong> artifacts that move scores independent of ability;</li>
+<li><strong>Few-shot example selection</strong> tuned, deliberately or not, to the test;</li>
+<li><strong>Judge bias</strong> — position, verbosity, and self-preference effects in
+AI-scored evaluations;</li>
+<li><strong>Leaderboard overfitting</strong> — optimizing to the instrument until it
+stops measuring anything but itself;</li>
+<li><strong>Benchmark–deployment mismatch</strong> — clean single-turn items standing in
+for messy interactive use;</li>
+<li><strong>Model-to-system transfer</strong> — quoting model-level scores as evidence
+about an application whose scaffolding reshapes behavior.</li>
+</ul>
+<h2 id="uncertainty">Uncertainty</h2>
+<p>Treating evaluation as measurement means reporting how much the numbers
+could be wrong. In practice, strong evaluation reporting includes:
+confidence intervals or standard errors on scores; repeated trials for
+stochastic systems, with variance shown; sensitivity analysis across
+prompts and configurations; subgroup analysis where performance is likely
+to be uneven; exact versioning of models, prompts, and scoring code; and
+disclosure of exclusions and failed tests, so the published result is not
+a survivor of silent selection.</p>
+<p>None of this is exotic — it is the ordinary machinery of empirical
+science. Its near-absence from AI evaluation reporting is a fixable
+choice, and the few reports that include it demonstrate that.</p>
+<h2 id="evaluating-the-evaluation">Evaluating the evaluation</h2>
+<p>The checklist. For any evaluation result you are asked to trust:</p>
+<ol>
+<li><strong>What is the claimed construct?</strong></li>
+<li><strong>What exactly is the instrument</strong> — items, prompts, settings, scoring
+rule?</li>
+<li><strong>Who or what performs the scoring</strong>, and with what known biases?</li>
+<li><strong>What are the main sources of variance</strong>, and were they measured?</li>
+<li><strong>Is there evidence of reliability</strong> — repetition, agreement, stability?</li>
+<li><strong>Is there evidence of validity</strong> — for this construct, at this level,
+under these conditions?</li>
+<li><strong>What decision is the result being used to support?</strong></li>
+<li><strong>Does the evidence justify that decision?</strong></li>
+</ol>
+<p>Most evaluation results fail somewhere between questions 6 and 8 — not
+because the numbers are fabricated, but because a real measurement of one
+thing is being spent as evidence of another. The discipline of asking is
+what the word <em>measurement</em> adds.</p>  <hr> <h2 id="source-notes">Source notes</h2> <p>This guide synthesizes the measurement-science strand of two working research reports on the AI evaluation landscape, which draw on the measurement-validity literature (the Jacobs and Wallach line of work), statistical critiques of evaluation reporting, and large-scale reviews of benchmark practice. Specific figures are avoided pending source verification; the qualitative findings stated here are those the reports support. See the Methodology page for source handling.</p>   <hr> <h2 id="related-entries">Related Atlas entries</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/concepts/construct-validity/">Construct validity</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/reliability/">Reliability (of evaluations)</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/benchmark-contamination/">Benchmark contamination</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/benchmark-saturation/">Benchmark saturation</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/evaluation-reproducibility/">Evaluation reproducibility</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/ai-judge-bias/">AI-judge bias</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/benchmark-based-evaluation/">Benchmark-based evaluation</a></li></ul>  </article> <nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol><li class="depth-2"><a href="#a-score-is-not-automatically-a-measurement">A score is not automatically a measurement</a></li><li class="depth-2"><a href="#constructs-and-operationalization">Constructs and operationalization</a></li><li class="depth-2"><a href="#reliability">Reliability</a></li><li class="depth-2"><a href="#validity">Validity</a></li><li class="depth-2"><a href="#common-sources-of-invalid-claims">Common sources of invalid claims</a></li><li class="depth-2"><a href="#uncertainty">Uncertainty</a></li><li class="depth-2"><a href="#evaluating-the-evaluation">Evaluating the evaluation</a></li></ol></nav> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

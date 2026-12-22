@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model cards — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="A structured disclosure genre for trained models — intended use, evaluation results, performance across relevant groups, limitations, and evaluation context — introduced by Mitchell et al. (2019, per working reports). A model card reports evaluations; it is not itself an evaluation."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/documentation/model-cards/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Model cards — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="A structured disclosure genre for trained models — intended use, evaluation results, performance across relevant groups, limitations, and evaluation context — introduced by Mitchell et al. (2019, per working reports). A model card reports evaluations; it is not itself an evaluation."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/documentation/model-cards/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Model cards — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="A structured disclosure genre for trained models — intended use, evaluation results, performance across relevant groups, limitations, and evaluation context — introduced by Mitchell et al. (2019, per working reports). A model card reports evaluations; it is not itself an evaluation."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <div class="badges"> <span class="badge badge-type" title="A structured disclosure genre, such as model cards or system cards."> Documentation artifact </span> <span class="badge badge-evidence" title="Routinely used by major developers or deployers, but not codified as a formal standard. Adoption may reflect convenience as much as validity."> <span class="badge-kind">Evidence:</span> Widely adopted industry practice </span> <span class="badge badge-maturity" title="Widely used while its validity or interpretation is actively disputed."> Common but contested </span> <span class="badge badge-status-partially-verified" title="Some claims are supported by checked sources; others still need verification."> Partially verified </span> </div> <h1>Model cards</h1> <p class="review-line">Also known as: Model card, Model reporting</p> <p class="summary">A structured disclosure genre for trained models — intended use, evaluation results, performance across relevant groups, limitations, and evaluation context — introduced by Mitchell et al. (2019, per working reports). A model card reports evaluations; it is not itself an evaluation.</p> <p class="review-line">
+Last reviewed December 13, 2026  by Monica Kodwani · Created July 31, 2026 </p> </header> <aside class="draft-notice"><p><strong>Outline · Partially verified.
+</strong> This entry is part of the Atlas’s Version 0 structure and is still being written. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <aside class="why-matters" aria-label="Why this matters"> <p class="kicker">Why this matters</p> <p>Model cards made &quot;what did you test, and for whom&quot; a routine question at model release, and they remain the default vehicle through which evaluation results reach downstream developers and the public. Their limit is equally important — a card is evidence about what a developer chose to disclose, not independent evidence that the disclosed results are sound or complete.</p> </aside><div class="entry-body"> <div class="entry-main"> <section aria-labelledby="what-it-is"> <h2 id="what-it-is"><span class="sec-no">§1</span>What it is</h2> <p>A model card is a document released alongside a model that states what the model is for, how it was evaluated, how it performed for different groups and conditions, and what its known limitations are. The genre formalized the expectation that a released model should carry a record of its testing, without formalizing what that testing must contain or how fully it must be reported.</p> <div class="guide-prose"> <p>Model cards are the founding genre of AI evaluation documentation: the
+working reports credit Mitchell et al. (2019) with formalizing the idea
+that a released model should carry a structured record of its intended
+use, evaluation results, subgroup performance, and limitations. Nearly
+every later documentation genre — system cards, data cards, transparency
+reports — descends from this template.</p>
+<h3 id="a-disclosure-genre-not-an-evaluation">A disclosure genre, not an evaluation</h3>
+<p>The category error the Atlas most needs to flag here is treating the card
+as the evidence. A model card is a developer-authored summary of
+evaluations the reader cannot usually inspect. The reports’ formulation is
+precise: documentation is evidence about what a provider chose to
+disclose, not independent proof of the reported property. The card’s value
+is real — it creates an accountable public record and a baseline for
+later comparison — but it sits one step removed from the evaluations it
+describes.</p>
+<h3 id="what-cards-typically-omit">What cards typically omit</h3>
+<p>Per the working reports, published cards usually name the evaluations run
+and give headline results, while omitting most of what independent
+reproduction would need — exact prompts, decoding settings, judge-model
+identities, scoring code, uncertainty estimates, excluded results, and
+subgroup breakdowns. The practical reading rule follows directly. Treat a
+model card as a map of what the developer says was tested. Anything the
+card is silent on should be assumed untested or undisclosed, and nothing
+in the card should be assumed reproducible until the materials to
+reproduce it are published.</p> </div> </section> <section class="misconceptions" aria-labelledby="misconceptions"><h2 id="misconceptions"><span class="sec-no">§2</span>
+Common misconceptions
+</h2><div class="misconception-grid"><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">A model card is evidence the model was evaluated well.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">A card is evidence the developer published selected results. The evaluations behind it may be strong or weak; the card format itself verifies nothing.</p></div><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">A complete-looking card means a transparent model.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">Cards routinely omit the details reproduction would need — prompts, settings, uncertainty, subgroup results, failed evaluations — while remaining polished and complete in appearance.</p></div></div></section> <section class="evidence-boundaries" aria-labelledby="evidence-boundaries-h"> <h2 id="evidence-boundaries-h"> <span class="sec-no">§3</span>Evidence boundaries
+</h2> <p>
+Every evaluation approach produces a particular kind of evidence.
+          This section states what that evidence is, which claims it can and
+          cannot carry, and when it should be combined with other methods.
+</p> <div class="eb-block eb-produces"> <h3>What evidence it produces</h3> <p>Structured public disclosure about a model — evidence of what its developer chose to state about intended use, evaluation, and limitations. Disclosure, not verification.</p> </div> <div class="eb-block eb-justified appropriate-claims"> <h3>Claims it can support</h3> <ul class="claim-list"> <li>The developer disclosed these evaluations, these results, and these limitations for this model at release time.</li><li>The card states an intended use and known limitations that downstream deployers can be held to having been told about.</li><li>Differences between what a card disclosed and what later surfaced are evidence about the developer&#39;s disclosure practice.</li> </ul> </div> <div class="claim-boundary eb-block"> <h3>Claims it cannot support</h3> <ul class="claim-list"> <li>That the existence of a model card is evidence the model was adequately evaluated — a card records what was disclosed, not whether the underlying evaluation was sound or sufficient.</li><li>That results reported in a card are independently reproducible — reports find cards rarely disclose the prompts, settings, and scoring code reproduction would require.</li><li>That a card&#39;s subgroup or limitation sections are complete — omissions are not detectable from the card itself.</li><li>That comparing scores across two developers&#39; cards compares the models — evaluation conditions behind the numbers are usually neither disclosed nor matched.</li> </ul> </div> <div class="eb-block eb-combine"> <h3>When to combine it with other methods</h3> <ul class="claim-list"> <li>Independent evaluation that reproduces at least the card&#39;s key claims.</li><li>Version comparison across releases, since silent changes are themselves informative.</li><li>The primary sources the card summarizes, where they are published.</li> </ul> </div> </section> <section aria-labelledby="strengths"> <h2 id="strengths"> <span class="sec-no">§4</span>Strengths
+</h2> <ul class="claim-list"> <li>Established a shared structure for release-time disclosure — intended use, evaluation context, subgroup performance, limitations — where none existed before.</li><li>Makes gaps visible — a card that omits subgroup results or limitations is itself informative to a careful reader.</li><li>Cheap to produce relative to the evaluations it summarizes, so the genre spread without requiring new evaluation capacity.</li><li>Gives downstream developers a starting point for judging whether a model was tested for anything resembling their use case.</li> </ul> </section> <section aria-labelledby="limitations"> <h2 id="limitations"> <span class="sec-no">§5</span>Limitations and failure modes
+</h2> <ul class="claim-list"> <li>Authored by the model developer, with no independent verification of the reported results in the typical case.</li><li>Selective by construction — working reports find documentation typically discloses which evaluations were run and headline results, but rarely full prompts, decoding settings, judge identities, scoring code, statistical uncertainty, excluded results, or subgroup breakdowns.</li><li>Content varies widely between cards, so the presence of a card guarantees little about what it contains.</li><li>Point estimates dominate — reports note many model cards publish scores without uncertainty.</li><li>Static in practice — cards are often not updated as the model, its fine-tunes, or its deployment context change.</li> </ul>  <h3>Known failure modes</h3> <ul class="claim-list"> <li>Selective disclosure, where favorable results are reported and unfavorable or ambiguous ones omitted without any indication.</li><li>Card drift, where the card describes an earlier model version than the one actually served.</li><li>Marketing capture, where the card is written from communications priorities rather than evaluation records.</li> </ul>  </section>  <section aria-labelledby="evidence-quality"> <h2 id="evidence-quality"> <span class="sec-no">§6</span>Evidence quality
+</h2> <p>
+The Atlas reports evidence in categories rather than collapsing it
+          into a single score.
+</p> <div class="evidence-grid"> <div class="cell"> <h3>Reliability evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Validity evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Reproducibility</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Adoption evidence</h3> <p>Working reports describe model cards as common among major model releases, with content and reproducibility varying widely. Adoption of the genre is well supported; consistency of its contents is not.</p> </div> <div class="cell"> <h3>Source status</h3> <p>Reviewed 2026-12-13. The attribution and the genre&#39;s stated contents (intended use, evaluation procedures, and benchmarked performance across demographic and intersectional groups) are checked against the introducing paper&#39;s arXiv abstract. The characterization of typical disclosure gaps in published cards still rests on working research reports, not on a systematic sample.</p> </div> </div> </section> <section aria-labelledby="related"> <h2 id="related"> <span class="sec-no">§7</span>Related entries
+</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/documentation/evaluation-reporting-schemas/">Evaluation reporting schemas</a></li><li><a href="/atlases/ai-evaluation/atlas/documentation/system-cards/">System cards</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/standards-and-assurance/">Standards and assurance</a></li><li><a href="/atlases/ai-evaluation/atlas/standards/impact-assessment/">Impact assessment</a></li><li><a href="/atlases/ai-evaluation/atlas/observatories/foundation-model-transparency-index/">Foundation Model Transparency Index</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/evaluation-reproducibility/">Evaluation reproducibility</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/benchmark-based-evaluation/">Benchmark-based evaluation</a></li></ul>  <h3>Related guides</h3> <ul class="related-list"> <li> <a href="/atlases/ai-evaluation/atlas/guides/what-counts-as-ai-evaluation/"> What Counts as AI Evaluation? </a> </li><li> <a href="/atlases/ai-evaluation/atlas/guides/from-model-scores-to-system-assurance/"> From Model Scores to System Assurance </a> </li> </ul>  </section> <section aria-labelledby="sources"> <h2 id="sources"><span class="sec-no">§8</span>Sources</h2>  <h3>Primary sources</h3> <ul class="source-list"><li><p class="src-title"><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model Reporting</a></p><p class="src-meta">Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, Timnit Gebru · 2019 · Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* 2019) · Peer-reviewed article · Peer-reviewed · <a href="https://doi.org/10.1145/3287560.3287596">doi:10.1145/3287560.3287596</a></p><p class="src-meta">Verified — The paper introducing model cards as a standardized documentation framework. Title, authors, venue, DOI, and arXiv identifier checked against the ACM and arXiv records.</p></li></ul>  </section> <section class="questions-to-ask" aria-labelledby="questions-to-ask"> <h2 id="questions-to-ask"> <span class="sec-no">§9</span>
+Questions to ask
+</h2> <p class="qta-preface">
+Whenever this appears in a paper, product claim, or policy document,
+    these are the questions worth asking:
+</p> <ol class="qta-list"> <li>What is conspicuously absent — subgroups, uncertainty, failed tests, exact configurations?</li><li>Can any claim in the card be independently reproduced from what is published?</li><li>Has the card been updated since release, and is its version history visible?</li><li>Who is the card&#39;s audience, and what incentives shaped the text?</li> </ol> </section> </div> <aside class="entry-aside" aria-labelledby="entry-classification"> <h2 id="entry-classification">Classification</h2> <dl> <div> <dt>Claimed constructs</dt> <dd>Transparency</dd> </div><div> <dt>Evaluation level</dt> <dd>Model</dd> </div><div> <dt>Lifecycle stage</dt> <dd>Release</dd> </div><div> <dt>Purposes</dt> <dd>Public accountability · Product selection</dd> </div><div> <dt>Evaluator</dt> <dd>Model developer</dd> </div><div> <dt>Human involvement</dt> <dd>Human-led</dd> </div> </dl> </aside> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

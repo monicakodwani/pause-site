@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchmark contamination — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="Benchmark test items, or close variants of them, appearing in a model's training corpus — so a score partly measures memorization of the test rather than the ability the test was built to measure."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/concepts/benchmark-contamination/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Benchmark contamination — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="Benchmark test items, or close variants of them, appearing in a model's training corpus — so a score partly measures memorization of the test rather than the ability the test was built to measure."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/concepts/benchmark-contamination/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Benchmark contamination — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="Benchmark test items, or close variants of them, appearing in a model's training corpus — so a score partly measures memorization of the test rather than the ability the test was built to measure."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <div class="badges"> <span class="badge badge-type" title="An idea from measurement or evaluation science that affects how evaluation results should be interpreted."> Research concept </span> <span class="badge badge-evidence" title="An accepted default in the research literature, such as held-out test sets or execution-based code scoring. Conventions can persist despite known weaknesses."> <span class="badge-kind">Evidence:</span> Research-community convention </span> <span class="badge badge-maturity" title="Widely used while its validity or interpretation is actively disputed."> Common but contested </span> <span class="badge badge-status-partially-verified" title="Some claims are supported by checked sources; others still need verification."> Partially verified </span> </div> <h1>Benchmark contamination</h1> <p class="review-line">Also known as: Data contamination, Test-set leakage</p> <p class="summary">Benchmark test items, or close variants of them, appearing in a model&#39;s training corpus — so a score partly measures memorization of the test rather than the ability the test was built to measure.</p> <p class="review-line">
+Last reviewed December 13, 2026  by Monica Kodwani · Created July 31, 2026 </p> </header> <aside class="draft-notice"><p><strong>Outline · Partially verified.
+</strong> This entry is part of the Atlas’s Version 0 structure and is still being written. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <aside class="why-matters" aria-label="Why this matters"> <p class="kicker">Why this matters</p> <p>Contamination breaks the basic logic of held-out testing. A contaminated score is evidence of exposure, not capability, and because foundation models train on web-scale corpora, any public benchmark is exposed by default over time. Working reports treat contamination as a first-order problem for interpreting older public benchmarks and a standing reason to discount frontier comparisons made on them.</p> </aside><div class="entry-body"> <div class="entry-main"> <section aria-labelledby="what-it-is"> <h2 id="what-it-is"><span class="sec-no">§1</span>What it is</h2> <p>Contamination is the presence of evaluation material in training data. Direct contamination means the test items themselves, or near-duplicates, were trained on. Indirect contamination includes published solutions, discussions, tutorials, and synthetic derivatives of benchmark items. Benchmark-targeted fine-tuning is a related problem that inflates scores even when no exact item appears in training data.</p> <div class="guide-prose"> <p>Contamination is what happens when the instrument becomes part of the
+training signal. Held-out testing assumes the test population is unseen;
+web-scale pretraining quietly violates that assumption for any benchmark
+whose items, solutions, or discussions are public. The result is a score
+whose meaning has changed while its name has not.</p>
+<h3 id="scale-of-the-problem-as-reported">Scale of the problem, as reported</h3>
+<p>One contamination analysis using exact-match search against large web
+corpora reports 27.7 percent of sampled MMLU entries and 32.6 percent of
+ARC-Challenge entries as “dirty” against a corpus with a 2022 cutoff, and
+reports that newer benchmarks are gradually becoming contaminated in more
+recent crawls. The method detects exact string overlap only, so it says
+nothing about paraphrased exposure. Separately, the co-creator of one
+coding benchmark reports that every frontier model it tested could
+reproduce reference fixes or problem details for some tasks.</p>
+<h3 id="detection-and-design-responses">Detection and design responses</h3>
+<p>Detection splits by access. With training data in hand, exact and
+fuzzy n-gram overlap search is possible. Without it — the closed-model
+case — evaluators fall back on black-box evidence such as membership
+inference, completion-likelihood probes, perturbation sensitivity, and
+canary strings, which the reports characterize as partial signals rather
+than definitive diagnoses. Design responses aim at prevention instead:
+private or gated test splits, rotating and time-stamped item pools (the
+“live benchmark” pattern), delayed item release, and canaried items. These
+are research-community conventions; no body mandates contamination checks,
+and the reports note that per-benchmark checks remain rare even in frontier
+model releases.</p> </div> </section> <section class="misconceptions" aria-labelledby="misconceptions"><h2 id="misconceptions"><span class="sec-no">§2</span>
+Common misconceptions
+</h2><div class="misconception-grid"><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">Contamination only matters when exact test items appear in training data.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">Paraphrases, published solutions, tutorials, and derivative datasets also inflate scores — and exact-match detection misses all of them.</p></div><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">A benchmark checked clean at release stays clean.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">Contamination is time-dependent. Public items enter web crawls after publication, so exposure grows with every training-data refresh, and a one-time check certifies only the past.</p></div></div></section> <section class="evidence-boundaries" aria-labelledby="evidence-boundaries-h"> <h2 id="evidence-boundaries-h"> <span class="sec-no">§3</span>Evidence boundaries
+</h2> <p>
+Every evaluation approach produces a particular kind of evidence.
+          This section states what that evidence is, which claims it can and
+          cannot carry, and when it should be combined with other methods.
+</p>  <div class="eb-block eb-justified appropriate-claims"> <h3>Claims it can support</h3> <ul class="claim-list"> <li>Detected overlap between this benchmark and this training corpus means the affected scores should be discounted as capability evidence.</li><li>This public benchmark&#39;s items circulate in web-scale corpora, so scores on it carry an exposure risk that grows with time.</li><li>Frontier comparisons should prefer contamination-resistant instruments (rotating, time-stamped, or private item pools) over aged public sets.</li> </ul> </div> <div class="claim-boundary eb-block"> <h3>Claims it cannot support</h3> <ul class="claim-list"> <li>That absence of detected overlap proves a benchmark is clean — detection methods are partial, and closed corpora cannot be searched.</li><li>That a contamination finding for one model or corpus transfers to other models trained on other data.</li><li>That a benchmark shown clean at release stays clean — items enter web crawls after publication.</li> </ul> </div>  </section> <section aria-labelledby="strengths"> <h2 id="strengths"> <span class="sec-no">§4</span>Strengths
+</h2> <ul class="claim-list"> <li>Explains score inflation on public benchmarks without requiring any claim about a model&#39;s abilities.</li><li>Detection methods exist at two levels — corpus-side search (n-gram overlap against training data) and model-side black-box probes (membership inference, completion likelihood, perturbation sensitivity, canary strings).</li><li>Has driven concrete design responses, so the concept is actionable, not only diagnostic.</li> </ul> </section> <section aria-labelledby="limitations"> <h2 id="limitations"> <span class="sec-no">§5</span>Limitations and failure modes
+</h2> <ul class="claim-list"> <li>Detection is imperfect and method-dependent; different probes can give conflicting signals on the same model-benchmark pair.</li><li>Corpus-side search is impossible for closed models whose training data are undisclosed, which is precisely where the stakes are highest.</li><li>No standard threshold exists for how much overlap invalidates a score, and routine per-benchmark contamination checks remain rare even at the frontier.</li> </ul>  <h3>Known failure modes</h3> <ul class="claim-list"> <li>Silent inflation, where memorized items raise scores without any observable difference in the reported number.</li><li>Indirect leakage through solution write-ups and derivative datasets that exact-match detection misses.</li><li>Contamination checks run once at benchmark release and never repeated as corpora grow.</li> </ul>  </section>  <section aria-labelledby="evidence-quality"> <h2 id="evidence-quality"> <span class="sec-no">§6</span>Evidence quality
+</h2> <p>
+The Atlas reports evidence in categories rather than collapsing it
+          into a single score.
+</p> <div class="evidence-grid"> <div class="cell"> <h3>Reliability evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Validity evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Reproducibility</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Adoption evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Source status</h3> <p>Reviewed 2026-12-13. The dirty-rate figures are now traced to their source and checked against its full text; they match the earlier hedged description (roughly a quarter of MMLU, roughly a third of ARC-Challenge). The coding-benchmark finding is a developer&#39;s own analysis. Statements about how rarely contamination checks are run, and the characterization of detection methods as partial signals, still rest on working research reports.</p> </div> </div> </section> <section aria-labelledby="related"> <h2 id="related"> <span class="sec-no">§7</span>Related entries
+</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/methods/benchmark-based-evaluation/">Benchmark-based evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/benchmark-saturation/">Benchmark saturation</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/construct-validity/">Construct validity</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/evaluation-reproducibility/">Evaluation reproducibility</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/mmlu/">MMLU</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/humaneval/">HumanEval</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/livebench/">LiveBench</a></li></ul>  <h3>Related guides</h3> <ul class="related-list"> <li> <a href="/atlases/ai-evaluation/atlas/guides/benchmarks-and-their-limits/"> Benchmarks and Their Limits </a> </li> </ul>  </section> <section aria-labelledby="sources"> <h2 id="sources"><span class="sec-no">§8</span>Sources</h2>  <h3>Primary sources</h3> <ul class="source-list"><li><p class="src-title"><a href="https://arxiv.org/abs/2506.12229">Infini-gram mini: Exact n-gram Search at the Internet Scale with FM-Index</a></p><p class="src-meta">Hao Xu, Jiacheng Liu, Yejin Choi, Noah A. Smith, Hannaneh Hajishirzi · 2025 · arXiv:2506.12229 · Preprint · Peer-review status unknown</p><p class="src-meta">Verified — Checked against the arXiv HTML full text (v5). Using exact-match search over large web corpora, the authors classify benchmark entries as clean, suspicious, or dirty. Against one 2022-cutoff corpus they report 27.70% dirty entries for MMLU, 16.20% for MMLU-Pro, 32.6% for ARC-Challenge, and 32.3% for ARC-Easy, and they report that newer benchmarks are gradually becoming contaminated in recent crawls. The method detects exact string overlap only. A search result lists the paper at a 2025 peer-reviewed venue; that listing was not fetched, so peer-review status is left unknown.</p></li></ul>  <h3>Secondary sources</h3> <ul class="source-list"><li><p class="src-title"><a href="https://arxiv.org/abs/2009.03300">Measuring Massive Multitask Language Understanding</a></p><p class="src-meta">Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt · 2020 · arXiv:2009.03300 · Benchmark paper · Peer-review status unknown</p><p class="src-meta">Verified — The paper introducing MMLU. Title, author list, year, and arXiv identifier checked against the arXiv record. The paper is widely cited as appearing at a peer-reviewed venue (ICLR 2021); venue confirmation pending, so peer-review status is left as unknown.</p></li><li><p class="src-title"><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">Why SWE-bench Verified no longer measures frontier coding capabilities</a></p><p class="src-meta">OpenAI · 2026 · Company publication · Not peer-reviewed</p><p class="src-meta">Verified — Company publication dated February 23, 2026. Checked on the page: OpenAI audited a 27.6% subset of Verified that models often failed and found at least 59.4% of the audited problems had flawed tests that reject correct submissions; all frontier models it tested could reproduce gold patches or problem-statement specifics for some tasks; it recommends reporting SWE-bench Pro instead. This is a developer&#39;s own analysis of a benchmark it co-created, not an independent audit.</p></li></ul>  </section> <section class="questions-to-ask" aria-labelledby="questions-to-ask"> <h2 id="questions-to-ask"> <span class="sec-no">§9</span>
+Questions to ask
+</h2> <p class="qta-preface">
+Whenever this appears in a paper, product claim, or policy document,
+    these are the questions worth asking:
+</p> <ol class="qta-list"> <li>How old is this benchmark relative to the model&#39;s training cutoff, and has anyone checked for overlap since release?</li><li>Was a contamination check run for this specific model-benchmark pair — and with which method, given that methods can disagree?</li><li>Could indirect leakage — solutions, discussions, derivative sets — affect the score even if no exact item was trained on?</li><li>For a closed model whose training data cannot be searched, what evidence could establish cleanliness — and is its absence being read as proof of it?</li><li>Would the comparison survive being re-run on a contamination-resistant instrument, such as rotating, time-stamped, or private items?</li> </ol> </section> </div> <aside class="entry-aside" aria-labelledby="entry-classification"> <h2 id="entry-classification">Classification</h2> <dl> <div> <dt>Evaluation level</dt> <dd>Data · Model</dd> </div><div> <dt>Lifecycle stage</dt> <dd>Data preparation · Pre-deployment</dd> </div><div> <dt>Purposes</dt> <dd>Scientific understanding · Model comparison</dd> </div> </dl> </aside> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

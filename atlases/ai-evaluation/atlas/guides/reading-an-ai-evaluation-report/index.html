@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reading an AI Evaluation Report — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="A working method for critiquing an evaluation paper, leaderboard claim, or system card — ten things to check, in order, ending with a printable checklist."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/guides/reading-an-ai-evaluation-report/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Reading an AI Evaluation Report — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="A working method for critiquing an evaluation paper, leaderboard claim, or system card — ten things to check, in order, ending with a printable checklist."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/guides/reading-an-ai-evaluation-report/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Reading an AI Evaluation Report — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="A working method for critiquing an evaluation paper, leaderboard claim, or system card — ten things to check, in order, ending with a printable checklist."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/" aria-current="page"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <p class="kicker">Guide 03</p> <h1>Reading an AI Evaluation Report</h1> <p class="summary">A working method for critiquing an evaluation paper, leaderboard claim, or system card — ten things to check, in order, ending with a printable checklist.</p> <div class="guide-meta-line"> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> <span>Complete</span> <span>5 min read</span> <span>
+Last reviewed August 3, 2026  by Monica Kodwani </span> <button type="button" class="theme-toggle" id="print-guide" aria-label="Print this guide">
+Print
+</button> </div> <script type="module">document.getElementById("print-guide")?.addEventListener("click",()=>window.print());</script> <p class="key-terms"> <span class="badge badge-maturity">construct</span><span class="badge badge-maturity">scoring</span><span class="badge badge-maturity">uncertainty</span><span class="badge badge-maturity">deployment relevance</span> </p> </header> <aside class="draft-notice"><p><strong>Complete · Needs source verification.
+</strong> Its claims have not yet been independently checked against primary sources and may change on review. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <div class="guide-layout" style="margin-top: 1.5rem;"> <article class="guide-prose"> <p>Evaluation reports are written to be believed. Papers foreground their
+headline numbers; system cards foreground their diligence; leaderboards
+foreground their rankings. None of this is dishonest — it is what reporting
+genres do. But it means reading an evaluation well is an active skill: the
+information you need is usually present somewhere, de-emphasized, or absent
+in a way that is itself informative.</p>
+<p>This guide is a working method: ten things to check, roughly in order.
+It works on research papers, benchmark releases, model announcements, and
+system cards alike. You will not always be able to answer every question —
+and discovering <em>that you can’t</em> is a finding.</p>
+<h2 id="1-construct--what-is-supposedly-being-measured">1. Construct — what is supposedly being measured?</h2>
+<p>Find the property the report claims to measure: reasoning, safety, coding
+ability, helpfulness. Then find where that property is defined. Usually you
+will find a name, not a definition — the construct is whatever the dataset
+happens to contain, and the name is doing the arguing. Ask: if this
+instrument had a boring, literal name (say, “multiple-choice science
+questions with four options”), would the conclusions still sound as
+significant?</p>
+<h2 id="2-task--what-did-the-system-actually-do">2. Task — what did the system actually do?</h2>
+<p>Read the task description as literally as you can: what inputs, what
+allowed outputs, what format. Note the distance between the task and the
+activity it stands in for. Answering exam questions stands in for knowing;
+completing a pull request stands in for engineering; declining a scripted
+request stands in for safety. The distance is not disqualifying — but it
+bounds every conclusion.</p>
+<h2 id="3-benchmark-or-dataset--where-did-the-items-come-from">3. Benchmark or dataset — where did the items come from?</h2>
+<p>Who wrote the items, when, and how were they selected? Is the set public,
+and for how long has it been? Older public sets are more likely
+contaminated — present in training data — and more likely saturated. Check
+whether the report addresses contamination at all; silence on it, for a
+public benchmark, is a real omission. For custom datasets, ask what was
+excluded and whether the sampling resembles anyone’s reality.</p>
+<h2 id="4-evaluator--who-or-what-did-the-judging">4. Evaluator — who or what did the judging?</h2>
+<p>Exact-match scripts, execution against tests, human raters, or an AI
+judge? Each carries a different failure profile. For human raters: how
+many, recruited how, with what expertise, and was their agreement
+measured? For AI judges: which model, with what prompt, validated against
+what human standard? A judge of the same model family as the system under
+test deserves particular suspicion. If you cannot identify the evaluator
+precisely, you cannot interpret the score.</p>
+<h2 id="5-scoring--how-did-behavior-become-a-number">5. Scoring — how did behavior become a number?</h2>
+<p>Find the scoring rule: what counts as correct, and what aggregation turned
+item results into the headline number. Aggregates hide structure —
+subgroup differences, item difficulty, partial credit. For pairwise
+preference results, check for position and length controls. For pass/fail
+agent tasks, check what the checker actually checks: end states can be
+reached without the intended competence.</p>
+<h2 id="6-uncertainty--how-much-could-the-number-move">6. Uncertainty — how much could the number move?</h2>
+<p>Look for error bars, confidence intervals, or any statistical test. Most
+reports have none. Then look for repetition: were results run once or
+multiple times, with what variance? A single run of a stochastic system is
+an anecdote with a decimal point. If two systems differ by a point or two
+with no uncertainty reported, treat the ranking as undetermined.</p>
+<h2 id="7-reliability--would-it-replicate">7. Reliability — would it replicate?</h2>
+<p>Could you re-run this evaluation? That requires exact prompts, decoding
+settings, model version, and scoring code. Check what is published. Also
+ask about sensitivity: does the report show robustness to prompt
+paraphrase, answer order, or few-shot selection — or was one configuration
+chosen and reported? An unreported configuration is an uncontrolled
+variable that was almost certainly explored during development.</p>
+<h2 id="8-validity--does-the-evidence-support-the-construct-claim">8. Validity — does the evidence support the construct claim?</h2>
+<p>Now connect step 1 to steps 2–7. The report measured performance on a
+specific task with a specific scorer. Does anything in the report connect
+that measurement to the named construct — comparison against expert
+judgment, convergence with other instruments, error analysis? Or does the
+connection rest entirely on the benchmark’s name? Most of the time it is
+the name. That does not make the result worthless; it makes the result a
+task score, not a construct measurement.</p>
+<h2 id="9-deployment-relevance--does-this-transfer-to-use">9. Deployment relevance — does this transfer to use?</h2>
+<p>Ask what the tested artifact was: a base model through an API, or the
+actual deployed system with its prompts, retrieval, tools, and users?
+Results measured on one do not automatically describe the other. Then ask
+about conditions: single-turn, clean inputs, no adversary — or something
+resembling the messy, interactive, adversarial setting the system will
+face? A report can be internally rigorous and still say almost nothing
+about deployment.</p>
+<h2 id="10-limitations--what-does-the-report-say-about-itself">10. Limitations — what does the report say about itself?</h2>
+<p>Read the limitations section last, and read it twice. The first read tells
+you what the authors flagged. The second read is for what is missing: the
+limitation sections of strong reports name the specific claims their
+evidence cannot support; weak ones list generic caveats. Also note any
+results mentioned as excluded, failed, or “left to future work” — absence
+patterns are data.</p>
+<hr>
+<h2 id="the-checklist">The checklist</h2>
+<p>Print this. Use it on the next evaluation you read.</p>
+<ol>
+<li><strong>Construct</strong> — Is the measured property defined, or only named?</li>
+<li><strong>Task</strong> — What did the system literally do, and what does that stand in for?</li>
+<li><strong>Dataset</strong> — Who made it, is it public, could it be contaminated or saturated?</li>
+<li><strong>Evaluator</strong> — Who or what scored, with what known biases, validated how?</li>
+<li><strong>Scoring</strong> — What rule and aggregation produced the headline number?</li>
+<li><strong>Uncertainty</strong> — Are there intervals, repetitions, statistical tests?</li>
+<li><strong>Reliability</strong> — Are prompts, settings, versions, and code published? Sensitivity shown?</li>
+<li><strong>Validity</strong> — Is there any evidence linking the score to the construct?</li>
+<li><strong>Deployment</strong> — Was the deployed system tested, under realistic conditions?</li>
+<li><strong>Limitations</strong> — Are the unsupported claims named, or gestured at?</li>
+</ol>
+<p>A report can fail several checks and still be useful — as evidence for a
+narrower claim than its abstract makes. The skill this checklist teaches is
+not rejection. It is <em>resizing</em>: finding the claim the evidence actually
+supports, and noticing who is trying to spend it on a larger one.</p>  <hr> <h2 id="source-notes">Source notes</h2> <p>The critique sequence here operationalizes the measurement-science strand of the working research reports — construct validity, reliability, and uncertainty critiques of evaluation reporting — as a reading practice. It is the author&#39;s synthesis, offered as a method rather than a standard.</p>   <hr> <h2 id="related-entries">Related Atlas entries</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/methods/benchmark-based-evaluation/">Benchmark-based evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/human-evaluation/">Human evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/ai-as-a-judge/">AI-as-a-judge</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/construct-validity/">Construct validity</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/reliability/">Reliability (of evaluations)</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/evaluation-reproducibility/">Evaluation reproducibility</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/ecological-validity/">Ecological validity</a></li><li><a href="/atlases/ai-evaluation/atlas/documentation/system-cards/">System cards</a></li></ul>  </article> <nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol><li class="depth-2"><a href="#1-construct--what-is-supposedly-being-measured">1. Construct — what is supposedly being measured?</a></li><li class="depth-2"><a href="#2-task--what-did-the-system-actually-do">2. Task — what did the system actually do?</a></li><li class="depth-2"><a href="#3-benchmark-or-dataset--where-did-the-items-come-from">3. Benchmark or dataset — where did the items come from?</a></li><li class="depth-2"><a href="#4-evaluator--who-or-what-did-the-judging">4. Evaluator — who or what did the judging?</a></li><li class="depth-2"><a href="#5-scoring--how-did-behavior-become-a-number">5. Scoring — how did behavior become a number?</a></li><li class="depth-2"><a href="#6-uncertainty--how-much-could-the-number-move">6. Uncertainty — how much could the number move?</a></li><li class="depth-2"><a href="#7-reliability--would-it-replicate">7. Reliability — would it replicate?</a></li><li class="depth-2"><a href="#8-validity--does-the-evidence-support-the-construct-claim">8. Validity — does the evidence support the construct claim?</a></li><li class="depth-2"><a href="#9-deployment-relevance--does-this-transfer-to-use">9. Deployment relevance — does this transfer to use?</a></li><li class="depth-2"><a href="#10-limitations--what-does-the-report-say-about-itself">10. Limitations — what does the report say about itself?</a></li><li class="depth-2"><a href="#the-checklist">The checklist</a></li></ol></nav> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

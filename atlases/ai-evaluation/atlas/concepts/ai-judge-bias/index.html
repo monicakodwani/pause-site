@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI-judge bias — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="Documented systematic biases of AI models used as judges — position, verbosity, and self-preference among them — which are shared across judge models and therefore not removed by ensembling."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/concepts/ai-judge-bias/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="AI-judge bias — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="Documented systematic biases of AI models used as judges — position, verbosity, and self-preference among them — which are shared across judge models and therefore not removed by ensembling."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/concepts/ai-judge-bias/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="AI-judge bias — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="Documented systematic biases of AI models used as judges — position, verbosity, and self-preference among them — which are shared across judge models and therefore not removed by ensembling."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <div class="badges"> <span class="badge badge-type" title="An idea from measurement or evaluation science that affects how evaluation results should be interpreted."> Research concept </span> <span class="badge badge-evidence" title="An accepted default in the research literature, such as held-out test sets or execution-based code scoring. Conventions can persist despite known weaknesses."> <span class="badge-kind">Evidence:</span> Research-community convention </span> <span class="badge badge-maturity" title="Gaining adoption; methods and norms still forming."> Emerging </span> <span class="badge badge-status-partially-verified" title="Some claims are supported by checked sources; others still need verification."> Partially verified </span> </div> <h1>AI-judge bias</h1>  <p class="summary">Documented systematic biases of AI models used as judges — position, verbosity, and self-preference among them — which are shared across judge models and therefore not removed by ensembling.</p> <p class="review-line">
+Last reviewed December 13, 2026  by Monica Kodwani · Created July 31, 2026 </p> </header> <aside class="draft-notice"><p><strong>Outline · Partially verified.
+</strong> This entry is part of the Atlas’s Version 0 structure and is still being written. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <aside class="why-matters" aria-label="Why this matters"> <p class="kicker">Why this matters</p> <p>AI judges score a large share of contemporary evaluation results. If the judge is biased, every downstream number inherits the bias — including leaderboards, safety scores, and training-reward signals — and the correlated nature of the error means it does not average out.</p> </aside><div class="entry-body"> <div class="entry-main"> <section aria-labelledby="what-it-is"> <h2 id="what-it-is"><span class="sec-no">§1</span>What it is</h2> <p>When an AI model scores or ranks outputs, its judgments carry systematic distortions. The working reports document position bias (preferring an answer by where it appears), verbosity bias (preferring longer answers beyond what humans prefer), and self-preference bias (favoring outputs resembling the judge&#39;s own distribution). Because these biases are shared across judge populations, ensembles and order-swapping reduce variance but not the shared systematic error.</p>  </section> <section class="misconceptions" aria-labelledby="misconceptions"><h2 id="misconceptions"><span class="sec-no">§2</span>
+Common misconceptions
+</h2><div class="misconception-grid"><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">Averaging over multiple AI judges cancels out the bias.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">Ensembling reduces random noise, not shared error. Judges trained on overlapping data carry the same systematic preferences, and correlated error survives averaging.</p></div><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">A judge that scores consistently can be trusted.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">Consistency is reliability, not validity. A judge can be perfectly reliable and reliably wrong — biased in the same direction every time.</p></div></div></section> <section class="evidence-boundaries" aria-labelledby="evidence-boundaries-h"> <h2 id="evidence-boundaries-h"> <span class="sec-no">§3</span>Evidence boundaries
+</h2> <p>
+Every evaluation approach produces a particular kind of evidence.
+          This section states what that evidence is, which claims it can and
+          cannot carry, and when it should be combined with other methods.
+</p>  <div class="eb-block eb-justified appropriate-claims"> <h3>Claims it can support</h3> <ul class="claim-list"> <li>Judge-based scores should be reported with bias controls (order randomization, length controls) and human spot-check agreement.</li><li>Divergence between judge and expert ratings in a domain is evidence the judge should not be used there unaccompanied.</li> </ul> </div> <div class="claim-boundary eb-block"> <h3>Claims it cannot support</h3> <ul class="claim-list"> <li>That mitigations that improve judge consistency establish judge validity — a judge can be reliably wrong.</li><li>That agreement among multiple AI judges from similar families is independent corroboration.</li> </ul> </div>  </section>  <section aria-labelledby="limitations"> <h2 id="limitations"> <span class="sec-no">§4</span>Limitations and failure modes
+</h2>   <h3>Known failure modes</h3> <ul class="claim-list"> <li>Length-gaming — systems learning to produce longer outputs because the judge rewards them.</li><li>Adversarial artifacts in evaluated outputs that manipulate the judge, which the reports flag especially for safety judging.</li> </ul>  </section> <section class="debates" aria-labelledby="ongoing-debate"><h2 id="ongoing-debate"><span class="sec-no">§5</span>
+Ongoing debate
+</h2><p class="debate-preface">
+These are live disagreements among researchers and practitioners. The
+        Atlas summarizes the positions rather than settling them.
+</p><div class="debate-box"><p class="debate-question">Can AI-judge bias be engineered away?</p><dl class="debate-positions"><div><dt>Treat it as an engineering problem</dt><dd>Position randomization, length controls, rubric-anchored prompts, and fine-tuned judge models each demonstrably reduce specific named biases. With calibration against human panels, judges can be made accurate enough for most evaluation uses at a fraction of the cost of human rating.</dd></div><div><dt>Shared error is structural</dt><dd>Mitigations fix the biases we have already named. Judges drawn from overlapping training distributions share systematic preferences, so correlated, unnamed error remains — and without independent human grounding there is no way to measure what is left.</dd></div></dl><p class="debate-note">Studies summarized in the working reports document both successful mitigations for specific biases and persistent correlated error across judge families; neither position is settled.</p></div></section> <section aria-labelledby="evidence-quality"> <h2 id="evidence-quality"> <span class="sec-no">§6</span>Evidence quality
+</h2> <p>
+The Atlas reports evidence in categories rather than collapsing it
+          into a single score.
+</p> <div class="evidence-grid"> <div class="cell"> <h3>Reliability evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Validity evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Reproducibility</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Adoption evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Source status</h3> <p>Reviewed 2026-12-13. The three named biases (position, verbosity, and self-enhancement) are checked against the abstract of the foundational LLM-as-a-judge paper. Specific bias magnitudes and the mitigation findings still rest on working research reports and are not verified against the original studies.</p> </div> </div> </section> <section aria-labelledby="related"> <h2 id="related"> <span class="sec-no">§7</span>Related entries
+</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/methods/ai-as-a-judge/">AI-as-a-judge</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/reliability/">Reliability (of evaluations)</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/construct-validity/">Construct validity</a></li><li><a href="/atlases/ai-evaluation/atlas/benchmarks/chatbot-arena/">Chatbot Arena</a></li></ul>  <h3>Related guides</h3> <ul class="related-list"> <li> <a href="/atlases/ai-evaluation/atlas/guides/ai-as-a-judge/"> When Is AI-as-a-Judge Appropriate? </a> </li> </ul>  </section> <section aria-labelledby="sources"> <h2 id="sources"><span class="sec-no">§8</span>Sources</h2>  <h3>Primary sources</h3> <ul class="source-list"><li><p class="src-title"><a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a></p><p class="src-meta">Lianmin Zheng, et al. · 2023 · arXiv:2306.05685 (NeurIPS 2023 Datasets and Benchmarks Track per the arXiv record) · Benchmark paper · Peer-reviewed</p><p class="src-meta">Verified — Checked against the arXiv abstract: the paper examines LLM-as-a-judge, naming position, verbosity, and self-enhancement biases and limited reasoning ability, and introduces MT-bench (a multi-turn question set) and Chatbot Arena (a crowdsourced battle platform); the authors report that strong LLM judges reach over 80% agreement with human preferences, the same level as agreement between humans. The venue is taken from the arXiv record&#39;s comment field; the proceedings page was not separately checked.</p></li></ul>  </section> <section class="questions-to-ask" aria-labelledby="questions-to-ask"> <h2 id="questions-to-ask"> <span class="sec-no">§9</span>
+Questions to ask
+</h2> <p class="qta-preface">
+Whenever this appears in a paper, product claim, or policy document,
+    these are the questions worth asking:
+</p> <ol class="qta-list"> <li>Which judge model and version scored these outputs — and could it be favoring systems from its own model family?</li><li>Were answer positions randomized and output lengths controlled, or could position and verbosity bias account for the reported gap?</li><li>What was the judge&#39;s agreement with human or expert raters on this task and domain, not just in general?</li><li>Do the &quot;multiple independent judges&quot; share a training lineage that would correlate their errors?</li><li>Could the evaluated system have learned to please the judge — longer outputs, judge-favored style — rather than to be better?</li> </ol> </section> </div> <aside class="entry-aside" aria-labelledby="entry-classification"> <h2 id="entry-classification">Classification</h2> <dl> <div> <dt>Claimed constructs</dt> <dd>Reliability</dd> </div><div> <dt>Evaluation level</dt> <dd>Output or response</dd> </div><div> <dt>Lifecycle stage</dt> <dd>Pre-deployment · Monitoring</dd> </div><div> <dt>Purposes</dt> <dd>Scientific understanding</dd> </div> </dl> </aside> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

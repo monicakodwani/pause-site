@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What Counts as AI Evaluation? — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="AI evaluation is no longer adequately described as running a model on a benchmark and reporting accuracy. This guide maps what the term now covers — and why the right method depends on the claim being made."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/guides/what-counts-as-ai-evaluation/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="What Counts as AI Evaluation? — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="AI evaluation is no longer adequately described as running a model on a benchmark and reporting accuracy. This guide maps what the term now covers — and why the right method depends on the claim being made."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/guides/what-counts-as-ai-evaluation/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="What Counts as AI Evaluation? — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="AI evaluation is no longer adequately described as running a model on a benchmark and reporting accuracy. This guide maps what the term now covers — and why the right method depends on the claim being made."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/" aria-current="page"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <p class="kicker">Guide 01</p> <h1>What Counts as AI Evaluation?</h1> <p class="summary">AI evaluation is no longer adequately described as running a model on a benchmark and reporting accuracy. This guide maps what the term now covers — and why the right method depends on the claim being made.</p> <div class="guide-meta-line"> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> <span>Complete</span> <span>5 min read</span> <span>
+Last reviewed July 31, 2026  by Monica Kodwani </span> <button type="button" class="theme-toggle" id="print-guide" aria-label="Print this guide">
+Print
+</button> </div> <script type="module">document.getElementById("print-guide")?.addEventListener("click",()=>window.print());</script> <p class="key-terms"> <span class="badge badge-maturity">evaluation</span><span class="badge badge-maturity">model vs. system</span><span class="badge badge-maturity">evaluation purpose</span><span class="badge badge-maturity">sociotechnical evaluation</span> </p> </header> <aside class="draft-notice"><p><strong>Complete · Needs source verification.
+</strong> Its claims have not yet been independently checked against primary sources and may change on review. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <div class="guide-layout" style="margin-top: 1.5rem;"> <article class="guide-prose"> <p>For most of machine learning’s history, “evaluation” had a settled meaning:
+hold out a test set, run the model, report a number. The number was usually
+accuracy, and the ritual was so standard that the word <em>evaluation</em> barely
+needed defining. That definition no longer describes what the field does —
+or what it needs.</p>
+<p>Today, the work that goes under the name of AI evaluation includes
+scientific measurement of model behavior; software-style testing with pass
+and fail conditions; human evaluation panels rating outputs; safety and
+security testing; red teaming that tries to make systems fail; agent
+evaluations that watch a system act over many steps; organizational
+assurance processes; independent audits; regulatory assessment;
+post-deployment monitoring; and the forensic analysis of incidents after
+something has gone wrong. These activities have different logics, different
+evaluators, different failure modes, and different standards of evidence.
+Calling them all “evaluation” is fine. Treating them as interchangeable is
+not.</p>
+<p>The premise of this guide — and of the Atlas — is that evaluation is the
+production of <em>evidence</em>, and evidence is always evidence <em>for a specific
+claim</em>. Once you ask “what claim is this result supposed to support?”, the
+apparent chaos of methods organizes itself.</p>
+<h2 id="models-are-not-systems">Models are not systems</h2>
+<p>The single most consequential distinction in modern AI evaluation is
+between a <strong>model</strong> and a <strong>system</strong>.</p>
+<p>A model is a trained artifact: weights plus an inference configuration,
+typically probed through prompts and sampled outputs. A system is what
+actually meets the world: the model <em>plus</em> its system prompts, retrieval
+pipelines, tools it can call, memory, user interface, permission
+boundaries, guardrail classifiers, and the human workflow wrapped around
+all of it.</p>
+<p>Nearly every published benchmark number is a model-level measurement. But
+nearly every claim people care about — is this safe to give to customers,
+will it mislead patients, can it be trusted with this database — is a
+system-level claim. The gap between the two is not a technicality. Each
+layer of scaffolding can change behavior substantially: a retrieval
+pipeline changes what the model asserts; a tool changes what it can do; an
+interface changes what users believe; a permission model changes what a
+failure costs. Recent syntheses report that differences in agent
+scaffolding alone can move task performance by margins comparable to a
+model-generation upgrade.</p>
+<p>The practical rule: base-model scores do not transfer to applications by
+default. Whoever wants to use a model-level result to support a
+system-level claim owes an argument — ideally evidence — for why the
+result survives the journey.</p>
+<h2 id="the-objects-of-evaluation">The objects of evaluation</h2>
+<p>“What is being evaluated?” has more answers than model-or-system. The
+Atlas organizes them as a stack of levels, from data up to societal
+impact, and the essay-level version goes like this.</p>
+<p>You can evaluate the <strong>data</strong> a system was built and tested on — its
+provenance, representativeness, and whether the test items leaked into
+training. You can evaluate the <strong>model</strong>, and most published numbers stop
+here. You can evaluate a single <strong>output</strong>, or a whole <strong>interaction</strong>,
+where errors compound and single-turn safety results routinely fail to
+predict multi-turn behavior. You can evaluate <strong>task</strong> completion against a
+success criterion, or an agent’s whole <strong>trajectory</strong> — not just whether it
+reached the goal but how: which tools it called, what it was authorized to
+do, whether it succeeded for the right reasons.</p>
+<p>Above that, you can evaluate the assembled <strong>application</strong>, the human-plus-AI
+<strong>workflow</strong> it sits inside — where the interesting questions are about
+oversight, reliance, and error recovery — the <strong>organization</strong> that builds
+and operates it, and finally the <strong>societal impact</strong> of the technology at
+population scale, where incident databases and observatories operate.</p>
+<p>Each level has its own methods and its own characteristic mistake. The
+mistake is almost always the same shape: taking evidence produced at one
+level and quietly spending it at another.</p>
+<h2 id="the-purposes-of-evaluation">The purposes of evaluation</h2>
+<p>Methods also sort by <em>why</em> the evidence is being produced.</p>
+<p><strong>Comparison</strong> — which model is better on this instrument — is what
+benchmarks and leaderboards do well, and it is a legitimate purpose so long
+as the comparison stays attached to the instrument. <strong>Scientific
+understanding</strong> asks what systems can do and why, and tolerates artificial
+conditions in exchange for control. <strong>Risk discovery</strong> — red teaming,
+dangerous-capability probes — is open-ended search for failure, and its
+logic is existence proof, not rate estimation. <strong>Release decisions</strong> need
+something different again: evidence assembled against pre-stated criteria,
+because the question is not “what is interesting?” but “is this justified?”</p>
+<p>Then there are the institutional purposes. <strong>Assurance</strong> accumulates
+documented evidence that a system meets requirements. <strong>Compliance</strong>
+demonstrates conformity with a standard or regulation — which, for most
+current AI frameworks, means demonstrating that processes exist rather than
+that measured thresholds were met. <strong>Procurement</strong> needs evidence that
+survives vendor incentives. <strong>Public accountability</strong> needs evidence that
+can be published and contested. And <strong>monitoring</strong> asks the question every
+other purpose forgets: is any of this still true now that the system, its
+users, and the world have changed?</p>
+<p>The purpose determines the method, not the other way around. A benchmark
+excellent for comparison is not thereby adequate for a release decision. A
+red-team exercise that discovers a real risk does not thereby estimate how
+often it occurs. An audit that verifies process says little about
+performance. When an evaluation result feels overclaimed, the mismatch is
+usually here: evidence produced for one purpose, spent on another.</p>
+<h2 id="what-this-means-in-practice">What this means in practice</h2>
+<p>If someone shows you an evaluation result, the productive questions are
+almost never “is the number high?” They are: What object was evaluated —
+model or system, output or trajectory? Under what conditions, and how far
+are those from deployment? For what purpose was the evidence produced? And
+what claim is it now being asked to carry?</p>
+<p>The Atlas exists to make those questions easy to ask. Each entry states
+what a method or instrument measures, what its results can support, and —
+just as prominently — what they cannot.</p>
+<p>The conclusion worth carrying out of this guide is simple to state and
+demanding in practice: <strong>the right evaluation method depends on the claim
+being made and the decision the evidence must support. No single benchmark,
+AI judge, human rating study, audit, or standard can establish
+trustworthiness on its own.</strong> Trustworthiness, if the word is to mean
+anything, is a property argued from a body of evidence spanning levels,
+purposes, and time — never read off a single score.</p>  <hr> <h2 id="source-notes">Source notes</h2> <p>This guide synthesizes two working research reports on the trustworthy-AI evaluation landscape (current through mid-2026), which themselves draw on the measurement-validity literature, standards documents, and benchmark scholarship. Claims here are stated at a level the reports support; specific figures and named findings are deliberately avoided pending source verification. See the Methodology page for how sources are handled.</p>   <hr> <h2 id="related-entries">Related Atlas entries</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/methods/benchmark-based-evaluation/">Benchmark-based evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/human-evaluation/">Human evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/ai-as-a-judge/">AI-as-a-judge</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/red-teaming/">Red teaming</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/agent-trajectory-evaluation/">Agent trajectory evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/methods/standards-and-assurance/">Standards and assurance</a></li></ul>  </article> <nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol><li class="depth-2"><a href="#models-are-not-systems">Models are not systems</a></li><li class="depth-2"><a href="#the-objects-of-evaluation">The objects of evaluation</a></li><li class="depth-2"><a href="#the-purposes-of-evaluation">The purposes of evaluation</a></li><li class="depth-2"><a href="#what-this-means-in-practice">What this means in practice</a></li></ol></nav> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>

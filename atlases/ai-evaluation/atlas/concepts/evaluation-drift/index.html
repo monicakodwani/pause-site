@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-pglye4zi> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evaluation drift — AI Evaluation Atlas | Monica Kodwani</title><meta name="description" content="The tendency of evaluation results to stop describing a system as models, prompts, data, usage, or the benchmark itself change over time."><link rel="canonical" href="https://atpause.org/atlases/ai-evaluation/atlas/concepts/evaluation-drift/"><link rel="icon" href="/atlases/ai-evaluation/atlas/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/atlases/ai-evaluation/atlas/sitemap-index.xml"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Evaluation Atlas"><meta property="og:title" content="Evaluation drift — AI Evaluation Atlas | Monica Kodwani"><meta property="og:description" content="The tendency of evaluation results to stop describing a system as models, prompts, data, usage, or the benchmark itself change over time."><meta property="og:url" content="https://atpause.org/atlases/ai-evaluation/atlas/concepts/evaluation-drift/"><meta property="og:image" content="https://atpause.org/atlases/ai-evaluation/atlas/og/social-card.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Evaluation drift — AI Evaluation Atlas | Monica Kodwani"><meta name="twitter:description" content="The tendency of evaluation results to stop describing a system as models, prompts, data, usage, or the benchmark itself change over time."><script>
+      /* Shared with the main site: mk-theme key, data-theme attribute. */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('mk-theme');
+          if (stored !== 'dark' && stored !== 'light') stored = '';
+          var dark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: lock the page unless this browser already unlocked it. */
+      (function () {
+        if (!gateEnabled) return;
+        try {
+          if (window.localStorage.getItem('atlas-gate') === gateHash) return;
+        } catch (e) {
+          /* storage unavailable: fall through to the lock screen */
+        }
+        document.documentElement.dataset.gate = 'locked';
+      })();
+    })();</script><link rel="stylesheet" href="/atlases/ai-evaluation/atlas/_astro/_id_.Bmc5dZ5J.css"></head> <body data-astro-cid-pglye4zi><div style="background:#1c211d;color:#e6eadf;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:100000;display:block!important;visibility:visible!important"><a href="/atlases/ai-evaluation/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script> <div class="gate-overlay" data-astro-cid-pglye4zi> <form class="gate-card" id="gate-form" data-astro-cid-pglye4zi> <p class="gate-kicker" data-astro-cid-pglye4zi>AI Evaluation Atlas</p> <h1 data-astro-cid-pglye4zi>In review</h1> <p class="gate-note" data-astro-cid-pglye4zi>
+This draft is open to invited readers while its content is being
+              verified. Enter the review password to continue.
+</p> <label for="gate-password" data-astro-cid-pglye4zi>Password</label> <input id="gate-password" name="password" type="password" autocomplete="current-password" autofocus required data-astro-cid-pglye4zi> <button type="submit" data-astro-cid-pglye4zi>Enter</button> <p class="gate-error" id="gate-error" role="alert" hidden data-astro-cid-pglye4zi>
+That password is not right. Please try again.
+</p> </form> </div> <a class="skip-link" href="#main-content" data-astro-cid-pglye4zi>Skip to content</a> <header class="atlas-header"> <div class="bar"> <a class="atlas-brand" href="/atlases/ai-evaluation/atlas/"> <span class="name">AI Evaluation Atlas</span> <span class="by">by Monica Kodwani</span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-nav">Menu</button> <nav id="atlas-nav" class="atlas-nav" aria-label="Atlas navigation"> <a href="/atlases/ai-evaluation/atlas/how-to-use/"> Start Here </a><a href="/atlases/ai-evaluation/atlas/explore/"> Explore </a><a href="/atlases/ai-evaluation/atlas/taxonomy/"> Taxonomy </a><a href="/atlases/ai-evaluation/atlas/lifecycle/"> Lifecycle </a><a href="/atlases/ai-evaluation/atlas/guides/"> Guides </a><a href="/atlases/ai-evaluation/atlas/methodology/"> Methodology </a><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/"> Philosophy </a><a href="/atlases/ai-evaluation/atlas/about/"> About </a> <form class="nav-search" role="search" action="/atlases/ai-evaluation/atlas/explore/" method="get"> <label class="visually-hidden" for="nav-search-input">Search the Atlas</label> <input id="nav-search-input" type="search" name="q" placeholder="Search the Atlas…"> </form> <button id="atlas-theme-toggle" class="theme-toggle" type="button" aria-pressed="false"> <span data-label>Dark mode</span> </button> </nav> </div> </header> <script type="module">const n=document.querySelector(".menu-toggle"),d=document.getElementById("atlas-nav");n?.addEventListener("click",()=>{const e=d?.classList.toggle("open")??!1;n.setAttribute("aria-expanded",String(e))});const t=document.getElementById("atlas-theme-toggle"),a=t?.querySelector("[data-label]");function o(){const e=document.documentElement.dataset.theme==="dark";t?.setAttribute("aria-pressed",String(e)),a&&(a.textContent=e?"Light mode":"Dark mode")}t?.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{window.localStorage.setItem("mk-theme",e)}catch{}o()});o();</script> <main id="main-content" data-astro-cid-pglye4zi>  <header class="entry-header"> <div class="badges"> <span class="badge badge-type" title="An idea from measurement or evaluation science that affects how evaluation results should be interpreted."> Research concept </span> <span class="badge badge-evidence" title="Actively developed and used in early or exploratory settings. May be technically strong while still lacking broad adoption or validation."> <span class="badge-kind">Evidence:</span> Emerging or experimental method </span> <span class="badge badge-maturity" title="Gaining adoption; methods and norms still forming."> Emerging </span> <span class="badge badge-status-needs-verification" title="Drafted from working research material; primary sources not yet independently checked."> Needs source verification </span> </div> <h1>Evaluation drift</h1>  <p class="summary">The tendency of evaluation results to stop describing a system as models, prompts, data, usage, or the benchmark itself change over time.</p> <p class="review-line">
+Last reviewed August 3, 2026  by Monica Kodwani · Created July 31, 2026 </p> </header> <aside class="draft-notice"><p><strong>Outline · Needs source verification.
+</strong> This entry is part of the Atlas’s Version 0 structure and is still being written. Its claims have not yet been independently checked against primary sources and may change on review. <a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections are welcome.</a></p></aside> <aside class="why-matters" aria-label="Why this matters"> <p class="kicker">Why this matters</p> <p>Point-in-time evidence decays. A system evaluated at release and never re-evaluated is, after enough change, an unevaluated system with paperwork. Drift is the core argument for monitoring and periodic re-evaluation rather than one-shot certification.</p> </aside><div class="entry-body"> <div class="entry-main"> <section aria-labelledby="what-it-is"> <h2 id="what-it-is"><span class="sec-no">§1</span>What it is</h2> <p>Evaluation evidence is time-stamped. Drift arrives from several directions: the deployed model is updated (sometimes silently behind an API); prompts and scaffolding change; user behavior and input distributions shift; and the benchmark itself changes — items leak into training data, or the dataset and scoring code are revised while the name stays the same.</p>  </section> <section class="misconceptions" aria-labelledby="misconceptions"><h2 id="misconceptions"><span class="sec-no">§2</span>
+Common misconceptions
+</h2><div class="misconception-grid"><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">Drift means the model is degrading.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">The model may be unchanged. Drift is divergence between the evidence and the current system-in-context — and it arrives just as often through prompts, users, input distributions, or revisions to the benchmark itself.</p></div><div class="misconception-box"><p class="mc-label mc-label-myth">Misconception</p><p class="mc-myth">A stable benchmark name means a stable instrument.</p><p class="mc-label mc-label-reality">Reality</p><p class="mc-reality">Datasets and scoring code get revised while the name stays the same. Results cited under the same benchmark name can describe different instruments.</p></div></div></section> <section class="evidence-boundaries" aria-labelledby="evidence-boundaries-h"> <h2 id="evidence-boundaries-h"> <span class="sec-no">§3</span>Evidence boundaries
+</h2> <p>
+Every evaluation approach produces a particular kind of evidence.
+          This section states what that evidence is, which claims it can and
+          cannot carry, and when it should be combined with other methods.
+</p>  <div class="eb-block eb-justified appropriate-claims"> <h3>Claims it can support</h3> <ul class="claim-list"> <li>Evaluation results should carry versions and dates, and claims based on them should expire with material changes.</li><li>Observed divergence between monitored behavior and release-time results is evidence requiring re-evaluation.</li> </ul> </div> <div class="claim-boundary eb-block"> <h3>Claims it cannot support</h3> <ul class="claim-list"> <li>That release-time evaluation results describe the current system after model, prompt, or usage changes.</li><li>That a benchmark&#39;s name guarantees its content and scoring are what they were when cited results were produced.</li> </ul> </div>  </section>  <section aria-labelledby="limitations"> <h2 id="limitations"> <span class="sec-no">§4</span>Limitations and failure modes
+</h2>   <h3>Known failure modes</h3> <ul class="claim-list"> <li>Silent model updates behind stable API names invalidating published comparisons.</li><li>Benchmark version changes making longitudinal &quot;progress&quot; partly an artifact.</li> </ul>  </section>  <section aria-labelledby="evidence-quality"> <h2 id="evidence-quality"> <span class="sec-no">§5</span>Evidence quality
+</h2> <p>
+The Atlas reports evidence in categories rather than collapsing it
+          into a single score.
+</p> <div class="evidence-grid"> <div class="cell"> <h3>Reliability evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Validity evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Reproducibility</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Adoption evidence</h3> <p>Not yet documented.</p> </div> <div class="cell"> <h3>Source status</h3> <p>Drafted from working research reports; concept-level synthesis with no unverified specifics beyond report attributions.</p> </div> </div> </section> <section aria-labelledby="related"> <h2 id="related"> <span class="sec-no">§6</span>Related entries
+</h2> <ul class="related-list"><li><a href="/atlases/ai-evaluation/atlas/concepts/continuous-evaluation/">Continuous evaluation</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/evaluation-reproducibility/">Evaluation reproducibility</a></li><li><a href="/atlases/ai-evaluation/atlas/concepts/benchmark-contamination/">Benchmark contamination</a></li></ul>  <h3>Related guides</h3> <ul class="related-list"> <li> <a href="/atlases/ai-evaluation/atlas/guides/evaluation-after-deployment/"> Evaluation After Deployment </a> </li> </ul>  </section> <section aria-labelledby="sources"> <h2 id="sources"><span class="sec-no">§7</span>Sources</h2> <p>
+No source records attached yet. This entry’s status is shown in
+              its header badge.
+</p> </section> <section class="questions-to-ask" aria-labelledby="questions-to-ask"> <h2 id="questions-to-ask"> <span class="sec-no">§8</span>
+Questions to ask
+</h2> <p class="qta-preface">
+Whenever this appears in a paper, product claim, or policy document,
+    these are the questions worth asking:
+</p> <ol class="qta-list"> <li>When was this evaluation run, and which exact model version, prompts, and benchmark version does it describe?</li><li>What has changed since then — model updates, scaffolding changes, usage shifts, benchmark revisions?</li><li>Is there a defined trigger for re-evaluation, or does the result stand until someone remembers to check?</li><li>Do longitudinal comparisons use the same instrument version throughout, or is measured &quot;progress&quot; partly an artifact?</li><li>Could a silent model update behind a stable API name have invalidated this comparison?</li> </ol> </section> </div> <aside class="entry-aside" aria-labelledby="entry-classification"> <h2 id="entry-classification">Classification</h2> <dl> <div> <dt>Claimed constructs</dt> <dd>Reliability</dd> </div><div> <dt>Evaluation level</dt> <dd>Application · Model</dd> </div><div> <dt>Lifecycle stage</dt> <dd>Monitoring · Deployment</dd> </div><div> <dt>Purposes</dt> <dd>Post-deployment oversight</dd> </div> </dl> </aside> </div>  </main> <footer class="atlas-footer"> <div class="inner"> <div class="col"> <p class="title">
+AI Evaluation Atlas
+<span class="version-label">Version 0.4</span> </p> <p class="footer-tagline">A living reference for understanding AI evaluation.</p> <p class="footer-ethos">Independent · Evidence-informed · Open to revision</p> <p style="margin-top: 0.7rem;">
+Maintained by <a href="https://monicakodwani.github.io/">Monica Kodwani</a>.
+</p> </div> <nav class="col" aria-label="Footer"> <p class="title">Atlas</p> <ul> <li><a href="/atlases/ai-evaluation/atlas/how-to-use/">How to use this Atlas</a></li> <li><a href="/atlases/ai-evaluation/atlas/editorial-philosophy/">Editorial philosophy</a></li> <li><a href="/atlases/ai-evaluation/atlas/methodology/">Methodology</a></li> <li><a href="/atlases/ai-evaluation/atlas/changelog/">Changelog</a></li> <li><a href="/atlases/ai-evaluation/atlas/glossary/">Glossary</a></li> <li><a href="/atlases/ai-evaluation/atlas/compare/">Compare entries</a></li> </ul> </nav> <div class="col"> <p class="title">Project</p> <ul> <li><a href="https://monicakodwani.github.io/">Main website</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas">Repository</a></li> <li><a href="https://github.com/monicakodwani/ai-evaluation-atlas/issues">Corrections and issues</a></li> </ul> </div> </div> </footer> <script>(function(){const gateHash = "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9";
+const gateEnabled = true;
+
+      /* Review gate: check the entered password against the configured hash. */
+      (function () {
+        if (!gateEnabled) return;
+        var form = document.getElementById('gate-form');
+        if (!form) return;
+        var error = document.getElementById('gate-error');
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = document.getElementById('gate-password').value;
+          if (!window.crypto || !window.crypto.subtle) {
+            error.textContent = 'This browser cannot verify the password; please use a current browser over HTTPS.';
+            error.hidden = false;
+            return;
+          }
+          window.crypto.subtle
+            .digest('SHA-256', new TextEncoder().encode(value))
+            .then(function (buffer) {
+              var hex = Array.from(new Uint8Array(buffer))
+                .map(function (b) {
+                  return b.toString(16).padStart(2, '0');
+                })
+                .join('');
+              if (hex === gateHash) {
+                try {
+                  window.localStorage.setItem('atlas-gate', gateHash);
+                } catch (e) {
+                  /* no storage: unlock lasts this page view only */
+                }
+                delete document.documentElement.dataset.gate;
+              } else {
+                error.hidden = false;
+              }
+            });
+        });
+      })();
+    })();</script>  </body> </html>
