@@ -10,24 +10,27 @@
 <meta property="og:title" content="About – PAUSE">
 <meta property="og:description" content="An independent place for research, atlases and experiments by Monica Kodwani.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/averia-serif-libre-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/pause.css">
+<link rel="preload" href="/fonts/shantell-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pause.css?v=edf4c46d">
 <script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="frame">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-5%" y="-5%" width="110%" height="115%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-small" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header>
-<p class="h"><a class="name" href="/" aria-label="PAUSE, home">PAUSE,</a></p>
+<p><a class="name" href="/" aria-label="PAUSE, home">PAUSE,</a></p>
 <nav aria-label="Site"><ul><li><a href="/atlases/">Atlases</a></li><li><a href="/about/" aria-current="page">About</a></li></ul></nav>
 </header>
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1" class="page">
 <h1>About</h1>
-<div class="prose">
+<div class="about">
+<div class="prose paper">
 <p class="lede">PAUSE is where I keep projects that need somewhere to stay. For now that means atlases. Other research and a few experiments may join them.</p>
 <p>I have not decided what PAUSE will turn into, and I would rather let the things in it settle that.</p>
 <p>I’m Monica Kodwani, a computer science PhD researcher working in human-centered AI, security and privacy. My papers and academic work are at <a href="https://monicakodwani.com/">monicakodwani.com</a>. The projects here are independent.</p>
-<section id="contact" class="contact">
+</div>
+<section id="contact" class="contact paper prose">
+<div class="stamp"><svg class="wob" viewBox="0 0 190 122" aria-hidden="true"><path d="M4 5h182v112h-182z" fill="#ffb3c4" stroke="#1b1b1b" stroke-width="2.4"/><path d="M4 5l91 66l91-66M4 117l66-62M186 117l-66-62" fill="none" stroke="#1b1b1b" stroke-width="2"/><path d="M85 58h20v18h-20z" fill="#e2432a" stroke="#1b1b1b" stroke-width="1.6"/></svg></div>
 <h2>Write to me</h2>
 <p>Do you have an idea? Do you want the data? Did you find a mistake? Send me a note, and I can reply by email.</p>
 <p>The data for the <a href="/atlases/planner-spreads/">planner atlas</a> and the <a href="/atlases/gi-india/">GI atlas</a> is already on their pages, ready to download.</p>
@@ -47,16 +50,16 @@
 <p id="contact-status" role="status" tabindex="-1"></p>
 <script type="module" src="/contact.js"></script>
 </section>
+<div class="prose paper">
 <h2 id="privacy">Privacy</h2>
 <p>There are no accounts and no cookies.</p>
 <p>I count visits with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to see how many people come, which pages they open, and which country or website they come from. It also keeps rough totals for browsers and languages. It does not store IP addresses, and it cannot tell me who you are or what you searched for.</p>
 
 <p>Some atlases remember your settings or notes. They keep them in your own browser, and I never see them.</p>
 <h2>How it is made</h2>
-<p>PAUSE is a set of plain files. The typeface is <a href="https://iotic.com/averia/">Averia Serif Libre</a>, which Dan Sayers made by averaging the fonts installed on his computer.</p>
-
+<p>PAUSE is a set of plain files. The typeface is <a href="https://shantellsans.com/">Shantell Sans</a>, drawn from the handwriting of the artist Shantell Martin and made with Arrow Type.</p>
+</div>
 </div>
 </main>
-</div>
 </body>
 </html>
