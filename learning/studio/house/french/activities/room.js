@@ -31,6 +31,7 @@ ACTIVITIES.room = (el, s, api) => {
   const pt = e => { const m = svg.getScreenCTM().inverse(); return new DOMPoint(e.clientX, e.clientY).matrixTransform(m); };
   const live = e => { const p = pt(e), n = nearest(p.x, p.y); if (n !== spot) settle(n); place(Math.max(60, Math.min(940, p.x)), Math.max(150, Math.min(525, p.y + 70)), .92, 'front', 'shock'); };
   mover.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); mover.focus({ preventScroll: true }); });
+  mover.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // touch-action does nothing on parts of a drawing, so without this a finger scrolls the page instead
   svg.addEventListener('pointermove', e => { if (drag) live(e); });
   const drop = () => { if (!drag) return; drag = false; settle(spot); landed(); };
   svg.addEventListener('pointerup', drop); svg.addEventListener('pointercancel', drop);
