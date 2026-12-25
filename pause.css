@@ -44,7 +44,7 @@ nav a[aria-current="page"]::after { content: ""; display: block; height: 5px; ma
 .paper { background: var(--paper); border: var(--line); border-radius: var(--cut); padding: 1.5rem 1.7rem 1.7rem; }
 
 /* ---------- home: the table ---------- */
-.stage { position: relative; aspect-ratio: 1400 / 930; max-width: 100rem; margin: 0 auto 1.5rem; }
+.stage { position: relative; aspect-ratio: 1400 / 1180; max-width: 100rem; margin: 0 auto 1.5rem; }
 .thing { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r)); }
 .thing > svg { width: 100%; height: auto; }
 .thing.held > svg { filter: url(#wobble) drop-shadow(6px 9px 0 rgb(27 27 27 / .25)); }
@@ -130,7 +130,7 @@ article > section .note { margin-bottom: 1.3rem; }
 .preview { border: 2px dashed var(--ink); padding: .6rem .8rem; }
 
 /* ---------- narrower ---------- */
-@media (max-width: 1240px) { .stage { aspect-ratio: 1400 / 1130; } .tag { max-width: 24.5vw; } }
+@media (max-width: 1240px) { .stage { aspect-ratio: 1400 / 1430; } .tag { max-width: 24.5vw; } }
 @media (max-width: 62rem) { .contact .stamp { display: none; } .intro, .top { grid-template-columns: minmax(0, 1fr); } .top .object { max-width: 24rem; } .catalogue li:nth-child(even) { margin-left: 0; } }
 @media (max-width: 900px) {
   header { padding-top: 1rem; gap: .3rem 1.2rem; }

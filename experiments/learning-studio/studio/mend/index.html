@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>window.STUDIO_HOME = "../puzzles.html";</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mend the picture</title>
+<meta name="claude:search" content="A picture-logic puzzle game drawn as a bright cross-stitch embroidery. A moth has eaten five holes in a seaside scene; number clues on each row and column show where to stitch, and each solved hole is sewn back into the big picture. Also known as a nonogram, picross, griddler or hanjie. Teaches the rules as you play, with hints that explain the reasoning.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div style="background:#1b1b1b;color:#fff;font:15px/1.3 Georgia,serif;padding:7px 16px;position:relative;z-index:1"><a href="/experiments/learning-studio/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to PAUSE</a></div><script defer src="/count.js" data-host="atpause.org" data-to="https://atpause.goatcounter.com/count"></script>
+<main id="scene">
+  <a id="home" class="quiet" hidden>← All puzzles</a>
+  <header><h1 id="title"></h1><p id="goal" aria-live="polite"></p></header>
+  <div class="frame"><div class="cloth" id="cloth">
+    <canvas id="picture" role="img" aria-label="An embroidered seaside with a hill, a meadow, the sea and a setting sun"></canvas>
+    <div id="pieces"></div>
+    <div id="holes"></div>
+    <svg id="flyer" viewBox="0 0 60 44" aria-hidden="true"><g class="wing"><path d="M29 22C20 2 4 0 2 9c-1 8 8 14 27 13C14 24 10 34 15 39c6 4 13-6 14-17z" fill="#ff9f1c"/><circle cx="12" cy="11" r="4" fill="#ffe08a"/></g><g class="wing right"><path d="M31 22C40 2 56 0 58 9c1 8-8 14-27 13 15 2 19 12 14 17-6 4-13-6-14-17z" fill="#ff9f1c"/><circle cx="48" cy="11" r="4" fill="#ffe08a"/></g><path d="M30 13v20M30 14l-6-9M30 14l6-9" stroke="#5b2a1e" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+  </div></div>
+  <p class="foot"><button id="again" class="quiet" hidden>Let the moth back in</button></p>
+</main>
+<main id="puzzle" hidden>
+  <nav><button id="back" class="quiet">← The big picture</button><button id="sound" class="quiet" aria-pressed="true">Sound on</button></nav>
+  <div class="work">
+    <div class="hoop"><div id="grid" role="group" aria-label="Puzzle grid"></div></div>
+    <aside>
+      <h2 id="say-title"></h2>
+      <p id="say" aria-live="polite"></p>
+      <div id="slide" hidden>
+        <div id="slide-cells" class="slide-cells" aria-hidden="true"></div>
+        <input id="slide-input" type="range" min="0" value="1" aria-label="Slide the run">
+        <p id="slide-say" aria-live="polite"></p>
+      </div>
+      <div id="tools">
+        <div class="pair" role="group" aria-label="What a tap does">
+          <button id="tool-stitch" aria-pressed="true"><i class="x"></i>Stitch</button>
+          <button id="tool-dot" aria-pressed="false"><i class="o"></i>Leave empty</button>
+        </div>
+        <div class="pair"><button id="undo">Undo</button><button id="hint">Help me</button></div>
+      </div>
+      <button id="sew" class="big" hidden>Sew it in</button>
+    </aside>
+  </div>
+</main>
+<script src="puzzles.js"></script>
+<script src="logic.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

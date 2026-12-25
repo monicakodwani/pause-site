@@ -1,0 +1,28 @@
+/* Movement for the drawings, shared by the games and by their covers in the puzzle room */
+.tap{cursor:pointer;outline:none}.tap:focus-visible{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)}.glide{transition:transform .45s cubic-bezier(.4,.1,.3,1)}[data-game=river] .glide{transition-duration:.6s}
+.ring{fill:none;stroke:none}.held .ring{stroke:var(--sun);stroke-width:4}.held .lift{transform:translateY(-12px)}.lift,.liquid{transition:transform .5s}.layer{pointer-events:none}
+.gone{opacity:0;pointer-events:none;transition:transform .5s,opacity .5s}.lit .wiggle{filter:brightness(1.35);transform:translateY(-4px)}.wiggle{transition:transform .12s}
+.flame{animation:flame .7s ease-in-out infinite alternate;transform-origin:0 84px}@keyframes flame{to{transform:scale(.93,1.08)}}
+@keyframes leap{50%{transform:translateY(-38px)}}@keyframes shake{25%{translate:-5px 0}50%{translate:5px 0}75%{translate:-4px 0}}.shake{animation:shake .3s}
+.won{animation:cheer .5s}@keyframes cheer{40%{transform:scale(1.02) rotate(-.6deg)}}
+.star-cell text{transition:fill .3s}.star-cell.comet .glow{animation:comet .9s}@keyframes comet{30%{opacity:1;transform:scale(1.25)}}.glow{transform-box:fill-box;transform-origin:center}
+.sway{animation:sway 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#night{opacity:0;pointer-events:none}@keyframes night{12%,82%{opacity:1}}@keyframes flyby{0%{transform:translate(-120px,60px)}35%{transform:translate(150px,190px)}55%{transform:translate(210px,190px)}100%{transform:translate(520px,20px)}}#flyby{transform:translate(-120px,60px)}
+.wingbeat{animation:wingbeat .16s ease-in-out infinite alternate;transform-origin:0 0}@keyframes wingbeat{to{transform:scaleY(-.7)}}
+.trick{transition:opacity .7s,transform .9s}.shown .trick{opacity:0;transform:scale(1.5)}.trick{transform-box:fill-box;transform-origin:center}.guide{opacity:0;transition:opacity .5s .7s}.shown .guide{opacity:1}
+
+/* Life: everyone breathes, blinks, bobs or fidgets a little, all the time */
+#bubble{transform:scale(0);pointer-events:none;transition:transform .16s}#bubble.pop{transform:scale(1);transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.act,.jelly,.lift{transform-box:fill-box;transform-origin:50% 100%}
+.idle{animation:idle 2.6s ease-in-out infinite}@keyframes idle{50%{transform:translateY(-2.5px) rotate(1.6deg)}}
+.croak{animation:croak 3.4s infinite;transform-origin:0 18px}@keyframes croak{0%,78%,100%{transform:none}84%{transform:scale(1.1,.9)}90%{transform:scale(.95,1.07)}}
+.bob{animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px) rotate(1.8deg)}}.oar{animation:oar 2.8s ease-in-out infinite;transform-origin:44px 0}@keyframes oar{50%{transform:rotate(14deg)}}
+.waves{animation:waves 5s ease-in-out infinite alternate}@keyframes waves{to{transform:translateX(14px)}}.glimmer{animation:glimmer 1.7s ease-in-out infinite alternate}@keyframes glimmer{to{opacity:.45;transform:translateX(3px)}}
+.tail{animation:tail 2.2s ease-in-out infinite alternate;transform-origin:40px 66px}@keyframes tail{to{transform:rotate(24deg)}}.breathe{animation:breathe 3s ease-in-out infinite;transform-origin:0 74px}@keyframes breathe{50%{transform:scale(1.02,1.035)}}
+.blink{animation:blink 4.3s infinite}@keyframes blink{0%,94%,100%{opacity:0}96%{opacity:1}}#pip-head ellipse,#witch-eyes{transition:transform .15s}
+#arm,#stream{opacity:0}#stream{stroke-dasharray:420}
+@keyframes hop{30%{transform:translateY(-20px) scale(.94,1.1)}65%{transform:scale(1.12,.86)}}@keyframes nod{40%{transform:translateY(-7px) rotate(-6deg)}70%{transform:rotate(5deg)}}
+@keyframes jelly{20%{transform:scale(1.13,.76)}45%{transform:scale(.93,1.14)}70%{transform:scale(1.04,.94)}}@keyframes gulp{35%{transform:translate(356px,258px) scale(1.18,.86)}65%{transform:translate(356px,258px) scale(.92,1.2)}}
+@keyframes pour{0%{opacity:1;stroke-dashoffset:420}55%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-420}}@keyframes tipR{40%{transform:translateY(-16px) rotate(16deg)}}@keyframes tipL{40%{transform:translateY(-16px) rotate(-16deg)}}
+@keyframes swipe{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
