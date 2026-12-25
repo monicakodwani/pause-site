@@ -1,6 +1,46 @@
 // Generated from the French curriculum files. Do not edit.
 window.COURSE = {
  "chapters": {
+  "G-location-basic": {
+   "title": "Location prepositions and adverbs",
+   "module": "A1.06",
+   "explanation": "Use dans for inside, sur for on, sous for below, devant for in front, derrière for behind, entre for between, à côté de for next to and près de for near. Ici/là are place adverbs. With de + le/les, use du/des; learn the full contraction later.",
+   "examples": [
+    {
+     "fr": "Le sac est sous la table.",
+     "en": "The bag is under the table."
+    },
+    {
+     "fr": "La pharmacie est près de la gare.",
+     "en": "The pharmacy is near the station."
+    }
+   ],
+   "contrast": {
+    "mistake": "Le livre est dans la table. (on the surface)",
+    "preferred": "Le livre est sur la table.",
+    "why": "Sur indicates position on a surface."
+   },
+   "exercises": [
+    {
+     "id": "G-location-basic-Q01",
+     "prompt": "The cat is behind the door: Le chat est ___ la porte.",
+     "answers": [
+      "derrière"
+     ],
+     "solution": "derrière",
+     "feedback": "Derrière means behind."
+    },
+    {
+     "id": "G-location-basic-Q02",
+     "prompt": "The bag is inside the car: Le sac est ___ la voiture.",
+     "answers": [
+      "dans"
+     ],
+     "solution": "dans",
+     "feedback": "Dans indicates inside."
+    }
+   ]
+  },
   "G-adjective-gender": {
    "title": "Adjective gender",
    "module": "A1.03",
@@ -118,46 +158,6 @@ window.COURSE = {
      ],
      "solution": "manteau bleu",
      "feedback": "Colour follows the noun."
-    }
-   ]
-  },
-  "G-location-basic": {
-   "title": "Location prepositions and adverbs",
-   "module": "A1.06",
-   "explanation": "Use dans for inside, sur for on, sous for below, devant for in front, derrière for behind, entre for between, à côté de for next to and près de for near. Ici/là are place adverbs. With de + le/les, use du/des; learn the full contraction later.",
-   "examples": [
-    {
-     "fr": "Le sac est sous la table.",
-     "en": "The bag is under the table."
-    },
-    {
-     "fr": "La pharmacie est près de la gare.",
-     "en": "The pharmacy is near the station."
-    }
-   ],
-   "contrast": {
-    "mistake": "Le livre est dans la table. (on the surface)",
-    "preferred": "Le livre est sur la table.",
-    "why": "Sur indicates position on a surface."
-   },
-   "exercises": [
-    {
-     "id": "G-location-basic-Q01",
-     "prompt": "The cat is behind the door: Le chat est ___ la porte.",
-     "answers": [
-      "derrière"
-     ],
-     "solution": "derrière",
-     "feedback": "Derrière means behind."
-    },
-    {
-     "id": "G-location-basic-Q02",
-     "prompt": "The bag is inside the car: Le sac est ___ la voiture.",
-     "answers": [
-      "dans"
-     ],
-     "solution": "dans",
-     "feedback": "Dans indicates inside."
     }
    ]
   },
@@ -604,61 +604,6 @@ window.COURSE = {
   }
  },
  "dialogues": {
-  "D-A1.03-01": {
-   "title": "Looking at a photograph",
-   "module": "A1.03",
-   "context": "A friend shows you a fictional family photo.",
-   "you": "A",
-   "turns": [
-    {
-     "speaker": "A",
-     "fr": "C'est qui ?",
-     "en": "Who's that?"
-    },
-    {
-     "speaker": "B",
-     "fr": "C'est mon frère. Il s'appelle Karim.",
-     "en": "That's my brother. His name is Karim."
-    },
-    {
-     "speaker": "A",
-     "fr": "Il est grand ! Tu as une sœur aussi ?",
-     "en": "He's tall! Do you have a sister too?"
-    },
-    {
-     "speaker": "B",
-     "fr": "Non, je n'ai pas de sœur. Et toi ?",
-     "en": "No, I don't have a sister. And you?"
-    },
-    {
-     "speaker": "A",
-     "fr": "J'ai une sœur et deux chattes.",
-     "en": "I have a sister and two female cats.",
-     "cue": "Say that you have a sister and two cats."
-    },
-    {
-     "speaker": "B",
-     "fr": "Ah, tu as deux chats !",
-     "en": "Oh, you have two cats!"
-    }
-   ],
-   "surprise": {
-    "fr": "Tu as un chien ?",
-    "en": "Do you have a dog?",
-    "reply": {
-     "fr": "Non, je n'ai pas de chien.",
-     "en": "No, I don't have a dog."
-    }
-   },
-   "task": {
-    "prompt": "Describe two people or pets in an invented photograph and ask about the other person's family or pets.",
-    "check": [
-     "Introduce someone",
-     "describe a trait",
-     "answer a yes/no question."
-    ]
-   }
-  },
   "D-A1.06-01": {
    "title": "Arriving at an apartment",
    "module": "A1.06",
@@ -711,6 +656,61 @@ window.COURSE = {
      "Ask about rooms",
      "locate the key",
      "ask about nearby transport."
+    ]
+   }
+  },
+  "D-A1.03-01": {
+   "title": "Looking at a photograph",
+   "module": "A1.03",
+   "context": "A friend shows you a fictional family photo.",
+   "you": "A",
+   "turns": [
+    {
+     "speaker": "A",
+     "fr": "C'est qui ?",
+     "en": "Who's that?"
+    },
+    {
+     "speaker": "B",
+     "fr": "C'est mon frère. Il s'appelle Karim.",
+     "en": "That's my brother. His name is Karim."
+    },
+    {
+     "speaker": "A",
+     "fr": "Il est grand ! Tu as une sœur aussi ?",
+     "en": "He's tall! Do you have a sister too?"
+    },
+    {
+     "speaker": "B",
+     "fr": "Non, je n'ai pas de sœur. Et toi ?",
+     "en": "No, I don't have a sister. And you?"
+    },
+    {
+     "speaker": "A",
+     "fr": "J'ai une sœur et deux chattes.",
+     "en": "I have a sister and two female cats.",
+     "cue": "Say that you have a sister and two cats."
+    },
+    {
+     "speaker": "B",
+     "fr": "Ah, tu as deux chats !",
+     "en": "Oh, you have two cats!"
+    }
+   ],
+   "surprise": {
+    "fr": "Tu as un chien ?",
+    "en": "Do you have a dog?",
+    "reply": {
+     "fr": "Non, je n'ai pas de chien.",
+     "en": "No, I don't have a dog."
+    }
+   },
+   "task": {
+    "prompt": "Describe two people or pets in an invented photograph and ask about the other person's family or pets.",
+    "check": [
+     "Introduce someone",
+     "describe a trait",
+     "answer a yes/no question."
     ]
    }
   },

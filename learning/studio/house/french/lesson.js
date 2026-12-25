@@ -84,128 +84,6 @@ window.LESSONS = { "ou-est-le-chat": {
  },
  "stops": [
   {
-   "id": "affiche",
-   "activity": "poster",
-   "place": "L'affiche",
-   "placeEn": "The poster",
-   "concept": "Adjectives agree with the noun",
-   "patterns": [
-    "explore-rule",
-    "creative-project",
-    "prediction-reveal"
-   ],
-   "intro": "First, a missing-cat poster. Make the cat whoever you like. It stays with you for the whole story.",
-   "lines": [
-    "{taille} {chat|chatte} {couleur}, très {trait}.",
-    "{Il|Elle} a les yeux verts.",
-    "Vous l'avez {vu|vue} ?"
-   ],
-   "linesEn": [
-    "{tailleEn} {couleurEn} cat, very {traitEn}.",
-    "{He|She} has green eyes.",
-    "Have you seen {him|her}?"
-   ],
-   "nudge": "Now flip chat to chatte, and watch the ends of the words.",
-   "noticed": "The describing words follow the cat. Most wake up a letter that was asleep.",
-   "sleepers": [
-    {
-     "m": "petit",
-     "asleep": "t",
-     "f": "petite",
-     "sound": "you hear the t"
-    },
-    {
-     "m": "grand",
-     "asleep": "d",
-     "f": "grande",
-     "sound": "you hear the d"
-    },
-    {
-     "m": "gris",
-     "asleep": "s",
-     "f": "grise",
-     "sound": "you hear a z"
-    }
-   ],
-   "predict": {
-    "ask": "Another cat strolls past: une chatte. Which ending does she need?",
-    "items": [
-     {
-      "m": "patient",
-      "stem": "patient",
-      "options": [
-       "e",
-       "se",
-       "nothing"
-      ],
-      "answer": "e",
-      "f": "patiente",
-      "en": "patient",
-      "why": "The usual way: add e, and the t wakes up."
-     },
-     {
-      "m": "heureux",
-      "stem": "heureu",
-      "options": [
-       "xe",
-       "se",
-       "nothing"
-      ],
-      "answer": "se",
-      "f": "heureuse",
-      "en": "happy",
-      "why": "Words in -eux swap the x for se, like curieux and curieuse."
-     },
-     {
-      "m": "calme",
-      "stem": "calme",
-      "options": [
-       "e",
-       "se",
-       "nothing"
-      ],
-      "answer": "nothing",
-      "f": "calme",
-      "en": "calm",
-      "why": "It already ends in e, so nothing changes. Same with timide."
-     }
-    ]
-   },
-   "idea": {
-    "title": "Describing words copy the noun",
-    "rows": [
-     [
-      "petit → petite",
-      "usually add e"
-     ],
-     [
-      "curieux → curieuse",
-      "-eux becomes -euse"
-     ],
-     [
-      "timide → timide",
-      "already ends in e: no change"
-     ],
-     [
-      "blanc → blanche, roux → rousse, gentil → gentille",
-      "a few go their own way"
-     ]
-    ],
-    "note": "Color goes after the noun: un chat noir. Petit and grand usually go before it: un petit chat. One warning: une chatte is a female cat, but also rude slang. With strangers, people simply say mon chat."
-   },
-   "course": {
-    "chapters": [
-     "G-adjective-gender",
-     "G-colour-agreement",
-     "G-adjective-placement"
-    ],
-    "dialogue": {
-     "id": "D-A1.03-01",
-     "partner": "voisin"
-    }
-   }
-  },
-  {
    "id": "appartement",
    "activity": "room",
    "place": "L'appartement",
@@ -319,6 +197,128 @@ window.LESSONS = { "ou-est-le-chat": {
     "dialogue": {
      "id": "D-A1.06-01",
      "partner": "colette"
+    }
+   }
+  },
+  {
+   "id": "affiche",
+   "activity": "poster",
+   "place": "L'affiche",
+   "placeEn": "The poster",
+   "concept": "Adjectives agree with the noun",
+   "patterns": [
+    "explore-rule",
+    "creative-project",
+    "prediction-reveal"
+   ],
+   "intro": "Time for a missing-cat poster. Make the cat whoever you like. It stays with you for the whole story.",
+   "lines": [
+    "{taille} {chat|chatte} {couleur}, très {trait}.",
+    "{Il|Elle} a les yeux verts.",
+    "Vous l'avez {vu|vue} ?"
+   ],
+   "linesEn": [
+    "{tailleEn} {couleurEn} cat, very {traitEn}.",
+    "{He|She} has green eyes.",
+    "Have you seen {him|her}?"
+   ],
+   "nudge": "Now flip chat to chatte, and watch the ends of the words.",
+   "noticed": "The describing words follow the cat. Most wake up a letter that was asleep.",
+   "sleepers": [
+    {
+     "m": "petit",
+     "asleep": "t",
+     "f": "petite",
+     "sound": "you hear the t"
+    },
+    {
+     "m": "grand",
+     "asleep": "d",
+     "f": "grande",
+     "sound": "you hear the d"
+    },
+    {
+     "m": "gris",
+     "asleep": "s",
+     "f": "grise",
+     "sound": "you hear a z"
+    }
+   ],
+   "predict": {
+    "ask": "Another cat strolls past: une chatte. Which ending does she need?",
+    "items": [
+     {
+      "m": "patient",
+      "stem": "patient",
+      "options": [
+       "e",
+       "se",
+       "nothing"
+      ],
+      "answer": "e",
+      "f": "patiente",
+      "en": "patient",
+      "why": "The usual way: add e, and the t wakes up."
+     },
+     {
+      "m": "heureux",
+      "stem": "heureu",
+      "options": [
+       "xe",
+       "se",
+       "nothing"
+      ],
+      "answer": "se",
+      "f": "heureuse",
+      "en": "happy",
+      "why": "Words in -eux swap the x for se, like curieux and curieuse."
+     },
+     {
+      "m": "calme",
+      "stem": "calme",
+      "options": [
+       "e",
+       "se",
+       "nothing"
+      ],
+      "answer": "nothing",
+      "f": "calme",
+      "en": "calm",
+      "why": "It already ends in e, so nothing changes. Same with timide."
+     }
+    ]
+   },
+   "idea": {
+    "title": "Describing words copy the noun",
+    "rows": [
+     [
+      "petit → petite",
+      "usually add e"
+     ],
+     [
+      "curieux → curieuse",
+      "-eux becomes -euse"
+     ],
+     [
+      "timide → timide",
+      "already ends in e: no change"
+     ],
+     [
+      "blanc → blanche, roux → rousse, gentil → gentille",
+      "a few go their own way"
+     ]
+    ],
+    "note": "Color goes after the noun: un chat noir. Petit and grand usually go before it: un petit chat. One warning: une chatte is a female cat, but also rude slang. With strangers, people simply say mon chat."
+   },
+   "course": {
+    "chapters": [
+     "G-adjective-gender",
+     "G-colour-agreement",
+     "G-adjective-placement"
+    ],
+    "dialogue": {
+     "id": "D-A1.03-01",
+     "partner": "voisin"
     }
    }
   },
@@ -3076,4 +3076,167 @@ window.LESSONS = { "ou-est-le-chat": {
    ]
   }
  }
+}, "le-chemin": {
+ "id": "le-chemin",
+ "status": "story draft",
+ "statusNote": "The order of the street, and what each stop lets a beginner say. It adds no new material: the phrases come from the stops themselves, and \"theatre\" is le-petit-theatre.json. No French teacher has checked it. {a|b} works as in ou-est-le-chat.json.",
+ "start": "Eight stops, in order. You don't need any French yet.",
+ "free": "Nothing is locked, so wander if you like.",
+ "walk": "The cat has been this way, and left some French behind. What does it mean?",
+ "steps": [
+  {
+   "id": "appartement",
+   "can": "say where things are",
+   "bridge": "The cat is missing. Look around the apartment first.",
+   "says": [
+    [
+     "sur la table",
+     "on the table"
+    ],
+    [
+     "sous la table",
+     "under the table"
+    ],
+    [
+     "dans la boîte",
+     "in the box"
+    ]
+   ]
+  },
+  {
+   "id": "affiche",
+   "can": "describe a cat",
+   "bridge": "Nowhere in the apartment. You can say where it isn't, so now say what it looks like.",
+   "says": [
+    [
+     "{un petit chat|une petite chatte}",
+     "a small cat"
+    ],
+    [
+     "très {curieux|curieuse}",
+     "very curious"
+    ],
+    [
+     "Vous l'avez {vu|vue} ?",
+     "Have you seen {him|her}?"
+    ]
+   ]
+  },
+  {
+   "id": "cafe",
+   "can": "order a coffee",
+   "bridge": "Take your poster to the café. The waiter will ask what the cat looks like.",
+   "says": [
+    [
+     "Je voudrais un café.",
+     "I would like a coffee."
+    ],
+    [
+     "Bonjour !",
+     "Hello!"
+    ],
+    [
+     "s'il vous plaît",
+     "please"
+    ]
+   ]
+  },
+  {
+   "id": "marche",
+   "can": "guess le or la",
+   "bridge": "You have asked for un café. At the market, everything is either le or la.",
+   "says": [
+    [
+     "la baguette",
+     "the baguette"
+    ],
+    [
+     "le fromage",
+     "the cheese"
+    ],
+    [
+     "le gâteau",
+     "the cake"
+    ]
+   ]
+  },
+  {
+   "id": "perroquet",
+   "can": "say it isn't so",
+   "bridge": "You can say what is there. Now a parrot is lying to you, so learn to say not.",
+   "says": [
+    [
+     "{Il|Elle} ne dort pas.",
+     "{He|She} isn't sleeping."
+    ],
+    [
+     "{Il|Elle} ne mange plus.",
+     "{He|She} isn't eating anymore."
+    ],
+    [
+     "{Il|Elle} ne mange rien.",
+     "{He|She} eats nothing."
+    ]
+   ]
+  },
+  {
+   "id": "maison",
+   "can": "say what happened",
+   "bridge": "So far it has all been now. In the big house, find out what happened before you came.",
+   "says": [
+    [
+     "{Il|Elle} est {monté|montée}.",
+     "{He|She} went up."
+    ],
+    [
+     "{Il|Elle} est {sorti|sortie}.",
+     "{He|She} went out."
+    ],
+    [
+     "{Il|Elle} a mangé le gâteau.",
+     "{He|She} ate the cake."
+    ]
+   ]
+  },
+  {
+   "id": "enquete",
+   "can": "tell a whole story",
+   "bridge": "Where, what, not, and what happened: tonight you need all of it to find the cat.",
+   "says": [
+    [
+     "D'abord,",
+     "First,"
+    ],
+    [
+     "Ensuite,",
+     "Next,"
+    ],
+    [
+     "Enfin,",
+     "Finally,"
+    ]
+   ]
+  },
+  {
+   "id": "theatre",
+   "can": "put on your own play",
+   "bridge": "The cat is home, and now the street wants a show. This time you write the lines.",
+   "says": [
+    [
+     "J'ai faim.",
+     "I am hungry."
+    ],
+    [
+     "Tu es en retard.",
+     "You are late."
+    ],
+    [
+     "Nous allons prendre le bus.",
+     "We are going to take the bus."
+    ]
+   ]
+  }
+ ],
+ "finale": "Curtain! You followed the trail from one end of the street to the other.",
+ "beyond": "You have walked all eight stops. Next comes the whole beginner course, one small step at a time."
 } };

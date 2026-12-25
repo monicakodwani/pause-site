@@ -42,7 +42,7 @@ const THEATRE = (() => {
       <div class="row keep"><button class="also" data-keep>Keep this line for my play</button><span class="say" role="status"></span></div><p class="aside"></p></div></div>`));
     const boss = mood => { $(el, '.boss svg').innerHTML = ART.person('bravo', mood); };
     const ask = (reply = '') => {
-      const q = R[k]; $(el, '.wants').innerHTML = q ? `<p class="from">Madame Bravo wants:</p><p class="goal">${q.ask}</p><p class="reply">${reply || `Request ${k + 1} of ${R.length}. Tap an actor, a time, and something to do.`}</p>` : `<p class="from">Madame Bravo</p><p class="goal">${reply ? 'That was the last one!' : 'No more requests.'}</p><p class="reply">${reply ? `${reply} ` : ''}${T.director.end} Play as long as you like.</p>`;
+      const q = R[k]; $(el, '.wants').innerHTML = q ? `<p class="from">Madame Bravo wants:</p><p class="goal">${q.ask}</p><p class="reply">${reply || `Request ${k + 1} of ${R.length}. Tap an actor, a time, and something to do.`}</p>` : `<p class="from">Madame Bravo</p><p class="goal">${reply ? 'That was the last one!' : 'No more requests.'}</p><p class="reply">${reply ? `${reply} ` : ''}${T.director.end} Stay as long as you like, or <a href="#theatre/pieces">go on to the plays</a>.</p>`;
     };
     const draw = (loud, what) => {
       const none = !s.who.length, x = none ? null : lineFor(s);
@@ -98,8 +98,8 @@ const THEATRE = (() => {
     const bow = () => {
       (mine.played ??= {})[p.id] = 1; save(); world.innerHTML = PUPPET.duo(p, 'danse'); strip(them, partner, p.last, p.lastEn, [...texts, [p.last, p.lastEn]]); strip(him, 'Hector', 'Merci ! Merci !', 'Thank you! Thank you!', says); tell([p.last, 'Merci ! Merci !']); mood('clap');
       const all = gags(p), seen = all.filter(x => mine.gags?.[x]).length, n = T.plays[T.plays.indexOf(p) + 1]; prompt.textContent = seen < all.length ? `Applause! You saw ${seen} of its ${all.length} disasters.` : 'Applause! And you saw every disaster there is.'; $(el, '.count').textContent = 'The end';
-      const more = h(`<div class="row"><button data-x="again">Play it again, with French slips only</button>${n ? '<button data-x="next">Next play</button>' : ''}<button data-x="all">All the plays</button></div>`);
-      more.onclick = e => { const x = e.target.dataset.x; if (x === 'again') { bare2 = true; i = 0; scene(); } else if (x) location.hash = x === 'next' ? `theatre/pieces/${n.id}` : 'theatre/pieces'; };
+      const more = h(`<div class="row"><button data-x="again">Play it again, with French slips only</button>${n ? '<button data-x="next">Next play</button>' : ''}<button data-x="all">All the plays</button><button data-x="own">Now make your own</button></div>`);
+      more.onclick = e => { const x = e.target.dataset.x; if (x === 'again') { bare2 = true; i = 0; scene(); } else if (x) location.hash = x === 'next' ? `theatre/pieces/${n.id}` : x === 'own' ? 'theatre/ma-piece' : 'theatre/pieces'; };
       hand.className = 'slips one1'; hand.replaceChildren(more);
     };
     $(el, '.drapes').innerHTML = PUPPET.curtains(); requestAnimationFrame(() => $(el, '.drapes').classList.add('open')); scene();
@@ -110,7 +110,8 @@ const THEATRE = (() => {
     let timer = 0; mine.script ??= []; const pick = l => l[Math.floor(Math.random() * l.length)];
     const random = () => { const last = mine.script.at(-1), m = pick(T.moves.filter(x => x.id !== last?.move)).id, n = 1 + Math.floor(Math.random() * 3); return { who: sorted([...ORDER].sort(() => Math.random() - .5).slice(0, n)), move: m, time: pick(T.times).id }; };
     el.append(h(`<div class="act own"><div class="house"><div class="stagebox">${frame('<g class="back"></g><g class="players"></g><g class="signs"></g><g class="crowd"></g><g class="drapes"></g>', 'The stage for your play')}</div><div class="caption"><p class="big" lang="fr"></p><p class="gl"></p></div></div>
-      <div class="desk paper2"><label class="ttl">Your play is called <input id="playname" maxlength="40" autocomplete="off"></label><ol class="script"></ol><div class="row"><button class="go" data-a="play">Raise the curtain</button><button data-a="deal">Add a surprise line</button><button data-a="rehearse">Make a line in the rehearsal</button></div><div class="slot"></div></div></div>`));
+      <div class="desk paper2"><label class="ttl">Your play is called <input id="playname" maxlength="40" autocomplete="off"></label><ol class="script"></ol><div class="row"><button class="go" data-a="play">Raise the curtain</button><button data-a="deal">Add a surprise line</button><button data-a="rehearse">Make a line in the rehearsal</button></div><div class="slot"></div></div></div>`), h('<div class="after3"></div>'));
+    const curtain = () => { $(el, '.after3').replaceChildren(PART.finish({ done() {}, learned: () => TRAIL.learned('theatre'), nextButton: () => TRAIL.onward('theatre') }, TRAIL.T.finale)); $(el, '.after3').scrollIntoView({ block: 'end', behavior: still() ? 'auto' : 'smooth' }); };
     const name = $(el, '#playname'), title = () => name.value.trim() || 'Une journée très longue', show = (fr, en) => { $(el, '.caption .big').innerHTML = fr; $(el, '.caption .gl').textContent = en; };
     name.value = mine.name || ''; name.placeholder = 'Une journée très longue'; name.oninput = () => { mine.name = name.value; save(); rest(); };
     $(el, '.crowd').innerHTML = PUPPET.crowd(); $(el, '.drapes').innerHTML = PUPPET.curtains();
@@ -124,7 +125,7 @@ const THEATRE = (() => {
       let i = -1; $(el, '[data-a=play]').textContent = 'Stop'; el.classList.remove('clap'); $(el, '.stagebox').scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
       const next = () => {
         if (!el.isConnected) return clearInterval(timer); i++; const x = mine.script[i];
-        if (!x) { if (i === mine.script.length) { $(el, '.players').innerHTML = four({ who: ORDER, move: 'plage', time: 'present' }); el.classList.add('clap'); show('Fin !', 'The end! Everybody claps.'); speak('Fin !'); $$(el, '.script li').forEach(y => y.classList.remove('on')); return; } mine.finale = 1; save(); return stop(); }
+        if (!x) { if (i === mine.script.length) { $(el, '.players').innerHTML = four({ who: ORDER, move: 'plage', time: 'present' }); el.classList.add('clap'); show('Fin !', 'The end! Everybody claps.'); speak('Fin !'); $$(el, '.script li').forEach(y => y.classList.remove('on')); return; } mine.finale = 1; state.seen.theatre = true; save(); stop(); curtain(); return; }
         const l = lineFor(x); $(el, '.back').innerHTML = scenery(x.time); $(el, '.signs').innerHTML = sign(x.time); $(el, '.players').innerHTML = four(x); $(el, '.players').setAttribute('class', `players t-${x.time}`); drapes(true); show(l.html, l.en); speak(l.fr);
         $$(el, '.script li').forEach((y, k) => y.classList.toggle('on', k === i));
       };

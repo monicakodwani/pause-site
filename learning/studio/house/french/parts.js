@@ -28,7 +28,7 @@ const PART = {
     return box;
   },
   // The line that closes a stop and points onward
-  finish(api, text) { api.done(); const p = h(`<div class="finish" role="status"><svg viewBox="-64 -84 128 92" aria-hidden="true">${CAT.head({ ...state.cat, mood: 'happy' })}</svg><p></p></div>`); $(p, 'p').textContent = say(text); p.append(api.nextButton()); if (api.dialogue) setTimeout(() => p.after(ENCORE.offer(api.dialogue))); return p; },
+  finish(api, text) { api.done(); const p = h(`<div class="finish" role="status"><svg viewBox="-64 -84 128 92" aria-hidden="true">${CAT.head({ ...state.cat, mood: 'happy' })}</svg><p></p></div>`); $(p, 'p').textContent = say(text); if (api.learned) p.append(api.learned()); p.append(api.nextButton()); if (api.dialogue) setTimeout(() => p.after(ENCORE.offer(api.dialogue))); return p; },
   // Slides things from where they were to where they are now
   glide(els, change) {
     const was = new Map(els.map(e => [e, e.getBoundingClientRect()])); change(); if (still()) return;

@@ -232,6 +232,36 @@ window.PUZZLE_ROOM = {
      "learn": "You held several maybes in your head at once. That is the whole art of a logic puzzle."
     }
    ],
+   "more": "then a new dinner every night",
+   "fresh": [
+    {
+     "label": "Tonight",
+     "daily": true,
+     "goal": "Tonight's dinner is the same for everyone who opens it today. Tap a guest, then a chair."
+    },
+    {
+     "label": "Small",
+     "columns": 3,
+     "goal": "Six guests, new notes. Tap a guest, then a chair."
+    },
+    {
+     "label": "Big",
+     "columns": 4,
+     "goal": "Eight guests, new notes. Tap a guest, then a chair."
+    },
+    {
+     "label": "One fib",
+     "columns": 3,
+     "fib": true,
+     "goal": "The magpie swapped one note for a fib. Seat everyone so that exactly one note is wrong. Tap a note to mark the one you suspect."
+    }
+   ],
+   "dark": [
+    "Who turned out the lights?",
+    "Nobody touch the soup.",
+    "Was that my foot?",
+    "I can see perfectly well."
+   ],
    "voice": {
     "fox": [
      "Is there an exit nearby?",
@@ -266,7 +296,159 @@ window.PUZZLE_ROOM = {
      "I've eaten the menu."
     ]
    },
-   "cheers": "To absent moths!"
+   "cheers": "To absent moths!",
+   "dinners": {
+    "id": "dinners",
+    "note": "Words for the dinners that are made up fresh each time. 'one' has a reason for each guest and rule, 'two' has lines for any pair ({a} and {b}), and 'evenings' says what happened after dinner between two guests who sat side by side. Rules are the same words as in puzzle-room.json. Translate the text and the dinners follow.",
+    "short": {
+     "fox": "Fox",
+     "owl": "Owl",
+     "bear": "Bear",
+     "goose": "Goose",
+     "rabbit": "Rabbit",
+     "cat": "Pip",
+     "frog": "Frog",
+     "goat": "Goat"
+    },
+    "names": [
+     "The draughty dinner",
+     "The soup incident",
+     "A dinner in poor taste",
+     "The long goodbye",
+     "Fish, again",
+     "The polite argument",
+     "The birthday nobody mentioned",
+     "Supper by accident",
+     "The borrowed tablecloth",
+     "One bread roll short",
+     "The dinner before the storm",
+     "A reunion of sorts",
+     "The very quiet dessert",
+     "Dinner with excuses",
+     "The mustard question",
+     "Eight o'clock sharp"
+    ],
+    "one": {
+     "fire": {
+      "fox": "Fox sits on the fire side. The light does wonders for the tail.",
+      "owl": "Owl is on the fire side, being cold and saying so.",
+      "bear": "Bear has the fire side, and was asleep by the soup last time.",
+      "goose": "Goose insists on the fire side, for the feathers.",
+      "rabbit": "Rabbit takes the fire side, with both feet up.",
+      "cat": "Pip is on the fire side. Pip was there before the house was.",
+      "frog": "Frog tries the fire side tonight and regrets it.",
+      "goat": "Goat is on the fire side, near the kindling. For a snack."
+     },
+     "cool": {
+      "fox": "Fox stays away from the fire side. Sparks.",
+      "owl": "Owl is not on the fire side, and has written a letter about it.",
+      "bear": "Bear is not on the fire side. Bear is already wearing a bear.",
+      "goose": "Goose won't sit on the fire side. Goose has seen the cookbook.",
+      "rabbit": "Rabbit keeps off the fire side. It makes the ears itch.",
+      "cat": "Pip is not on the fire side, out of spite.",
+      "frog": "Frog can't sit on the fire side. Frog would dry out.",
+      "goat": "Goat is banned from the fire side after last time."
+     },
+     "window": {
+      "fox": "Fox is at the window end, watching the henhouse. For its safety.",
+      "owl": "Owl has the window end and a clear view of the mice.",
+      "bear": "Bear is at the window end, because that's where the pie cools.",
+      "goose": "Goose is at the window end, honking at passers-by.",
+      "rabbit": "Rabbit takes the window end, to see who's coming.",
+      "cat": "Pip needs the window end. Birds.",
+      "frog": "Frog is at the window end, hoping for rain.",
+      "goat": "Goat is at the window end. The curtains are delicious."
+     },
+     "door": {
+      "fox": "Fox is at the door end, coat still on.",
+      "owl": "Owl sits at the door end and checks the invitations.",
+      "bear": "Bear is at the door end. Nobody else got past Bear.",
+      "goose": "Goose is at the door end, and nobody leaves without a honk.",
+      "rabbit": "Rabbit is at the door end, already late for something else.",
+      "cat": "Pip is at the door end, wanting out. Then in. Then out.",
+      "frog": "Frog is at the door end, near the puddle.",
+      "goat": "Goat is at the door end, eating the doormat."
+     },
+     "middle": {
+      "fox": "Fox is not at either end. An audience works best on both sides.",
+      "owl": "Owl is not at either end, and can correct everybody from there.",
+      "bear": "Bear is not at either end. All the dishes pass by.",
+      "goose": "Goose is not at either end. Goose wants to be asked things.",
+      "rabbit": "Rabbit is not at either end. Too exposed.",
+      "cat": "Pip is not at either end, and is mostly on the table.",
+      "frog": "Frog is not at either end, beside the finger bowls.",
+      "goat": "Goat is not at either end. The flowers are in the middle."
+     }
+    },
+    "two": {
+     "opposite": [
+      "{a} sits straight across from {b}, to keep an eye on things.",
+      "{a} and {b} are straight across from each other. They play footsie. Badly.",
+      "{a} is straight across from {b}. They're having a staring contest.",
+      "Straight across from {b}: {a}, telling the same story again.",
+      "{a} wants to sit straight across from {b}, and pass the salt very slowly."
+     ],
+     "beside": [
+      "{a} sits right beside {b}. They share a napkin.",
+      "{a} and {b} are side by side, whispering.",
+      "{a} is next to {b}, who owes {a} a favor.",
+      "{a} sits next to {b} and steals the crusts.",
+      "Side by side: {a} and {b}. They arrived together and won't say why."
+     ],
+     "notBeside": [
+      "{a} won't sit next to {b}. There was a boat involved.",
+      "Don't put {a} next to {b}. The elbows.",
+      "{a} and {b} are not side by side. It's better for the plates.",
+      "{a} is not next to {b}, who hums.",
+      "Not side by side, please: {a} and {b}. Remember the trifle."
+     ],
+     "sameSide": [
+      "{a} and {b} are on the same side of the table, and of most arguments.",
+      "{a} is on the same side of the table as {b}. They like the same draught.",
+      "{a} and {b} share a side of the table, so neither has to look at the other."
+     ],
+     "otherSide": [
+      "{a} and {b} are not on the same side of the table. Something about a race.",
+      "{a} wants the whole table between them: {b} is on the other side.",
+      "{a} is on the other side of the table from {b}, out of reach."
+     ],
+     "notOpposite": [
+      "{a} is not straight across from {b}. The chewing.",
+      "{a} can't sit straight across from {b} without laughing.",
+      "{a} and {b} are not straight across from each other. Too many questions."
+     ]
+    },
+    "evenings": {
+     "bear+cat": "Pip fell asleep in Bear's lap. Bear hasn't moved since.",
+     "bear+fox": "Fox taught Bear a card game. Fox now owns Bear's hat.",
+     "bear+frog": "Bear mistook Frog for a lime. They're laughing about it now.",
+     "bear+goat": "Bear and Goat finished the soup, then the bowls.",
+     "bear+goose": "Goose told Bear a secret. Bear told the soup.",
+     "bear+owl": "Bear and Owl settled their old argument and began a new one.",
+     "bear+rabbit": "Rabbit borrowed Bear's coat and got lost in it until dessert.",
+     "cat+fox": "Pip and Fox agreed that neither had touched the cheese.",
+     "cat+frog": "Pip put one paw on Frog, very gently, for an hour.",
+     "cat+goat": "Goat ate the tablecloth from one end. Pip was asleep on the other.",
+     "cat+goose": "Pip knocked over nine glasses, looking Goose in the eye each time.",
+     "cat+owl": "Pip and Owl discussed mice until the candles gave out.",
+     "cat+rabbit": "Rabbit dared Pip to a race. Pip declined to begin.",
+     "fox+frog": "Fox asked Frog for the recipe. Frog hopped it.",
+     "fox+goat": "Goat ate Fox's alibi.",
+     "fox+goose": "Fox walked Goose home. Goose brought an umbrella and a witness.",
+     "fox+owl": "Owl asked Fox eleven questions. Fox answered a different eleven.",
+     "fox+rabbit": "Fox and Rabbit left by separate windows.",
+     "frog+goat": "Frog sang. Goat ate the sheet music. Everyone thanked Goat.",
+     "frog+goose": "Goose and Frog sang a duet. The neighbors moved.",
+     "frog+owl": "Owl explained ponds to Frog for forty minutes.",
+     "frog+rabbit": "Frog and Rabbit had a jumping contest. The ceiling won.",
+     "goat+goose": "Goose made a speech. Goat ate the second page, which helped.",
+     "goat+owl": "Owl read a poem. Goat had it for dessert.",
+     "goat+rabbit": "Goat and Rabbit split the last carrot with a ruler.",
+     "goose+owl": "Goose and Owl corrected each other's grammar until one.",
+     "goose+rabbit": "Rabbit said goodnight at nine. Goose was still saying it at eleven.",
+     "owl+rabbit": "Rabbit left in a hurry with Owl's glasses on."
+    }
+   }
   },
   "river": {
    "title": "The ferry",
@@ -606,6 +788,36 @@ window.PUZZLE_ROOM = {
      "learn": "The game is called Nim. Pip has been playing it since kittenhood."
     }
    ],
+   "more": "then three new games against Pip",
+   "fresh": [
+    {
+     "label": "Rotten fish",
+     "kind": "rotten",
+     "goal": "Same rules, but the last fish has gone off. Take as many as you like from one row, and don't be the one left with the last.",
+     "tip": "Play it like the ordinary game until only one row has more than one fish. Then think about how many single fish you leave.",
+     "learn": "Almost the same game, with a twist right at the end: leave an odd number of single fish instead of an even one."
+    },
+    {
+     "label": "Sardine tin",
+     "kind": "tin",
+     "goal": "Pick a sardine. It goes, with everything below it and to its right. The green one at the top left is rotten, so leave it for Pip.",
+     "tip": "An L with two arms of the same length is a lovely thing to leave behind.",
+     "learn": "This game is called Chomp. From a full tin the first player can always win, but nobody has found a simple rule for how."
+    },
+    {
+     "label": "Washing line",
+     "kind": "line",
+     "goal": "Take one fish, or two that hang side by side. Whoever takes the last fish wins. Tap a fish, then tap it again or tap its neighbor.",
+     "tip": "Gaps matter. Fish with a gap between them can't be taken together, so a clever gap cuts a line in two.",
+     "learn": "This game is called Kayles. If you can split the fish into two matching halves, you can copy Pip to the end."
+    }
+   ],
+   "sleepy": [
+    "Zzz. What? My turn?",
+    "Five more minutes.",
+    "*yawn*"
+   ],
+   "woken": "That woke Pip up. The next one will be harder.",
    "voice": {
     "start": [
      "Mrrp. You first, human."
@@ -627,6 +839,12 @@ window.PUZZLE_ROOM = {
     ],
     "lost": [
      "I wasn't hungry anyway."
+    ],
+    "yuck": [
+     "Bleurgh. You planned that."
+    ],
+    "gift": [
+     "All yours. Enjoy the smell."
     ]
    }
   },

@@ -11,7 +11,7 @@ const PRINT = (() => {
   const at = (x, y, k, body) => `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
 
   const poster = (W, H) => {
-    const lines = LESSON.stops[0].lines.map(l => cap(say(l))), found = state.found, head = say(found ? '{TROUVÉ|TROUVÉE} !' : '{PERDU|PERDUE}'), n = 8, tw = W / n;
+    const lines = LESSON.stops.find(s => s.id === 'affiche').lines.map(l => cap(say(l))), found = state.found, head = say(found ? '{TROUVÉ|TROUVÉE} !' : '{PERDU|PERDUE}'), n = 8, tw = W / n;
     const nz = fit(state.cat.nom, 62, W - 150, 'Grandstander', 800);
     return [P(`M0 0h${W}v${H}H0z`, found ? '#4fd694' : '#ff6b4a') + F(`M44 44H${W - 44}V${H - 150}H44z`, '#ffe066') + T(W / 2, 176, head, fit(head, 128, W - 150, 'Lilita One'), { f: 'Lilita One', a: 'middle', c: '#e02f4b' })
       + O(W / 2, 452, 218, '#3cc6ea') + at(W / 2, 640, 2.05, CAT.sit({ ...state.cat, mood: found ? 'happy' : 'calm' })) + T(W / 2, 740, state.cat.nom, nz, { ...G, a: 'middle' })

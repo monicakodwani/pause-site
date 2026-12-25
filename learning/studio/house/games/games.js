@@ -5,29 +5,53 @@ const piece = (id, label, body, cls = '') => `<g id="${id}" class="tap ${cls}" r
 const GAMES = {};
 
 GAMES.party = {
+  // Wall, stripes, floor, under the table, chair, cushion. Each made-up dinner gets one of these rooms
+  looks: [['#7a1f3d', '#8d2a4b', '#3f0f24', '#4d1229', '#c2416b', '#e0648c'], ['#0f5f63', '#17737a', '#06343a', '#084048', '#e07a2f', '#f7a04b'], ['#3a2a86', '#4a38a0', '#1d1450', '#241a5e', '#2fa39a', '#52c9bb'], ['#8a5a12', '#9f6c1c', '#4a2d06', '#573508', '#3f4fb5', '#6878dc'], ['#2f5f3a', '#3b7348', '#15331d', '#1a3d24', '#a8408f', '#cf66b4']],
   spot: (r, i) => { const c = r.columns, gap = Math.min(96, 300 / c), x = 200 + (i % c - (c - 1) / 2) * gap; return [x, i < c ? 128 : 246]; },
   scene(r, g) {
-    const w = Math.min(96, 300 / r.columns) * r.columns + 14, k = r.guests.length;
-    return `<rect width="400" height="360" fill="#7a1f3d"/>${times(9, i => `<path d="M${22 + i * 45} 0v290" stroke="#8d2a4b" stroke-width="12"/>`)}<rect y="290" width="400" height="70" fill="#3f0f24"/>
+    const w = Math.min(96, 300 / r.columns) * r.columns + 14, k = r.guests.length, [wall, stripe, floor, shade, chair, seat] = this.looks[r.look || 0];
+    return `<rect width="400" height="360" fill="${wall}"/>${times(9, i => `<path d="M${22 + i * 45} 0v290" stroke="${stripe}" stroke-width="12"/>`)}<rect y="290" width="400" height="70" fill="${floor}"/>
     <g transform="translate(200 0)"><path d="M-46 0H46V84H-46z" fill="#c9b8a8"/><path d="M-54 0H54V14H-54z" fill="#fff3e0"/><path d="M-30 84V44a30 24 0 0 1 60 0V84z" fill="#2a0c18"/><g class="flame"><path d="M-17 84C-24 62-6 60-8 40 8 50 6 58 10 62 14 58 13 54 13 52 24 68 20 78 16 84z" fill="#ff7a1c"/><path d="M-7 84C-12 72 0 68 0 58 9 68 10 78 6 84z" fill="#ffd23f"/></g></g>
     <g><rect x="0" y="120" width="22" height="116" fill="#fff3e0"/><rect x="0" y="126" width="16" height="104" fill="#23307d"/><circle cx="7" cy="148" r="5" fill="#ffe08a"/><path d="M0 178H16" stroke="#fff3e0" stroke-width="4"/></g>
     <g><path d="M376 112H400V250H376z" fill="#fff3e0"/><path d="M382 118H400V250H382z" fill="#1f7a6b"/><circle cx="387" cy="190" r="3" fill="#ffd23f"/></g>
-    <ellipse cx="200" cy="206" rx="${w / 2 + 14}" ry="46" fill="#4d1229"/><rect x="${200 - w / 2}" y="152" width="${w}" height="70" rx="26" fill="#fff3e0"/><path d="M${200 - w / 2} 186v10a26 26 0 0 0 26 26H${200 + w / 2 - 26}a26 26 0 0 0 26-26v-10a26 26 0 0 1-26 22H${200 - w / 2 + 26}a26 26 0 0 1-26-22z" fill="#e6cdb8"/>
+    <ellipse cx="200" cy="206" rx="${w / 2 + 14}" ry="46" fill="${shade}"/><rect x="${200 - w / 2}" y="152" width="${w}" height="70" rx="26" fill="#fff3e0"/><path d="M${200 - w / 2} 186v10a26 26 0 0 0 26 26H${200 + w / 2 - 26}a26 26 0 0 0 26-26v-10a26 26 0 0 1-26 22H${200 - w / 2 + 26}a26 26 0 0 1-26-22z" fill="#e6cdb8"/>
     ${times(r.columns, i => { const [x] = this.spot(r, i); return `<ellipse cx="${x}" cy="168" rx="13" ry="5" fill="#fff"/><ellipse cx="${x}" cy="168" rx="8" ry="3" fill="#ff7a4d"/><ellipse cx="${x}" cy="201" rx="13" ry="5" fill="#fff"/><ellipse cx="${x}" cy="201" rx="8" ry="3" fill="#ff7a4d"/>`; })}
     <path d="M197 172h6v14h-6z" fill="#fff"/><path d="M200 162c5 5 3 10 0 10s-5-5 0-10z" fill="#ffb02e"/><path d="M190 186h20v4h-20z" fill="#ffb02e"/>
-    ${times(r.columns * 2, i => { const [x, y] = this.spot(r, i); return `<g transform="translate(${x} ${y})">${piece('chair' + i, 'Chair', '<rect x="-23" y="-25" width="46" height="50" rx="12" fill="#c2416b"/><rect x="-17" y="-19" width="34" height="38" rx="8" fill="#e0648c"/>')}</g>`; })}
+    ${times(r.columns * 2, i => { const [x, y] = this.spot(r, i); return `<g transform="translate(${x} ${y})">${piece('chair' + i, 'Chair', `<rect x="-23" y="-25" width="46" height="50" rx="12" fill="${chair}"/><rect x="-17" y="-19" width="34" height="38" rx="8" fill="${seat}"/>`)}</g>`; })}
     ${r.guests.map((w, i) => piece('guest' + i, g.names[w], `<circle r="25" fill="#0000"/><circle class="ring" r="25"/><g class="idle" style="animation-delay:-${i * .37}s"><g class="act">${guest(w)}</g></g>`, 'glide')).join('')}
-    <g font-size="12" font-weight="800" fill="#fff" text-anchor="middle"><text x="4" y="112" text-anchor="start">window</text><text x="396" y="104" text-anchor="end">door</text></g>`;
+    <g font-size="12" font-weight="800" fill="#fff" text-anchor="middle"><text x="4" y="112" text-anchor="start">window</text><text x="396" y="104" text-anchor="end">door</text></g>
+    ${r.fib ? `<g id="thief" class="glide"><g class="idle"><g class="act"><g transform="scale(.72)">${GAMES.magpie.bird}<path d="M4 16V28M14 16V28" stroke="#5a5f7a" stroke-width="3"/><path d="M46-14 70-20 74-2 50 4z" fill="#fff6df"/><path d="M52-10 66-13M53-4 64-7" stroke="#a3401c" stroke-width="2"/></g></g></g></g>` : ''}
+    ${r.fresh ? '<g id="dark"><rect width="400" height="360" fill="#07030f"/><g id="glow"></g></g>' : ''}`;
   },
   play(api) {
     const { round: r, game: g, $ } = api, k = r.guests.length; let held = null, ticked = 0;
     FX.ambient(['ember', 9]);
     const speak = (w, text) => { const s = api.state, chair = s.seats.indexOf(w), [x, y] = chair < 0 ? [200 + (r.guests.indexOf(w) - (k - 1) / 2) * Math.min(62, 384 / k), 328] : this.spot(r, chair); FX.bubble(x, y - 24, text); };
-    const list = document.createElement('ol'); list.className = 'clues'; list.innerHTML = r.clues.map(() => '<li></li>').join(''); r.clues.forEach((c, i) => { list.children[i].textContent = c.text; }); api.extra.append(list);
+    const list = document.createElement('ol'); list.className = 'clues'; list.innerHTML = r.clues.map((_, i) => `<li id="note${i}"></li>`).join(''); r.clues.forEach((c, i) => { list.children[i].textContent = c.text; }); api.extra.append(list);
+    if (r.fib) { // a note can be marked as the fib, just to help you think
+      list.classList.add('fib'); at($('thief'), 92, 62); later(() => { FX.bubble(96, 44, 'I improved one note.', 2600); FX.once($('thief').querySelector('.act'), 'hop'); }, 700);
+      r.clues.forEach((_, i) => { const li = list.children[i]; li.tabIndex = 0; li.setAttribute('role', 'button'); api.tap('note' + i, () => { api.sound(3); api.go({ ...api.state, fib: api.state.fib === i ? null : i }); }); });
+    }
+    // The guest book: what happened after dinner between two guests who sat side by side
+    const book = r.fresh && document.createElement('details'), seen = () => api.memory.evenings ||= [], evenings = g.dinners?.evenings;
+    const write = () => { const n = seen().length; book.hidden = !n; book.innerHTML = '<summary></summary>'; book.firstChild.textContent = `Guest book: ${n} of ${Object.keys(evenings).length} evenings`; for (const e of [...seen()].reverse()) { const p = document.createElement('p'); p.textContent = evenings[e]; book.append(p); } };
+    if (book) { api.extra.append(book); write(); }
+    const evening = s => { // someone new in the book if possible
+      const pairs = s.seats.flatMap((w, i) => i % r.columns < r.columns - 1 ? [[w, s.seats[i + 1]].sort()] : []), pair = pairs.find(p => !seen().includes(p.join('+'))) || api.any(pairs), key = pair.join('+');
+      if (!seen().includes(key)) { seen().push(key); api.keep(); } write();
+      api.result = (r.fib ? `Note ${r.clues.findIndex(c => !Rules.party.clue(s, r, c)) + 1} was the fib. ` : '') + evenings[key];
+      later(() => { for (const w of pair) { const [x, y] = this.spot(r, s.seats.indexOf(w)); FX.once($('guest' + r.guests.indexOf(w)).querySelector('.act'), 'jelly', 700); FX.burst('note', 5, x, y - 26); } speak(pair[0], api.any(g.voice[pair[0]])); }, 1900);
+      if (r.fib) { at($('thief'), 470, -40); }
+    };
+    // Once in a made-up dinner the lights go out, and all you see is eyes
+    let lights = !r.fresh || FX.calm; const blackout = s => {
+      lights = true; if (Rules.party.won(api.state, r)) return; $('glow').innerHTML = s.seats.map((w, i) => { if (!w) return ''; const [x, y] = this.spot(r, i); return `<g transform="translate(${x} ${y - 2})"><circle cx="-7" r="5.5" fill="#ffe08a"/><circle cx="7" r="5.5" fill="#ffe08a"/><circle cx="-7" r="2.4"/><circle cx="7" r="2.4"/></g>`; }).join('');
+      FX.once($('dark'), 'dark', 2300); api.sound(-5); later(() => FX.bubble(200, 104, api.any(g.dark), 1500), 450);
+    };
     const show = s => {
       r.guests.forEach((w, i) => { const chair = s.seats.indexOf(w), [x, y] = chair < 0 ? [200 + (i - (k - 1) / 2) * Math.min(62, 384 / k), 328] : this.spot(r, chair), el = $('guest' + i); at(el, x, y, held === w ? 'scale(1.18)' : ''); el.classList.toggle('held', held === w); el.setAttribute('aria-label', g.names[w] + (chair < 0 ? ', standing' : `, in chair ${chair + 1}`)); });
       s.seats.forEach((w, i) => $('chair' + i).setAttribute('aria-label', `Chair ${i + 1}: ${i < r.columns ? 'fire side' : 'other side'}${i % r.columns === 0 ? ', window end' : i % r.columns === r.columns - 1 ? ', door end' : ''}`));
-      r.clues.forEach((c, i) => { const ok = Rules.party.clue(s, r, c); list.children[i].className = ok ? 'yes' : ok === false ? 'no' : ''; });
+      r.clues.forEach((c, i) => { const ok = Rules.party.clue(s, r, c); list.children[i].className = (ok ? 'yes' : ok === false ? 'no' : '') + (s.fib === i ? ' sus' : ''); if (r.fib) list.children[i].setAttribute('aria-pressed', s.fib === i); }); list.classList.toggle('told', !!r.fib && Rules.party.won(s, r));
     };
     const sit = i => { if (!held) return api.say('Tap a guest first, then a chair.'); const w = held; held = null; api.sound(i); api.go(Rules.party.seat(api.state, w, i)); };
     r.guests.forEach((w, i) => api.tap('guest' + i, () => { const chair = api.state.seats.indexOf(w); if (held && held !== w && chair >= 0) return sit(chair); if (held === w && chair >= 0) { held = null; return api.go(Rules.party.seat(api.state, w, chair)); } held = held === w ? null : w; api.sound(6); show(api.state); if (held) { FX.once($('guest' + i).querySelector('.act'), 'hop'); speak(w, api.any(g.voice[w])); } }));
@@ -35,7 +59,8 @@ GAMES.party = {
     return (s, how) => {
       if (how !== 'say') held = null; show(s); if (how) return;
       const now = r.clues.filter(c => Rules.party.clue(s, r, c)).length; if (now > ticked) { api.sound(9); r.guests.forEach((w, i) => { if (s.seats.includes(w)) FX.once($('guest' + i).querySelector('.act'), 'nod'); }); } ticked = now;
-      if (Rules.party.won(s, r)) { FX.bubble(200, 104, g.cheers, 4000); r.guests.forEach((_, i) => later(() => FX.once($('guest' + i).querySelector('.act'), 'hop', 700), i * 90)); FX.burst('confetti', 70, 200, 150); FX.burst('ember', 30); }
+      const full = s.seats.filter(Boolean).length; if (!lights && full === r.columns + 1) later(() => blackout(s), 500);
+      if (Rules.party.won(s, r)) { if (r.fresh) evening(s); FX.bubble(200, 104, g.cheers, r.fresh ? 1700 : 4000); r.guests.forEach((_, i) => later(() => FX.once($('guest' + i).querySelector('.act'), 'hop', 700), i * 90)); FX.burst('confetti', 70, 200, 150); FX.burst('ember', 30); }
     };
   },
 };
@@ -181,38 +206,76 @@ GAMES.cake = {
 };
 
 GAMES.pip = {
-  place(r, row, k) { return [200 + (k - (r.rows[row] - 1) / 2) * 51, (r.rows.length === 2 ? 232 : 206) + row * 53]; },
+  place(r, row, k) { const wide = Rules.pip.wide(r), n = r.kind === 'tin' ? wide[0] : wide[row]; return [200 + (k - (n - 1) / 2) * 51, (wide.length === 2 ? 232 : 206) + row * 53]; },
   scene(r) {
-    const fish = i => `<path d="M10 0 23-10V10z" fill="${['#ff7a4d', '#ffb02e', '#ff5c9d'][i]}"/><ellipse rx="17" ry="10.5" fill="${['#ff7a4d', '#ffb02e', '#ff5c9d'][i]}"/><path d="M-3-9.5Q4 0-3 9.5" stroke="#ffffffa0" stroke-width="2.4" fill="none"/>${eye(-10, -2, 2.4)}`;
+    const wide = Rules.pip.wide(r), skins = r.kind === 'tin' ? ['#8fd8ec', '#6fc3e6', '#a5e3d0'] : ['#ff7a4d', '#ffb02e', '#ff5c9d'];
+    const fish = i => `<path class="skin" d="M10 0 23-10V10z" fill="${skins[i]}"/><ellipse class="skin" rx="17" ry="10.5" fill="${skins[i]}"/><path d="M-3-9.5Q4 0-3 9.5" stroke="#ffffffa0" stroke-width="2.4" fill="none"/>${eye(-10, -2, 2.4)}`;
+    const w = wide[0] * 51 + 14, under = r.kind === 'tin' ? `<rect x="${200 - w / 2}" y="178" width="${w}" height="164" rx="26" fill="#aab6c9"/><rect x="${207 - w / 2}" y="185" width="${w - 14}" height="150" rx="20" fill="#4d5f80"/><path d="M${200 - w / 2 + 24} 178q-30-26-6-34 ${w / 2} -8 ${w - 40} 4 14 12-10 30z" fill="#c8d2e0"/><path d="M${200 - w / 2 + 34} 170q${w / 2 - 34}-16 ${w - 68} 0" stroke="#8b99b0" stroke-width="3" fill="none"/>`
+      : r.kind === 'line' ? wide.map((n, row) => `<path d="M8 ${204 + row * 53}Q200 ${214 + row * 53} 392 ${204 + row * 53}" stroke="#ffe3a9" stroke-width="3" fill="none"/>`).join('') : '';
     return `<rect width="400" height="170" fill="#1b2a6b"/><circle cx="330" cy="46" r="25" fill="#ffe08a"/><circle cx="340" cy="40" r="22" fill="#1b2a6b"/>${times(22, i => `<circle cx="${rnd(i + 11) * 400}" cy="${rnd(i + 77) * 130}" r="${.8 + rnd(i) * 1.2}" fill="#dfe6ff"/>`)}
     <path d="M0 138H400V172H0z" fill="#23479c"/>${times(6, i => `<path d="M${rnd(i + 3) * 360} ${146 + i * 4}h26" stroke="#4b78cf" stroke-width="3" stroke-linecap="round"/>`)}
     <path d="M44 160V96M44 104h34" stroke="#5e3420" stroke-width="7" stroke-linecap="round"/><path d="M68 106h20l4 24H64z" fill="#ffd23f"/><path d="M64 130h28v6H64z" fill="#5e3420"/>
     <path d="M0 172H400V360H0z" fill="#8a4b2a"/>${times(4, i => `<path d="M0 ${172 + i * 47}H400" stroke="#6b3519" stroke-width="4"/>`)}<path d="M0 172H400V180H0z" fill="#b5673c"/>
     <g id="pip" class="glide"><path class="tail" d="M38 66C74 66 84 40 70 22" stroke="#4b3f94" stroke-width="13" stroke-linecap="round" fill="none"/><g class="breathe"><path d="M-46 74C-50 24-28 4 0 4S50 24 46 74z" fill="#3f347f"/><g id="pip-head" transform="translate(0 -4) scale(2)">${HEADS.cat}<path id="pip-lids" d="M-13-7H13V-1H-13z" fill="#4b3f94"/><path class="blink" d="M-13-7H13V5H-13z" fill="#4b3f94"/></g></g></g>
-    <path id="arm" stroke="#4b3f94" stroke-width="22" stroke-linecap="round" fill="none"/>
-    <g id="paws"><ellipse cx="164" cy="172" rx="17" ry="10" fill="#4b3f94"/><ellipse cx="236" cy="172" rx="17" ry="10" fill="#4b3f94"/><path d="M159 176v4M166 177v4M231 177v4M238 176v4" stroke="#8d84c0" stroke-width="2"/></g>
-    ${r.rows.map((n, row) => times(n, k => piece(`fish${row}-${k}`, 'Fish', `<rect x="-25" y="-24" width="50" height="48" fill="#0000"/><g class="wiggle">${fish(row)}</g>`, 'glide'))).join('')}`;
+    ${under}<path id="arm" stroke="#4b3f94" stroke-width="22" stroke-linecap="round" fill="none"/>
+    ${r.kind === 'tin' ? '' : '<g id="paws"><ellipse cx="164" cy="172" rx="17" ry="10" fill="#4b3f94"/><ellipse cx="236" cy="172" rx="17" ry="10" fill="#4b3f94"/><path d="M159 176v4M166 177v4M231 177v4M238 176v4" stroke="#8d84c0" stroke-width="2"/></g>'}
+    ${wide.map((n, row) => times(n, k => piece(`fish${row}-${k}`, 'Fish', `<rect x="-25" y="-24" width="50" height="48" fill="#0000"/><g class="wiggle">${fish(row)}${r.kind === 'line' ? '<path d="M-3-27h6v18h-6z" fill="#fff3e0"/><path d="M0-27v18" stroke="#c9a06a" stroke-width="1.4"/>' : ''}</g>`, `glide${r.kind === 'line' ? ' pinned-line' : ''}`))).join('')}`;
   },
   play(api) {
-    const { round: r, game: g, $ } = api, R = Rules.pip; let thinking = false, first = true, was = r.rows;
-    FX.ambient(['star', .15], ['firefly', 1.2]); const speak = (t, ms) => FX.bubble(200, 54, t, ms); later(() => speak(g.voice.start[0]), 500);
+    const { round: r, game: g, $ } = api, R = Rules.pip, wide = R.wide(r), all = wide.flatMap((n, row) => Array.from({ length: n }, (_, k) => ({ row, k, id: `fish${row}-${k}` })));
+    const bad = r.kind === 'rotten' || r.kind === 'tin', sleepy = () => !!r.fresh && api.memory.pip !== 'awake'; let thinking = false, first = true, was = R.start(r), held = null, press = () => {};
+    FX.ambient(['star', .15], ['firefly', 1.2]); const speak = (t, ms) => FX.bubble(200, 54, t, ms); later(() => speak(sleepy() ? g.sleepy[0] : g.voice.start[0]), 500);
     // Pip watches whatever you point at
     const pupils = [...$('pip-head').querySelectorAll('ellipse')].slice(1), watch = (x, y) => pupils.forEach(e => { e.style.transform = `translate(${Math.max(-2.6, Math.min(2.6, (x - 200) / 45))}px,${Math.max(-1, Math.min(1.8, (y - 100) / 80))}px)`; });
     $('board').onpointermove = e => { const b = $('board').getBoundingClientRect(); if (!thinking) watch((e.clientX - b.x) / b.width * 400, (e.clientY - b.y) / b.height * 360); };
     at($('pip'), 200, 96);
+    const lids = shut => { $('pip-lids').style.display = shut ? '' : 'none'; }, mood = m => lids(m === 'smug' || (m === 'look' && sleepy()));
+    if (r.fresh) {
+      const box = document.createElement('div'); box.className = 'mood'; box.append('Pip is'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'How well Pip plays');
+      for (const [key, words] of [['sleepy', 'half asleep'], ['awake', 'wide awake']]) { const b = document.createElement('button'); b.textContent = words; b.dataset.mood = key; b.addEventListener('click', () => { api.memory.pip = key; api.keep(); press(); mood('look'); speak(key === 'awake' ? g.voice.start[0] : g.sleepy[1]); }); box.append(b); }
+      press = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.mood === 'sleepy') === sleepy())); press(); api.extra.append(box);
+    }
     const pass = document.createElement('p'); pass.className = 'order'; pass.textContent = r.tip; api.extra.append(pass);
-    const mood = m => { $('pip-lids').style.display = m === 'smug' ? '' : 'none'; };
-    r.rows.forEach((n, row) => { for (let k = 0; k < n; k++) {
-      const id = `fish${row}-${k}`, el = $(id), light = on => { for (let j = k; j < n; j++) $(`fish${row}-${j}`).classList.toggle('lit', on && !thinking); };
+    const goes = (s, row, k) => all.filter(f => R.there(s, r, f.row, f.k) && (r.kind === 'tin' ? f.row >= row && f.k >= k : f.row === row && (r.kind === 'line' ? f.k === k : f.k >= k)));
+    const mine = to => {
+      held = null; const s = api.state;
+      if (R.over(to)) { // you took the very last one
+        if (bad) { mood('smug'); speak(g.voice.gift[0], 3500); api.sound(-6); api.go(to); return api.say('That was the rotten one, and it was yours. Undo, or start again.'); }
+        cheer(); return api.go(to);
+      }
+      const clever = !R.winning(to.rows, r); thinking = true; show(to); mood('look'); api.say('Pip is thinking.'); if (Math.random() < .5) speak(api.any(sleepy() ? g.sleepy : g.voice.think), 800);
+      // Half asleep, Pip often grabs whatever is nearest, though never the rotten one by accident
+      const wild = R.moves(to, r, 'pip').filter(m => !bad || !R.over(m.to)), reply = (sleepy() && wild.length && Math.random() < .5 ? wild[Math.floor(Math.random() * wild.length)] : R.best(to, r, 'pip')).to;
+      later(() => {
+        thinking = false; const gone = all.filter(f => R.there(to, r, f.row, f.k) && !R.there(reply, r, f.row, f.k)), n = gone.length, [px, py] = this.place(r, gone[0].row, gone[0].k), from = px < 200 ? 164 : 236;
+        api.sound(-2); $('arm').setAttribute('d', `M${from} 160Q${from} ${py} ${px} ${py}`); FX.once($('arm'), 'swipe', 600); watch(px, py);
+        if (R.won(reply, r)) { cheer(g.voice.yuck[0]); FX.burst('smoke', 9, px, py, '#9dbb3f'); return api.go(reply); }
+        api.go(reply); const over = R.over(reply); speak(over ? g.voice.won[0] : api.any(clever ? g.voice.good : g.voice.bad), over ? 3500 : 1800); mood(over ? 'smug' : 'look');
+        api.say(over ? 'Pip takes the last fish and looks unbearable. Undo, or start again.' : `Pip took ${n === 1 ? 'one fish' : n + ' fish'}. Your turn.`);
+      }, api.calm ? 0 : 850);
+    };
+    const cheer = words => { if (sleepy()) { api.memory.pip = 'awake'; api.keep(); press(); api.result = g.woken + ' '; } mood('sad'); speak(words || g.voice.lost[0], 4000); FX.burst('confetti', 90, 200, 230); };
+    for (const { row, k, id } of all) {
+      const el = $(id), light = on => { for (const f of goes(api.state, row, k)) $(f.id).classList.toggle('lit', (on && !thinking) || held?.id === f.id); };
       el.addEventListener('pointerenter', e => light(e.pointerType !== 'touch')); el.addEventListener('pointerleave', () => light(false));
       api.tap(id, () => {
-        if (thinking || k >= api.state.rows[row] || R.over(api.state)) return; light(false); api.sound(k + 2);
-        const mine = R.take(api.state, row, k, 'you'); const clever = R.odd(mine.rows) === 0; if (R.over(mine)) { mood('sad'); speak(g.voice.lost[0], 4000); FX.burst('confetti', 90, 200, 230); return api.go(mine); }
-        thinking = true; show(mine); mood('look'); api.say('Pip is thinking.'); if (Math.random() < .5) speak(api.any(g.voice.think), 800);
-        const reply = R.best(mine, 'pip'); later(() => { thinking = false; api.sound(-2); const i = mine.rows.findIndex((x, j) => x !== reply.rows[j]), took = mine.rows[i] - reply.rows[i], [px, py] = this.place(r, i, reply.rows[i]); $('arm').setAttribute('d', `M${px < 200 ? 164 : 236} 160Q${px < 200 ? 164 : 236} ${py} ${px} ${py}`); FX.once($('arm'), 'swipe', 600); watch(px, py); api.go(reply); speak(R.over(reply) ? g.voice.won[0] : api.any(clever ? g.voice.good : g.voice.bad), R.over(reply) ? 3500 : 1800); mood(R.over(reply) ? 'smug' : 'look'); api.say(R.over(reply) ? 'Pip takes the last fish and looks unbearable. Undo, or start again.' : `Pip took ${took === 1 ? 'one fish' : took + ' fish'}. Your turn.`); }, api.calm ? 0 : 850);
+        if (thinking || !R.there(api.state, r, row, k) || R.over(api.state)) return; light(false); api.sound(k + 2);
+        if (r.kind !== 'line') return mine(R.take(api.state, r, row, k, 'you'));
+        if (held && held.row === row && Math.abs(held.k - k) < 2) return mine(R.take(api.state, r, row, k, 'you', held.k));
+        held = { row, k, id }; hold(); api.say('Tap it again to take just that one, or tap the fish beside it to take both.');
       });
-    } });
-    const show = s => { r.rows.forEach((n, row) => { for (let k = 0; k < n; k++) { const el = $(`fish${row}-${k}`), [x, y] = this.place(r, row, k), gone = k >= s.rows[row]; if (!gone) at(el, x, y); else if (k < was[row] || first) at(el, s.last === 'pip' ? 200 : x, s.last === 'pip' ? 170 : 400, 'scale(.4)'); el.classList.toggle('gone', gone); el.setAttribute('aria-label', `Row ${row + 1}: take ${s.rows[row] - k}`); el.setAttribute('tabindex', gone ? -1 : 0); } }); was = s.rows; first = false; };
-    return s => { mood(R.over(s) && s.last === 'pip' ? 'smug' : 'look'); show(s); };
+    }
+    const hold = () => { for (const f of all) { $(f.id).classList.toggle('picked', held?.id === f.id); $(f.id).classList.toggle('lit', held?.id === f.id); } };
+    const show = s => {
+      const left = R.left(s, r);
+      for (const { row, k, id } of all) {
+        const el = $(id), [x, y] = this.place(r, row, k), here = R.there(s, r, row, k), n = here ? goes(s, row, k).length : 0;
+        if (here) at(el, x, y); else if (first || R.there(was, r, row, k)) at(el, s.last === 'pip' ? 200 : x, s.last === 'pip' ? 170 : 400, 'scale(.4)');
+        el.classList.toggle('gone', !here); el.setAttribute('tabindex', here ? 0 : -1); el.setAttribute('aria-label', r.kind === 'line' ? `Row ${row + 1}, place ${k + 1}` : `Row ${row + 1}: take ${n}`);
+        el.classList.toggle('stink', here && ((r.kind === 'tin' && !row && !k) || (r.kind === 'rotten' && left === 1)));
+      }
+      was = s; first = false; hold();
+    };
+    return (s, how) => { if (how !== 'say') held = null; if (!R.won(s, r)) mood(R.over(s) ? 'smug' : 'look'); show(s); if (how === 'say') api.help?.tap?.forEach(f => $(f).classList.add('lit')); };
   },
 };

@@ -11,7 +11,7 @@ const COURSE = window.COURSE; // the parts of the French curriculum this lesson 
 const KEY = 'studio.french.ou-est-le-chat';
 const state = {
   cat: { g: 'm', coat: 'roux', size: 'petit', trait: 'curieux', nom: 'Pamplemousse' },
-  found: false, quiet: false, slow: false, voice: '', page: 0, seen: {}, known: {}, hooks: {}, stage: {}, deck: 'story', paper: /^en-(US|CA)|^es-MX/.test(navigator.language) ? 'letter' : 'a4',
+  found: false, quiet: false, slow: false, voice: '', page: 0, seen: {}, known: {}, hooks: {}, stage: {}, trail: {}, deck: 'story', paper: /^en-(US|CA)|^es-MX/.test(navigator.language) ? 'letter' : 'a4',
 };
 try { const old = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in state) if (old[k]) state[k] = typeof state[k] === 'object' ? { ...state[k], ...old[k] } : old[k]; } catch { /* a private window: start fresh */ }
 // A saved cat may use a word the lesson no longer has
