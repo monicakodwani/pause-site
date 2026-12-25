@@ -4,7 +4,7 @@
 @font-face { font-family: "Shantell Sans"; src: url(/fonts/shantell-sans-latin.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
 
 :root {
-  --ground: #ffc93c;    /* the table */
+  --ground: #f7dd8f;    /* the table */
   --ink: #1b1b1b;
   --accent: #a5200c;
   --paper: #fff;
@@ -125,7 +125,7 @@ article > section .note { margin-bottom: 1.3rem; }
 .contact textarea { resize: vertical; }
 .contact button { margin-top: 1.2rem; }
 .contact button:disabled { opacity: .6; cursor: default; }
-.contact .stamp { position: absolute; left: calc(100% + 2rem); top: 2rem; width: 15rem; transform: rotate(6deg); }
+.contact .stamp { position: absolute; left: calc(100% + 2rem); top: 9rem; width: 15rem; transform: rotate(6deg); }
 #contact-status:not(:empty) { margin-top: 1rem; }
 /* ---------- the cats: stamps beside the text, under it on a phone ---------- */
 .about .paper { position: relative; }
