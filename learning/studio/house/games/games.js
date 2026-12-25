@@ -204,7 +204,7 @@ GAMES.pip = {
     const mood = m => { $('pip-lids').style.display = m === 'smug' ? '' : 'none'; };
     r.rows.forEach((n, row) => { for (let k = 0; k < n; k++) {
       const id = `fish${row}-${k}`, el = $(id), light = on => { for (let j = k; j < n; j++) $(`fish${row}-${j}`).classList.toggle('lit', on && !thinking); };
-      el.addEventListener('pointerenter', () => light(true)); el.addEventListener('pointerleave', () => light(false));
+      el.addEventListener('pointerenter', e => light(e.pointerType !== 'touch')); el.addEventListener('pointerleave', () => light(false));
       api.tap(id, () => {
         if (thinking || k >= api.state.rows[row] || R.over(api.state)) return; light(false); api.sound(k + 2);
         const mine = R.take(api.state, row, k, 'you'); const clever = R.odd(mine.rows) === 0; if (R.over(mine)) { mood('sad'); speak(g.voice.lost[0], 4000); FX.burst('confetti', 90, 200, 230); return api.go(mine); }

@@ -55,7 +55,10 @@ function sewIn(h) {
 
 // ---- One hole
 let hole, n, solution, cells, past, tool, help, cellEls, clueEls, solved;
+const looseText = () => { $('say').style.minHeight = $('say-title').style.minHeight = ''; };
+addEventListener('resize', looseText);
 function openHole(h) {
+  looseText();
   hole = h; n = h.rows.length; solution = Logic.solutionOf(h.rows); past = []; tool = 1; help = null; solved = mended(h);
   cells = solved ? [...solution] : saved.cells[h.id]?.length === n * n ? [...saved.cells[h.id]] : Array(n * n).fill(0);
   clearInterval(flight); $('scene').hidden = true; $('puzzle').hidden = false; $('puzzle').style.setProperty('--thread', h.thread);
@@ -88,7 +91,8 @@ function paint() {
   $('slide').hidden = !hole.slide || solved;
   $('hint').textContent = help ? (help.kind === 'wrong' ? 'Unpick it' : 'Do it for me') : 'Help me';
   $('say-title').textContent = solved ? hole.name : hole.steps ? 'The numbers tell you what to stitch' : 'What was here?';
-  $('say').textContent = solved ? hole.after : help ? explain(help) : step ? step.text : hole.tip || 'Finish the lines that are still dark.';
+  const p = $('say'); p.textContent = solved ? hole.after : help ? explain(help) : step ? step.text : hole.tip || 'Finish the lines that are still dark.';
+  for (const e of [p, $('say-title')]) e.style.minHeight = Math.max(parseFloat(e.style.minHeight) || 0, e.offsetHeight) + 'px'; // both keep the room they have needed, so nothing jumps
 }
 function explain(h) {
   const line = h.line[0] === 'r' ? 'row' : 'column', clue = h.clue?.join(' and ');

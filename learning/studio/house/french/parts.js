@@ -4,8 +4,10 @@ const PART = {
   hear(text) { const b = h('<button class="hear" aria-label="Hear it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>'); b.onclick = () => aloud(typeof text === 'function' ? text() : text); return b; },
   // A speech bubble with its English underneath. A tap reads the French aloud, and shows the English if it was hidden.
   bubble(fr, en, cls = '') { const b = h(`<button class="bub ${cls}"><span lang="fr">${rich(fr)}</span>${tr(en)}</button>`); b.onclick = () => { b.classList.toggle('peek'); speak(say(fr)); }; return b; },
+  // Text that changes, in a space already big enough for the longest thing it will say, so nothing around it moves
+  steady(html, long) { return `<span class="steady" data-long="${esc(long)}"><span>${html}</span></span>`; },
   // A few key words to meet before a scene
-  starters(list) { const p = h('<div class="starters" role="group" aria-label="Words you will meet"></div>'); list.forEach(([fr, en]) => { const b = h(`<button><b lang="fr">${esc(fr)}</b><small lang="en">${esc(en)}</small></button>`); b.onclick = () => speak(fr); p.append(b); }); return p; },
+  starters(list) { const p = h('<div class="starters" role="group" aria-label="Words you will meet"></div>'); list.forEach(([fr, en]) => { const b = h(`<button><b lang="fr">${esc(fr)}</b><small lang="en">${esc(en)}</small></button>`); b.onclick = () => aloud(fr); p.append(b); }); return p; },
   // chat | chatte. Everything that listens for "cat" redraws.
   flip() {
     const b = h('<div class="flip" role="group" aria-label="un chat or une chatte"><button data-g="m">un chat</button><button data-g="f">une chatte</button></div>');

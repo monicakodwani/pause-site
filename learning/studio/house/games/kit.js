@@ -24,7 +24,7 @@ function open() {
 }
 function begin(n) {
   k = n; round = game.rounds[k]; saved.at[id] = k; save(); past = []; help = null; state = rules.start(round);
-  $('extra').replaceChildren(); $('board').innerHTML = view.scene(round, game) + '<g id="bubble"></g>'; FX.hush(); $('scene').classList.remove('won');
+  $('extra').replaceChildren(); $('say').style.minHeight = ''; $('board').innerHTML = view.scene(round, game) + '<g id="bubble"></g>'; FX.hush(); $('scene').classList.remove('won');
   $('board').onpointermove = null; const mine = ++turn; // a slow reply from an earlier round must not land in this one
   api = { round, game, $, calm, extra: $('extra'), sound, any: list => list[Math.floor(Math.random() * list.length)], get state() { return state; }, get help() { return help; }, say: t => { if (mine === turn) say(t); }, go: to => { if (mine === turn) go(to); },
     tap(what, fn) { const el = $(what), act = () => { if (!rules.won(state, round)) { help = null; buttons(); fn(); } }; el.addEventListener('click', act); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } }); },
@@ -32,7 +32,9 @@ function begin(n) {
   $('rounds').replaceChildren(...game.rounds.map((r, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.title = r.name; b.setAttribute('aria-label', `Round ${i + 1}: ${r.name}${saved.done[id + i] ? ', solved' : ''}`); b.setAttribute('aria-current', i === k); b.classList.toggle('done', !!saved.done[id + i]); b.addEventListener('click', () => begin(i)); return b; }));
   $('round').textContent = round.name; say(game.goal); show(state, 'start'); buttons();
 }
-const say = t => { $('say').textContent = t; };
+// The text keeps the most room it has needed, so nothing below it jumps back and forth
+const say = t => { const p = $('say'); p.textContent = t; requestAnimationFrame(() => { p.style.minHeight = Math.max(parseFloat(p.style.minHeight) || 0, p.offsetHeight) + 'px'; }); }; // a frame later, once every piece has its place, or they would all fly in from the corner
+addEventListener('resize', () => { $('say').style.minHeight = ''; });
 function go(to) {
   past.push(state); state = to; help = null; say(game.goal); show(state);
   if (rules.won(state, round)) return win();

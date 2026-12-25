@@ -35,6 +35,14 @@ const swap = (t, out, g = state.cat.g) => {
   return first ? s.replace(/^(\W*)(\p{L})/u, (_, x, c) => x + c.toUpperCase()) : s;
 };
 const say = (t, g) => swap(t, x => x, g);
+// The widest of several texts, and the widest this sentence can get, whichever cat is chosen
+const ruler = document.createElement('canvas').getContext('2d'); ruler.font = '700 20px Nunito, system-ui, sans-serif';
+const widest = list => list.map(t => [ruler.measureText(t).width, t]).sort((a, b) => b[0] - a[0])[0][1];
+const longest = t => {
+  const now = state.cat, W = LESSON.words, all = new Set();
+  for (const g of ['m', 'f']) for (const c of W.couleur) for (const z of W.taille) for (const p of W.trait) { state.cat = { ...now, g, coat: c.id, size: z.id, trait: p.id }; all.add(say(t)); }
+  state.cat = now; return widest([...all]);
+};
 // The same sentence as HTML, with the letters that depend on the cat's gender marked.
 const rich = t => {
   const parts = [];

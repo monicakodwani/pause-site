@@ -85,7 +85,7 @@ GAMES.magpie = {
       const tray = s.dark ? [...s.after, ...s.found] : s.tray;
       for (const k in THINGS) { const i = tray.indexOf(k), el = $('thing-' + k); if (i >= 0) at(el, ...this.spot(tray.length, i)); el.style.opacity = i >= 0 ? 1 : 0; }
       s.offer.forEach((k, i) => { const el = $('offer' + i), used = s.found.includes(k) || s.out.includes(k); el.style.display = s.dark ? '' : 'none'; el.style.opacity = used ? .25 : 1; if (!$('offer-art' + i).firstChild) $('offer-art' + i).innerHTML = THINGS[k]; el.setAttribute('aria-label', k); });
-      blow.hidden = s.dark; if (s.dark) api.say(R.won(s) ? '' : s.gone.length - s.found.length === 1 ? 'One thing is missing. Which of these was it?' : 'Two things are missing. Which of these?');
+      blow.style.visibility = s.dark ? 'hidden' : ''; if (s.dark) api.say(R.won(s) ? '' : s.gone.length - s.found.length === 1 ? 'One thing is missing. Which of these was it?' : 'Two things are missing. Which of these?');
     };
     const steal = () => { if (busy || api.state.dark) return; busy = true; blow.disabled = true; const swap = () => { busy = false; api.go(R.steal(api.state)); }; if (FX.calm) return swap(); FX.hush(); FX.burst('smoke', 8, 34, 170, '#ccc'); api.sound(-8); for (const w of [500, 640, 800]) later(() => api.sound(-3), w); FX.once($('night'), 'night', 2000); FX.once($('flyby'), 'flyby', 1900); later(swap, 1000); };
     blow.addEventListener('click', steal);
