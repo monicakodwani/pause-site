@@ -127,10 +127,17 @@ article > section .note { margin-bottom: 1.3rem; }
 .contact button:disabled { opacity: .6; cursor: default; }
 .contact .stamp { position: absolute; left: calc(100% + 2rem); top: 2rem; width: 15rem; transform: rotate(6deg); }
 #contact-status:not(:empty) { margin-top: 1rem; }
+/* ---------- the cats: stamps beside the text, under it on a phone ---------- */
+.about .paper { position: relative; }
+.cat { width: 100%; height: auto; overflow: visible; }
+.beside { position: absolute; left: calc(100% + 2.6rem); top: 0; width: 19rem; transform: rotate(3deg); }
+.contact .beside { top: auto; bottom: 1rem; transform: rotate(-4deg); }
+.lone { width: min(20rem, 80%); margin-top: 2rem; transform: rotate(-2deg); }
 .preview { border: 2px dashed var(--ink); padding: .6rem .8rem; }
 
 /* ---------- narrower ---------- */
 @media (max-width: 1240px) { .stage { aspect-ratio: 1400 / 1430; } .tag { max-width: 24.5vw; } }
+@media (max-width: 68rem) { .beside { position: static; width: min(17rem, 85%); margin: 1.5rem auto .3rem; } .contact .beside { display: none; } }
 @media (max-width: 62rem) { .contact .stamp { display: none; } .intro, .top { grid-template-columns: minmax(0, 1fr); } .top .object { max-width: 24rem; } .catalogue li:nth-child(even) { margin-left: 0; } }
 @media (max-width: 900px) {
   header { padding-top: 1rem; gap: .3rem 1.2rem; }
