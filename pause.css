@@ -40,6 +40,20 @@ nav a { font-weight: 600; }
 nav a[aria-current="page"] { text-decoration: none; }
 nav a[aria-current="page"]::after { content: ""; display: block; height: 5px; margin-top: 1px; background: var(--ink); border-radius: 60% 40% 70% 30%; transform: rotate(-1.5deg); }
 
+/* A project whose ground is dark sets "text" and "link" in its project.json. Paper stays as it is. */
+.dark { color: var(--text); }
+.dark a, .dark nav a[aria-current] { color: var(--link); }
+.dark .name { color: var(--text); }
+.dark a:hover { color: var(--text); }
+.dark :focus-visible { outline-color: var(--text); }
+.dark nav a[aria-current="page"]::after { background: var(--link); }
+.dark .open a { background: var(--link); color: var(--ink); }
+.dark .open a:hover { background: var(--text); color: var(--ink); }
+.dark .paper { color: var(--ink); }
+.dark .paper a { color: inherit; }
+.dark .paper a:hover { color: var(--accent); }
+.dark .paper :focus-visible { outline-color: #2a4fb0; }
+
 /* ---------- paper: every block of reading sits on some ---------- */
 .paper { background: var(--paper); border: var(--line); border-radius: var(--cut); padding: 1.5rem 1.7rem 1.7rem; }
 
