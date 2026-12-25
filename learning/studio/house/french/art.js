@@ -12,6 +12,7 @@ const ART = (() => {
     marchande: { skin: '#a5663f', shade: '#87502e', hair: '#241420', top: '#ffcf33', scarf: '#ff4f79' },
     colette: { skin: '#f6cba6', shade: '#dfa57b', hair: '#e9e4f5', top: '#7b4fe0', glasses: 1, bun: 1 },
     facteur: { skin: '#c98a5a', shade: '#aa6d40', hair: '#5a2f1c', top: '#2f5fe0', hat: '#ffcf33' },
+    bravo: { skin: '#a5663f', shade: '#87502e', hair: '#2a1630', top: '#e8304f', bun: 1 },
     voisin: { skin: '#f2c19a', shade: '#d99d70', hair: '#c4552b', top: '#22b07d' },
   };
   const person = (id, mood = 'warm') => {

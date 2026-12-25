@@ -114,6 +114,9 @@ $('#street').addEventListener('pointermove', e => { const p = place(e), [x, y] =
 
 // ---- Now and then the magpie flies past with somebody's key
 const fly = () => { const m = $('#magpie'); m.classList.remove('fly'); m.getBoundingClientRect(); m.style.setProperty('--y', `${Math.max(150, top + 70) + Math.random() * 90}px`); m.classList.add('fly'); setTimeout(fly, 16000 + Math.random() * 9000); };
-view(); put(PERCH[at]); addEventListener('resize', () => { view(); setHour(hour); }); setHour(still ? .6 : .06);
-if (!still) { setTimeout(() => { if (!ride) glideTo(.64, 5200); }, 900); setTimeout(fly, 7000); }
+view(); put(PERCH[at]); addEventListener('resize', () => { view(); setHour(hour); });
+// Dusk, with the sun clear of the sign: right of it on a wide street, above it on a narrow one
+const rest = () => right - left > 1200 ? .7 : .6;
+setHour(still ? rest() : .06);
+if (!still) { setTimeout(() => { if (!ride) glideTo(rest(), 5200); }, 900); setTimeout(fly, 7000); }
 }

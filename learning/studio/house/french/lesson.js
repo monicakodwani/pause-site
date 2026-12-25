@@ -2013,4 +2013,1067 @@ window.LESSONS = { "ou-est-le-chat": {
   }
  ],
  "end": "The cat never finds out that the big cheese is called la lune. But you know."
+}, "le-petit-theatre": {
+ "id": "le-petit-theatre",
+ "title": "Le petit théâtre",
+ "titleEn": "The little theatre",
+ "status": "Written for this playground. Not yet checked by a French teacher.",
+ "about": "Three acts. The rehearsal shows who a verb is about and when. The plays put everyday lines in order, and show what the wrong line would really mean. The last act is the learner's own.",
+ "notation": "verb must be a lemma in the verb database; its forms come from there. rest follows the verb in every form. english gives the base form, the past, and the -ing form for things people do. In a play, each scene has one line that keeps it going (ok) and two that send it somewhere else (gag names a drawing in theatre.js).",
+ "patterns": [
+  "manipulable-model",
+  "branching-scenario",
+  "prediction-reveal",
+  "creative-project"
+ ],
+ "cast": [
+  {
+   "id": "moi",
+   "name": "Zoé",
+   "fr": "moi",
+   "en": "me"
+  },
+  {
+   "id": "toi",
+   "name": "Basile",
+   "fr": "toi",
+   "en": "you"
+  },
+  {
+   "id": "elle",
+   "name": "Odette",
+   "fr": "elle",
+   "en": "her"
+  },
+  {
+   "id": "lui",
+   "name": "Hector",
+   "fr": "lui",
+   "en": "him"
+  }
+ ],
+ "times": [
+  {
+   "id": "compound_past",
+   "fr": "hier",
+   "en": "yesterday"
+  },
+  {
+   "id": "present",
+   "fr": "maintenant",
+   "en": "now"
+  },
+  {
+   "id": "near_future",
+   "fr": "bientôt",
+   "en": "soon"
+  }
+ ],
+ "moves": [
+  {
+   "id": "dormir",
+   "verb": "dormir",
+   "rest": "",
+   "fr": "dormir",
+   "english": {
+    "en": "sleep",
+    "past": "slept",
+    "now": "sleeping"
+   }
+  },
+  {
+   "id": "faim",
+   "verb": "avoir",
+   "rest": "faim",
+   "fr": "avoir faim",
+   "english": {
+    "en": "be hungry"
+   },
+   "note": "French has hunger: j'ai faim is word for word “I have hunger”."
+  },
+  {
+   "id": "gateau",
+   "verb": "manger",
+   "rest": "un gâteau",
+   "fr": "manger un gâteau",
+   "english": {
+    "en": "eat a cake",
+    "past": "ate a cake",
+    "now": "eating a cake"
+   }
+  },
+  {
+   "id": "cuisine",
+   "verb": "faire",
+   "rest": "la cuisine",
+   "fr": "faire la cuisine",
+   "english": {
+    "en": "cook",
+    "past": "cooked",
+    "now": "cooking"
+   },
+   "note": "Faire means to do or to make. Faire la cuisine is word for word “to do the cooking”."
+  },
+  {
+   "id": "cafe",
+   "verb": "vouloir",
+   "rest": "un café",
+   "fr": "vouloir un café",
+   "english": {
+    "en": "want a coffee",
+    "past": "wanted a coffee"
+   }
+  },
+  {
+   "id": "retard",
+   "verb": "être",
+   "rest": "en retard",
+   "fr": "être en retard",
+   "english": {
+    "en": "be late"
+   }
+  },
+  {
+   "id": "plage",
+   "verb": "aller",
+   "rest": "à la plage",
+   "fr": "aller à la plage",
+   "english": {
+    "en": "go to the beach",
+    "past": "went to the beach",
+    "now": "going to the beach"
+   }
+  },
+  {
+   "id": "bus",
+   "verb": "prendre",
+   "rest": "le bus",
+   "fr": "prendre le bus",
+   "english": {
+    "en": "take the bus",
+    "past": "took the bus",
+    "now": "taking the bus"
+   }
+  },
+  {
+   "id": "parler",
+   "verb": "parler",
+   "rest": "au chat",
+   "fr": "parler au chat",
+   "english": {
+    "en": "talk to the cat",
+    "past": "talked to the cat",
+    "now": "talking to the cat"
+   }
+  },
+  {
+   "id": "chercher",
+   "verb": "chercher",
+   "rest": "le chat",
+   "fr": "chercher le chat",
+   "english": {
+    "en": "look for the cat",
+    "past": "looked for the cat",
+    "now": "looking for the cat"
+   }
+  }
+ ],
+ "director": {
+  "name": "Madame Bravo",
+  "requests": [
+   {
+    "who": [
+     "lui"
+    ],
+    "move": "dormir",
+    "time": "present",
+    "ask": "Hector, sleeping. Now!",
+    "fr": "Magnifique !",
+    "en": "Magnificent!"
+   },
+   {
+    "who": [
+     "elle",
+     "lui"
+    ],
+    "move": "faim",
+    "time": "present",
+    "ask": "Odette and Hector. Hungry. Now!",
+    "fr": "Bravo !",
+    "en": "Bravo!"
+   },
+   {
+    "who": [
+     "moi",
+     "toi"
+    ],
+    "move": "cuisine",
+    "time": "present",
+    "ask": "Zoé and Basile, cooking. Now!",
+    "fr": "Ça sent bon !",
+    "en": "That smells good!"
+   },
+   {
+    "who": [
+     "toi"
+    ],
+    "move": "parler",
+    "time": "compound_past",
+    "ask": "Basile talked to the cat. Yesterday!",
+    "fr": "Pauvre chat !",
+    "en": "Poor cat!"
+   },
+   {
+    "who": [
+     "toi",
+     "lui"
+    ],
+    "move": "bus",
+    "time": "near_future",
+    "ask": "Basile and Hector will take the bus. Soon!",
+    "fr": "Bon voyage !",
+    "en": "Have a good trip!"
+   },
+   {
+    "who": [
+     "moi",
+     "toi",
+     "elle",
+     "lui"
+    ],
+    "move": "plage",
+    "time": "near_future",
+    "ask": "Everybody goes to the beach. Soon!",
+    "fr": "Je pleure de joie !",
+    "en": "I'm crying with joy!"
+   }
+  ],
+  "end": "Madame Bravo has nothing to complain about. She is not used to it."
+ },
+ "plays": [
+  {
+   "id": "rencontre",
+   "title": "Enchanté !",
+   "titleEn": "Nice to meet you",
+   "about": "Hector meets Odette at a party.",
+   "partner": "odette",
+   "set": "fete",
+   "scenes": [
+    {
+     "fr": "Salut ! Moi, c'est Odette. Et toi ?",
+     "en": "Hi! I'm Odette. And you?",
+     "lines": [
+      {
+       "fr": "Moi, c'est Hector.",
+       "en": "I'm Hector.",
+       "ok": true
+      },
+      {
+       "fr": "Moi, je suis un fromage.",
+       "en": "Me, I'm a cheese.",
+       "gag": "fromage",
+       "back": "Miam !",
+       "backEn": "Yum!"
+      },
+      {
+       "fr": "Moi, c'est Odette aussi.",
+       "en": "I'm Odette too.",
+       "gag": "jumelle",
+       "back": "Oh ! Nous sommes deux !",
+       "backEn": "Oh! There are two of us!"
+      }
+     ]
+    },
+    {
+     "fr": "Enchantée, Hector ! Tu habites où ?",
+     "en": "Nice to meet you, Hector! Where do you live?",
+     "lines": [
+      {
+       "fr": "J'habite dans un arbre.",
+       "en": "I live in a tree.",
+       "gag": "arbre",
+       "back": "C'est combien, le loyer ?",
+       "backEn": "How much is the rent?"
+      },
+      {
+       "fr": "J'habite à Paris.",
+       "en": "I live in Paris.",
+       "ok": true
+      },
+      {
+       "fr": "J'habite avec un lion.",
+       "en": "I live with a lion.",
+       "gag": "lion",
+       "back": "Il est gentil ?",
+       "backEn": "Is he nice?"
+      }
+     ]
+    },
+    {
+     "fr": "Tu aimes danser ?",
+     "en": "Do you like dancing?",
+     "lines": [
+      {
+       "fr": "Non, j'aime dormir.",
+       "en": "No, I like sleeping.",
+       "gag": "dodo",
+       "back": "D'accord. Bonne nuit !",
+       "backEn": "All right. Good night!"
+      },
+      {
+       "fr": "J'aime les extraterrestres.",
+       "en": "I like aliens.",
+       "gag": "ovni",
+       "back": "Ils sont là !",
+       "backEn": "They're here!"
+      },
+      {
+       "fr": "Oui, j'aime danser !",
+       "en": "Yes, I like dancing!",
+       "ok": true,
+       "gag": "danse"
+      }
+     ]
+    },
+    {
+     "fr": "On prend un café demain ?",
+     "en": "Shall we get a coffee tomorrow?",
+     "lines": [
+      {
+       "fr": "Oui, avec plaisir !",
+       "en": "Yes, with pleasure!",
+       "ok": true
+      },
+      {
+       "fr": "Oui, cent cafés !",
+       "en": "Yes, a hundred coffees!",
+       "gag": "cafes",
+       "back": "Tu ne vas pas dormir !",
+       "backEn": "You're not going to sleep!"
+      },
+      {
+       "fr": "Non, je prends la lune.",
+       "en": "No, I'll take the moon.",
+       "gag": "lune",
+       "back": "Alors moi, je prends les étoiles.",
+       "backEn": "Then I'll take the stars."
+      }
+     ]
+    }
+   ],
+   "last": "À demain, Hector !",
+   "lastEn": "See you tomorrow, Hector!"
+  },
+  {
+   "id": "boulangerie",
+   "title": "Une baguette, s'il vous plaît",
+   "titleEn": "A baguette, please",
+   "about": "Hector is sent out for bread.",
+   "partner": "boulanger",
+   "set": "boulangerie",
+   "scenes": [
+    {
+     "fr": "Bonjour, monsieur !",
+     "en": "Hello, sir!",
+     "lines": [
+      {
+       "fr": "Bonne nuit !",
+       "en": "Good night!",
+       "gag": "nuit",
+       "back": "Déjà ?",
+       "backEn": "Already?"
+      },
+      {
+       "fr": "Bonjour !",
+       "en": "Hello!",
+       "ok": true
+      },
+      {
+       "fr": "Au revoir !",
+       "en": "Goodbye!",
+       "gag": "sortie",
+       "back": "Mais… vous partez ?",
+       "backEn": "But… you're leaving?"
+      }
+     ]
+    },
+    {
+     "fr": "Vous désirez ?",
+     "en": "What would you like?",
+     "lines": [
+      {
+       "fr": "Je suis une baguette.",
+       "en": "I am a baguette.",
+       "gag": "baguette",
+       "back": "Et moi, je suis un croissant.",
+       "backEn": "And I'm a croissant."
+      },
+      {
+       "fr": "Je voudrais un éléphant.",
+       "en": "I would like an elephant.",
+       "gag": "elephant",
+       "back": "Il est trop grand pour le sac.",
+       "backEn": "He's too big for the bag."
+      },
+      {
+       "fr": "Je voudrais une baguette, s'il vous plaît.",
+       "en": "I would like a baguette, please.",
+       "ok": true
+      }
+     ]
+    },
+    {
+     "fr": "Et avec ceci ?",
+     "en": "Anything else?",
+     "lines": [
+      {
+       "fr": "Deux croissants, s'il vous plaît.",
+       "en": "Two croissants, please.",
+       "ok": true
+      },
+      {
+       "fr": "Deux cents croissants, s'il vous plaît.",
+       "en": "Two hundred croissants, please.",
+       "gag": "croissants",
+       "back": "Attention à la tête !",
+       "backEn": "Watch your head!"
+      },
+      {
+       "fr": "Oui, avec mon chat.",
+       "en": "Yes, with my cat.",
+       "gag": "chat",
+       "back": "Bonjour, le chat !",
+       "backEn": "Hello, cat!"
+      }
+     ]
+    },
+    {
+     "fr": "Ça fait quatre euros cinquante.",
+     "en": "That's four euros fifty.",
+     "lines": [
+      {
+       "fr": "J'ai quatre ans.",
+       "en": "I am four years old.",
+       "gag": "petit",
+       "back": "Quatre ans ? Où est ta maman ?",
+       "backEn": "Four? Where's your mom?"
+      },
+      {
+       "fr": "Voilà. Merci beaucoup !",
+       "en": "Here you are. Thank you very much!",
+       "ok": true
+      },
+      {
+       "fr": "Je n'ai pas d'argent. Je chante !",
+       "en": "I have no money. I'll sing!",
+       "gag": "chanson",
+       "back": "Non, merci. Vraiment.",
+       "backEn": "No, thank you. Really."
+      }
+     ]
+    }
+   ],
+   "last": "Merci, bonne journée !",
+   "lastEn": "Thank you, have a nice day!"
+  },
+  {
+   "id": "gare",
+   "title": "Un billet pour Lyon",
+   "titleEn": "A ticket to Lyon",
+   "about": "Hector has a train to catch.",
+   "partner": "agente",
+   "set": "gare",
+   "scenes": [
+    {
+     "fr": "Bonjour, je vous écoute.",
+     "en": "Hello, how can I help?",
+     "lines": [
+      {
+       "fr": "Un lion, s'il vous plaît.",
+       "en": "A lion, please.",
+       "gag": "lion",
+       "back": "Non, non ! Lyon, la ville !",
+       "backEn": "No, no! Lyon, the city! (They sound the same.)"
+      },
+      {
+       "fr": "Un billet pour la Lune, s'il vous plaît.",
+       "en": "A ticket to the Moon, please.",
+       "gag": "fusee",
+       "back": "La Lune, c'est quai neuf.",
+       "backEn": "The Moon is platform nine."
+      },
+      {
+       "fr": "Un billet pour Lyon, s'il vous plaît.",
+       "en": "A ticket to Lyon, please.",
+       "ok": true
+      }
+     ]
+    },
+    {
+     "fr": "Pour aujourd'hui ?",
+     "en": "For today?",
+     "lines": [
+      {
+       "fr": "Oui, pour ce matin.",
+       "en": "Yes, for this morning.",
+       "ok": true
+      },
+      {
+       "fr": "Non, pour hier.",
+       "en": "No, for yesterday.",
+       "gag": "hier",
+       "back": "Hier ? Le train est déjà parti.",
+       "backEn": "Yesterday? The train has already left."
+      },
+      {
+       "fr": "Oui, pour mon chat.",
+       "en": "Yes, for my cat.",
+       "gag": "chat",
+       "back": "Il voyage seul ?",
+       "backEn": "Is he traveling alone?"
+      }
+     ]
+    },
+    {
+     "fr": "Voilà. Autre chose ?",
+     "en": "Here you are. Anything else?",
+     "lines": [
+      {
+       "fr": "Où est la mer ?",
+       "en": "Where is the sea?",
+       "gag": "mer",
+       "back": "Oh non. Elle est ici !",
+       "backEn": "Oh no. It's here!"
+      },
+      {
+       "fr": "C'est quel quai ?",
+       "en": "Which platform is it?",
+       "ok": true
+      },
+      {
+       "fr": "C'est quel gâteau ?",
+       "en": "Which cake is it?",
+       "gag": "gateau",
+       "back": "Au chocolat. Mais c'est mon gâteau !",
+       "backEn": "Chocolate. But it's my cake!"
+      }
+     ]
+    },
+    {
+     "fr": "Quai quatre, à dix heures vingt.",
+     "en": "Platform four, at ten twenty.",
+     "lines": [
+      {
+       "fr": "Merci. Je dors ici.",
+       "en": "Thank you. I sleep here.",
+       "gag": "dodo",
+       "back": "Monsieur ? Monsieur ! Votre train !",
+       "backEn": "Sir? Sir! Your train!"
+      },
+      {
+       "fr": "J'ai dix trains.",
+       "en": "I have ten trains.",
+       "gag": "trains",
+       "back": "Dix ? Moi, j'ai un vélo.",
+       "backEn": "Ten? I have a bike."
+      },
+      {
+       "fr": "Merci. Au revoir !",
+       "en": "Thank you. Goodbye!",
+       "ok": true
+      }
+     ]
+    }
+   ],
+   "last": "Bon voyage !",
+   "lastEn": "Have a good trip!"
+  },
+  {
+   "id": "hotel",
+   "title": "Une chambre, deux nuits",
+   "titleEn": "One room, two nights",
+   "about": "It is late, and Hector needs a bed.",
+   "partner": "receptionniste",
+   "set": "hotel",
+   "scenes": [
+    {
+     "fr": "Bonsoir ! Vous avez une réservation ?",
+     "en": "Good evening! Do you have a reservation?",
+     "lines": [
+      {
+       "fr": "Oui, j'ai une réservation.",
+       "en": "Yes, I have a reservation.",
+       "ok": true
+      },
+      {
+       "fr": "Non, j'ai une girafe.",
+       "en": "No, I have a giraffe.",
+       "gag": "girafe",
+       "back": "Attention au plafond !",
+       "backEn": "Mind the ceiling!"
+      },
+      {
+       "fr": "Je suis l'hôtel.",
+       "en": "I am the hotel.",
+       "gag": "hotel",
+       "back": "Alors moi, je suis où ?",
+       "backEn": "Then where am I?"
+      }
+     ]
+    },
+    {
+     "fr": "Pour combien de nuits ?",
+     "en": "For how many nights?",
+     "lines": [
+      {
+       "fr": "Pour mille nuits.",
+       "en": "For a thousand nights.",
+       "gag": "barbe",
+       "back": "Très bien. Avec petit déjeuner ?",
+       "backEn": "Very good. With breakfast?"
+      },
+      {
+       "fr": "Pour deux nuits.",
+       "en": "For two nights.",
+       "ok": true
+      },
+      {
+       "fr": "Pour deux minutes.",
+       "en": "For two minutes.",
+       "gag": "reveil",
+       "back": "Vite ! Au lit !",
+       "backEn": "Quick! Off to bed!"
+      }
+     ]
+    },
+    {
+     "fr": "Voici la clé. C'est la chambre douze.",
+     "en": "Here is the key. It's room twelve.",
+     "lines": [
+      {
+       "fr": "Merci. Je mange la clé.",
+       "en": "Thank you. I'm eating the key.",
+       "gag": "cle",
+       "back": "Ce n'est pas du chocolat !",
+       "backEn": "It isn't chocolate!"
+      },
+      {
+       "fr": "Merci. Où est mon cheval ?",
+       "en": "Thank you. Where is my horse?",
+       "gag": "cheval",
+       "back": "Dans la chambre treize.",
+       "backEn": "In room thirteen."
+      },
+      {
+       "fr": "Merci. C'est à quel étage ?",
+       "en": "Thank you. Which floor is it on?",
+       "ok": true
+      }
+     ]
+    },
+    {
+     "fr": "Au premier étage. Autre chose ?",
+     "en": "On the second floor. Anything else?",
+     "note": "Le premier étage is one floor up, which Americans call the second floor.",
+     "lines": [
+      {
+       "fr": "Oui, un orchestre.",
+       "en": "Yes, an orchestra.",
+       "gag": "orchestre",
+       "back": "À cette heure-ci ?",
+       "backEn": "At this hour?"
+      },
+      {
+       "fr": "Non, merci. Bonne nuit !",
+       "en": "No, thank you. Good night!",
+       "ok": true
+      },
+      {
+       "fr": "Oui, je voudrais la lune.",
+       "en": "Yes, I would like the moon.",
+       "gag": "lune",
+       "back": "Attention, elle est fragile.",
+       "backEn": "Careful, it's fragile."
+      }
+     ]
+    }
+   ],
+   "last": "Bonne nuit, monsieur !",
+   "lastEn": "Good night, sir!"
+  },
+  {
+   "id": "medecin",
+   "title": "J'ai mal à la tête",
+   "titleEn": "I have a headache",
+   "about": "After four plays, Hector sees a doctor.",
+   "partner": "docteure",
+   "set": "cabinet",
+   "scenes": [
+    {
+     "fr": "Bonjour. Quel est le problème ?",
+     "en": "Hello. What is the problem?",
+     "lines": [
+      {
+       "fr": "J'ai deux têtes.",
+       "en": "I have two heads.",
+       "gag": "tetes",
+       "back": "Elles sont très jolies.",
+       "backEn": "They're very pretty."
+      },
+      {
+       "fr": "J'ai mal à la tête.",
+       "en": "I have a headache.",
+       "ok": true
+      },
+      {
+       "fr": "Mon chat est médecin.",
+       "en": "My cat is a doctor.",
+       "gag": "chatdoc",
+       "back": "Bonjour, docteur !",
+       "backEn": "Hello, doctor!"
+      }
+     ]
+    },
+    {
+     "fr": "Depuis quand ?",
+     "en": "Since when?",
+     "lines": [
+      {
+       "fr": "Depuis hier.",
+       "en": "Since yesterday.",
+       "ok": true
+      },
+      {
+       "fr": "Depuis mille ans.",
+       "en": "For a thousand years.",
+       "gag": "barbe",
+       "back": "Vous avez l'air jeune !",
+       "backEn": "You look young!"
+      },
+      {
+       "fr": "Depuis l'éléphant.",
+       "en": "Since the elephant.",
+       "gag": "elephant",
+       "back": "Il est encore là !",
+       "backEn": "He's still here!"
+      }
+     ]
+    },
+    {
+     "fr": "Vous dormez bien ?",
+     "en": "Do you sleep well?",
+     "lines": [
+      {
+       "fr": "Oui, maintenant.",
+       "en": "Yes, right now.",
+       "gag": "dodo",
+       "back": "Chut ! Il dort.",
+       "backEn": "Shh! He's asleep."
+      },
+      {
+       "fr": "Non, je danse.",
+       "en": "No, I dance.",
+       "gag": "danse",
+       "back": "Toute la nuit ? Moi aussi !",
+       "backEn": "All night? Me too!"
+      },
+      {
+       "fr": "Non, je dors mal.",
+       "en": "No, I sleep badly.",
+       "ok": true
+      }
+     ]
+    },
+    {
+     "fr": "Il faut boire de l'eau.",
+     "en": "You need to drink water.",
+     "lines": [
+      {
+       "fr": "D'accord. Je bois la mer.",
+       "en": "All right. I'm drinking the sea.",
+       "gag": "mer",
+       "back": "Un verre, c'est assez !",
+       "backEn": "One glass is enough!"
+      },
+      {
+       "fr": "Merci, maman.",
+       "en": "Thank you, Mom.",
+       "gag": "maman",
+       "back": "De rien, mon chéri.",
+       "backEn": "You're welcome, darling."
+      },
+      {
+       "fr": "D'accord. Merci, docteur.",
+       "en": "All right. Thank you, doctor.",
+       "ok": true
+      }
+     ]
+    }
+   ],
+   "last": "Au revoir. Bon courage !",
+   "lastEn": "Goodbye. Good luck!"
+  }
+ ],
+ "forms": {
+  "dormir": {
+   "compound_past": [
+    "j'ai dormi",
+    "tu as dormi",
+    "il a dormi",
+    "nous avons dormi",
+    "vous avez dormi",
+    "ils ont dormi"
+   ],
+   "present": [
+    "je dors",
+    "tu dors",
+    "il dort",
+    "nous dormons",
+    "vous dormez",
+    "ils dorment"
+   ],
+   "near_future": [
+    "je vais dormir",
+    "tu vas dormir",
+    "il va dormir",
+    "nous allons dormir",
+    "vous allez dormir",
+    "ils vont dormir"
+   ]
+  },
+  "avoir": {
+   "compound_past": [
+    "j'ai eu",
+    "tu as eu",
+    "il a eu",
+    "nous avons eu",
+    "vous avez eu",
+    "ils ont eu"
+   ],
+   "present": [
+    "j'ai",
+    "tu as",
+    "il a",
+    "nous avons",
+    "vous avez",
+    "ils ont"
+   ],
+   "near_future": [
+    "je vais avoir",
+    "tu vas avoir",
+    "il va avoir",
+    "nous allons avoir",
+    "vous allez avoir",
+    "ils vont avoir"
+   ]
+  },
+  "manger": {
+   "compound_past": [
+    "j'ai mangé",
+    "tu as mangé",
+    "il a mangé",
+    "nous avons mangé",
+    "vous avez mangé",
+    "ils ont mangé"
+   ],
+   "present": [
+    "je mange",
+    "tu manges",
+    "il mange",
+    "nous mangeons",
+    "vous mangez",
+    "ils mangent"
+   ],
+   "near_future": [
+    "je vais manger",
+    "tu vas manger",
+    "il va manger",
+    "nous allons manger",
+    "vous allez manger",
+    "ils vont manger"
+   ]
+  },
+  "faire": {
+   "compound_past": [
+    "j'ai fait",
+    "tu as fait",
+    "il a fait",
+    "nous avons fait",
+    "vous avez fait",
+    "ils ont fait"
+   ],
+   "present": [
+    "je fais",
+    "tu fais",
+    "il fait",
+    "nous faisons",
+    "vous faites",
+    "ils font"
+   ],
+   "near_future": [
+    "je vais faire",
+    "tu vas faire",
+    "il va faire",
+    "nous allons faire",
+    "vous allez faire",
+    "ils vont faire"
+   ]
+  },
+  "vouloir": {
+   "compound_past": [
+    "j'ai voulu",
+    "tu as voulu",
+    "il a voulu",
+    "nous avons voulu",
+    "vous avez voulu",
+    "ils ont voulu"
+   ],
+   "present": [
+    "je veux",
+    "tu veux",
+    "il veut",
+    "nous voulons",
+    "vous voulez",
+    "ils veulent"
+   ],
+   "near_future": [
+    "je vais vouloir",
+    "tu vas vouloir",
+    "il va vouloir",
+    "nous allons vouloir",
+    "vous allez vouloir",
+    "ils vont vouloir"
+   ]
+  },
+  "être": {
+   "compound_past": [
+    "j'ai été",
+    "tu as été",
+    "il a été",
+    "nous avons été",
+    "vous avez été",
+    "ils ont été"
+   ],
+   "present": [
+    "je suis",
+    "tu es",
+    "il est",
+    "nous sommes",
+    "vous êtes",
+    "ils sont"
+   ],
+   "near_future": [
+    "je vais être",
+    "tu vas être",
+    "il va être",
+    "nous allons être",
+    "vous allez être",
+    "ils vont être"
+   ]
+  },
+  "aller": {
+   "compound_past": [
+    "je suis allé(e)",
+    "tu es allé(e)",
+    "il est allé / elle est allée",
+    "nous sommes allé(e)s",
+    "vous êtes allé(e)(s)",
+    "ils sont allés / elles sont allées"
+   ],
+   "present": [
+    "je vais",
+    "tu vas",
+    "il va",
+    "nous allons",
+    "vous allez",
+    "ils vont"
+   ],
+   "near_future": [
+    "je vais aller",
+    "tu vas aller",
+    "il va aller",
+    "nous allons aller",
+    "vous allez aller",
+    "ils vont aller"
+   ]
+  },
+  "prendre": {
+   "compound_past": [
+    "j'ai pris",
+    "tu as pris",
+    "il a pris",
+    "nous avons pris",
+    "vous avez pris",
+    "ils ont pris"
+   ],
+   "present": [
+    "je prends",
+    "tu prends",
+    "il prend",
+    "nous prenons",
+    "vous prenez",
+    "ils prennent"
+   ],
+   "near_future": [
+    "je vais prendre",
+    "tu vas prendre",
+    "il va prendre",
+    "nous allons prendre",
+    "vous allez prendre",
+    "ils vont prendre"
+   ]
+  },
+  "parler": {
+   "compound_past": [
+    "j'ai parlé",
+    "tu as parlé",
+    "il a parlé",
+    "nous avons parlé",
+    "vous avez parlé",
+    "ils ont parlé"
+   ],
+   "present": [
+    "je parle",
+    "tu parles",
+    "il parle",
+    "nous parlons",
+    "vous parlez",
+    "ils parlent"
+   ],
+   "near_future": [
+    "je vais parler",
+    "tu vas parler",
+    "il va parler",
+    "nous allons parler",
+    "vous allez parler",
+    "ils vont parler"
+   ]
+  },
+  "chercher": {
+   "compound_past": [
+    "j'ai cherché",
+    "tu as cherché",
+    "il a cherché",
+    "nous avons cherché",
+    "vous avez cherché",
+    "ils ont cherché"
+   ],
+   "present": [
+    "je cherche",
+    "tu cherches",
+    "il cherche",
+    "nous cherchons",
+    "vous cherchez",
+    "ils cherchent"
+   ],
+   "near_future": [
+    "je vais chercher",
+    "tu vas chercher",
+    "il va chercher",
+    "nous allons chercher",
+    "vous allez chercher",
+    "ils vont chercher"
+   ]
+  }
+ }
 } };
