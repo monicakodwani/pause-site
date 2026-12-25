@@ -184,6 +184,7 @@ header{min-height:0;padding:44px max(6vw,18px) 14px;gap:30px}
 #table.board .chap>div:first-child{padding-inline-start:0!important}#table.board .grid{padding-left:0!important}.grid>.gap{inset:-9px 0 auto 0!important}
 .sheet{background:radial-gradient(circle at 50% 42%,#e6d6bb,#d6bd9b 80%,#c8a883);color:#33262a;box-shadow:0 0 80px #e9a35c26}.sheet p{color:#5f473f}
 #table.board .card{box-shadow:0 1px 0 #ffffff14,0 8px 16px -8px #000a}
+.river .chap[data-c=""] p{margin-top:12px}
 </style></head><body>
 <div id="world"><canvas id="land" aria-hidden="true"></canvas><canvas id="water" aria-hidden="true"></canvas>
 <header><div><h1><button id="bookBtn" title="Change the title">Untitled collection</button></h1><p id="by"></p></div>
@@ -357,12 +358,14 @@ function course(W,top,bends,lake,floor){const small=W<=560,hw=small?47:Math.min(
  for(;;th-=.04){let x=0,y=0,lo=0;const n=400;for(let i=0;i<n;i++){const a=-th*Math.cos(Math.PI*(i+.5)/n);x+=Math.sin(a)/n;y+=Math.cos(a)/n;lo=Math.min(lo,x)}
   /* x runs from the middle to the far bank and back, so the full swing is twice that */
   S=span/2/-lo;rise=y*S;if(rise>2*hw+(small?104:128)||th<.8)break}
+ /* with no chapters yet the river is short, so the loose pages stay near */
+ const near=lake&&!bends;if(near)S*=.62;
  const P=[];let x=W/2+span/2,y=top,s=-S/2;const end=bends*S+S/2,put=(w,a)=>P.push({s,x,y,w,a});
  for(;s<=end;s+=STEP){const a=-th*Math.cos(Math.PI*s/S),far=soft((s+S/2)/(S*.95));put(mix(4,hw,far),a);const k=mix(.55,1,far);x+=Math.sin(a)*STEP;y+=Math.cos(a)*STEP*(s<0?k:1)}
  const mouth=y,s1=s;
- if(lake){const L=small?330:430;for(;s<s1+L;s+=STEP){const u=(s-s1)/L;put(hw+(W*1.25-hw)*Math.pow(clamp(u*1.42),3.4),0);x+=(W/2-x)*.03*soft(u*2);y+=STEP}}
+ if(lake){const L=near?(small?250:300):small?330:430;for(;s<s1+L;s+=STEP){const u=(s-s1)/L;put(hw+(W*1.25-hw)*Math.pow(clamp(u*1.42),3.4),0);x+=(W/2-x)*.03*soft(u*2);y+=STEP}}
  else while(y<floor+200){const a=-th*Math.cos(Math.PI*s/S);put(hw,a);x+=Math.sin(a)*STEP;y+=Math.cos(a)*STEP;s+=STEP}
- return{W,top,small,hw,S,rise,P,s2:lake?s1:1e6,s0:-S/2,s1:s-STEP,mouth,lake:lake?s1+(small?250:330):null,shore:y,cap:Math.max(3,Math.floor(S*.9/(small?138:96)))}}
+ return{W,top,small,hw,S,rise,P,s2:lake?s1:1e6,s0:-S/2,s1:s-STEP,mouth,lake:lake?s1+(near?(small?180:215):small?250:330):null,shore:y,cap:Math.max(3,Math.floor(S*.9/(small?138:96)))}}
 const at=(s,f=0,g=R)=>{const i=clamp((s-g.s0)/STEP,0,g.P.length-1.001),j=i|0,u=i-j,a=g.P[j],b=g.P[j+1],w=mix(a.w,b.w,u),t=mix(a.a,b.a,u);return{x:mix(a.x,b.x,u)+Math.cos(t)*w*f,y:mix(a.y,b.y,u)-Math.sin(t)*w*f*.9,w,a:t}};
 
 /* ---- the land, painted once for each shape of the river ---- */
@@ -480,14 +483,16 @@ function moor(order){const to=berth(order);if(!dragging)clearNames(to);let n=0,l
   const s=b.trip&&!b.trip.in?b.trip.now??b.s:b.s,far=was&&(was.r!==g.r||(g.r&&Math.abs(s-g.s)>R.S*.55));
   if(calm.matches||!was){b.trip=null;b.s=g.r?g.s:R.lake;b.f=g.r?g.f:0;b.k=g.r;if(!g.r){b.hx=g.x;b.hy=g.y}b.ox=b.oy=0;continue}
   if(far){const e=g.r?g.s:R.lake,o=b.k<1?R.lake:s;b.trip={s0:o,s1:e,f0:b.k<1?0:b.f,f1:g.r?g.f:0,k0:b.k<1?0:1,k1:g.r,t:clock+n*.16,d:clamp(1.5+Math.abs(e-o)/620,1.9,4.6),hx:b.hx,hy:b.hy};if(b.k<1&&!g.r)b.trip=null;n++;if(!lead)lead=b}}
- moored=true;if(lead&&sail){follow={b:lead,until:clock+lead.trip.d+.4}}sail=false}
-let moored=false,sail=false;
+ moored=true;if(lead&&sail){follow={b:lead,until:clock+lead.trip.d+.4}}sail=false;if(seek)showBoat(to)}
+let moored=false,sail=false,seek=null;
+/* bring the poem that was just added or moved into view */
+function showBoat(to){const g=to.get(seek);seek=null;if(!g||follow)return;const y=g.r?at(g.s,g.f).y:g.y;setTimeout(()=>{if(live()&&!opened&&!dragging&&(y<scrollY+130||y>scrollY+innerHeight-110))scrollTo({top:Math.max(0,y-innerHeight*.55),behavior:calm.matches?'instant':'smooth'})},80)}
 /* keep one element for each poem, so nothing blinks when the order changes */
 function drawBoats(cs){const t=$('table');if(!t.classList.contains('river')){t.className='river';t.innerHTML='';t._h=null;for(const b of boats.values()){b.el=null}t.animate?.({opacity:[0,1]},{duration:calm.matches?0:500})}
  const seenC=new Set;let prev=null;cs.forEach((c,i)=>{seenC.add(c.id);let e=t.querySelector(`.chap[data-c="${CSS.escape(c.id)}"]`);if(!e){e=document.createElement('section');e.className='chap';e.dataset.c=c.id;e.innerHTML='<div></div><div class="grid"></div>'}
-  if(prev?prev.nextElementSibling!==e:t.firstElementChild!==e)prev?prev.after(e):t.prepend(e);prev=e;const n=inChap(c.id).length,h=`<h2 dir="auto">${c.id?`<button id="c-${i}" data-act="menu" aria-expanded="${menu===c.id}">${esc(c.name)}</button>`:esc(c.name)}</h2><p>${n?`${n} ${n===1?'poem':'poems'}${c.id?'':', not on the water yet'}`:c.id?'No boats here yet. Drag one in.':'The shore is clear. Every poem has a chapter.'}</p>${c.id&&menu===c.id?`<div class="menu"><button id="r-${i}" data-act="ren">Rename</button><button id="u-${i}" data-act="up" ${i?'':'disabled'} aria-label="Move chapter ${esc(c.name)} earlier">Earlier</button><button id="d-${i}" data-act="dn" ${i<cs.length-2?'':'disabled'} aria-label="Move chapter ${esc(c.name)} later">Later</button><button id="x-${i}" data-act="del">Remove</button></div>`:''}`;if(e._h!==h){e._h=h;e.firstElementChild.innerHTML=h}
+  if(prev?prev.nextElementSibling!==e:t.firstElementChild!==e)prev?prev.after(e):t.prepend(e);prev=e;const n=inChap(c.id).length,h=`<h2 dir="auto">${c.id?`<button id="c-${i}" data-act="menu" aria-expanded="${menu===c.id}">${esc(c.name)}</button>`:esc(c.name)}</h2><p>${n?`${n} ${n===1?'poem':'poems'}${c.id?'':chaps().length?', not on the water yet':'. Drag one onto the water to start a chapter.'}`:c.id?'No boats here yet. Drag one in.':'The shore is clear. Every poem has a chapter.'}</p>${c.id&&menu===c.id?`<div class="menu"><button id="r-${i}" data-act="ren">Rename</button><button id="u-${i}" data-act="up" ${i?'':'disabled'} aria-label="Move chapter ${esc(c.name)} earlier">Earlier</button><button id="d-${i}" data-act="dn" ${i<cs.length-2?'':'disabled'} aria-label="Move chapter ${esc(c.name)} later">Later</button><button id="x-${i}" data-act="del">Remove</button></div>`:''}`;if(e._h!==h){e._h=h;e.firstElementChild.innerHTML=h}
   const g=e.lastElementChild;let last=null;for(const p of inChap(c.id)){let b=boats.get(p.id);if(!b){b={id:p.id,new:true,ph:Math.random()*6.28,ox:0,oy:0,vx:0,vy:0,lit:0,show:0,z:1,x:0,y:0,vis:null};boats.set(p.id,b)}
-   if(!b.el){b.el=document.createElement('article');b.el.className='card boat';b.el.dataset.id=p.id;b.el.innerHTML=`<span class="halo"></span><button class="open" id="o-${esc(p.id)}"><span class="hull"></span><span class="lab" dir="auto"></span></button>`;b.hull=b.el.querySelector('.hull');b.lab=b.el.querySelector('.lab');b.halo=b.el.firstElementChild;b.halo.style.animationDelay=-b.ph+'s';b.mk=b.vis=b.lv=null}
+   if(!b.el){b.el=document.createElement('article');b.el.className='card boat';b.el.dataset.id=p.id;b.el.innerHTML=`<span class="halo"></span><button class="open" id="o-${esc(p.id)}"><span class="hull"></span><span class="lab" dir="auto"></span></button>`;b.hull=b.el.querySelector('.hull');b.lab=b.el.querySelector('.lab');b.halo=b.el.firstElementChild;b.halo.style.animationDelay=-b.ph+'s';b.mk=b.vis=b.lv=b.so=null}
    if(b.mk!==(p.mark||'open')){b.mk=p.mark||'open';b.hull.innerHTML=boatArt(p);b.lv=null}
    const l=label(p);if(b.lab.textContent!==l)b.lab.textContent=l;const o=b.el.querySelector('.open'),al=`${l}, ${MARK[b.mk]}`;if(o.ariaLabel!==al)o.setAttribute('aria-label',al);picking?o.setAttribute('aria-pressed',sel.has(p.id)):o.removeAttribute('aria-pressed');b.el.classList.toggle('sel',sel.has(p.id));b.el.classList.toggle('dimmed',!match(p));
    if(last?last.nextElementSibling!==b.el:g.firstElementChild!==b.el||b.el.parentNode!==g)last?last.after(b.el):g.prepend(b.el);last=b.el}});
@@ -553,6 +558,7 @@ function setDown(ok){const d=D,b=d.b,id=b.id;clearTimeout(d.hold);D=null;draggin
  const T=b.t,x=b.x,y=b.y;b.trip=null;b.vx=b.vy=0;const wet=ok?T.r:home(S.poems.get(id))===LOOSE?0:1;
  if(wet){let m=1e9;for(const e of R.P){if(e.s<0||e.s>R.lake)continue;const l=(e.x-x)**2+(e.y-y)**2;if(l<m){m=l;b.s=e.s}}b.t={r:1,s:b.s,f:b.f=clamp(b.f,-.4,.4)};b.k=1;const q=spotOf(b);b.ox=x-q.x;b.oy=y-q.y;if(ok){ripple(x,y+12,1);sparkle(x,y-8,8);if(home(S.poems.get(id))===LOOSE)b.flare=1;sail=d.side!=null}}
  else{b.t={r:0,x,y};b.hx=x;b.hy=y;b.k=0;b.s=R.lake;b.f=b.ox=b.oy=0}
+ if(ok&&!chaps().length&&d.to&&y<R.shore-30){render();return askName('New chapter','Chapter name','',v=>{const n=uid();sail=true;commit([{col:'chapters',id:n,set:{name:v,order:1}},{col:'poems',id,patch:{chapter:n,order:1}}],'Sailing to '+v)})}
  if(!ok||!d.to)return render();const p=S.poems.get(id),l=inChap(home(p)),i=l.findIndex(z=>z.id===id);if(d.to.c===home(p)&&d.to.after===(l[i-1]?.id||null))return render();
  place([id],d.to.c,d.to.after,d.to.c===home(p)?'Poem moved':'Moved to '+cname(d.to.c))}
 
@@ -615,7 +621,7 @@ function apply(ops){const back=[];for(const o of ops){const m=S[o.col],was=m.get
   else if(o.set){back.unshift(was?{col:o.col,id:o.id,set:was}:{col:o.col,id:o.id,del:true});m.set(o.id,o.set)}
   else{if(!was)continue;const p={};for(const k in o.patch)p[k]=was[k]??'';back.unshift({col:o.col,id:o.id,patch:p});m.set(o.id,{...was,...o.patch})}
   queue(o)}return back}
-function commit(ops,msg){const back=apply(ops);if(!back.length)return;undo.push(back);if(undo.length>60)undo.shift();render();status();if(msg)toast(msg)}
+function commit(ops,msg){const back=apply(ops);if(!back.length)return;seek=ops.find(o=>o.col==='poems'&&(o.set||o.patch&&('chapter'in o.patch||'order'in o.patch)))?.id||null;undo.push(back);if(undo.length>60)undo.shift();render();status();if(msg)toast(msg)}
 function goBack(){const b=undo.pop();if(b){apply(b);$('toast').hidden=true;render();status()}}
 $('undo').onclick=goBack;$('toast').querySelector('button').onclick=goBack;
 let tt;function toast(m){$('toast').hidden=false;$('toast').querySelector('span').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
@@ -748,7 +754,7 @@ function lift(id,find){const at=()=>$('o-'+id)?.getBoundingClientRect().top,was=
 function put(c,after){const ids=held();top=new Set(ids);hand.clear();place(ids,c,after,ids.length===1?'Moved to '+cname(c):`${ids.length} poems moved to ${cname(c)}`);land(ids)}
 function land(ids){for(const i of ids)document.querySelector(`.card[data-id="${CSS.escape(i)}"]`)?.classList.add('landed');const e=$('o-'+ids[0]);if(!e)return;const r=e.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight-90)scrollBy({top:r.top-innerHeight*.4,behavior:calm.matches?'instant':'smooth'});e.focus({preventScroll:true})}
 $('more').onclick=()=>{const o=$('arrange').querySelector('.bar').classList.toggle('all');$('more').textContent=o?'Less':'More';$('more').setAttribute('aria-expanded',o)};
-$('mover').onclick=()=>{board=!board;menu=null;hand.clear();picking=false;sel.clear();render();shape='';scrollTo({top:board?abs($('arrange')).y:0,behavior:'instant'})};
+$('mover').onclick=()=>{board=!board;if(!board&&!seek)seek=flow()[0]?.id||null;menu=null;hand.clear();picking=false;sel.clear();render();shape='';scrollTo({top:board?abs($('arrange')).y:0,behavior:'instant'})};
 $('back').onclick=()=>{hand.clear();render()};
 $('ends').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='endNew')return newChapter();put(b.dataset.c,last(b.dataset.c,[...hand]))};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hand.size&&!dragging&&!document.querySelector('dialog[open]')){hand.clear();render()}});
