@@ -9,7 +9,7 @@ a:focus-visible{outline:5px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px v
 
 /* The front door: hand-drawn things on a table, in the style of the At Pause homepage. Only this page uses it, so it is easy to change. */
 @font-face{font-family:"Shantell Sans";font-weight:300 800;src:url(fonts/shantell-sans.woff2) format("woff2");font-display:swap}
-.front{--ink:#1b1b1b;background:#ff7a4d;color:var(--ink);font-family:"Shantell Sans",Nunito,sans-serif;overflow:hidden;position:relative}
+.front{--ink:#1b1b1b;background:#ff7a4d;color:var(--ink);font-family:"Shantell Sans",Nunito,sans-serif;position:relative}
 .front header{text-align:center;padding:clamp(18px,3vh,34px) 16px 4px}
 .front h1{font:800 clamp(42px,7vw,76px)/1 "Shantell Sans",sans-serif}.front h1 span{display:inline-block}.front h1 span:nth-child(odd){transform:rotate(-3deg) translateY(2px)}.front h1 span:nth-child(3n){transform:rotate(4deg) translateY(-4px)}
 .front header p{font-size:19px;font-weight:500;margin-top:8px}
