@@ -144,6 +144,7 @@ article > section .note { margin-bottom: 1.3rem; }
 /* ---------- the cats: stamps beside the text, under it on a phone ---------- */
 .about .paper { position: relative; }
 .cat { width: 100%; height: auto; overflow: visible; }
+.cat text { font-weight: 600; font-size: 31px; text-anchor: middle; fill: #5a1410; font-variation-settings: "BNCE" 8, "INFM" 60; }
 .beside { position: absolute; left: calc(100% + 2.6rem); top: 0; width: 19rem; transform: rotate(3deg); }
 .contact .beside { top: auto; bottom: 1rem; transform: rotate(-4deg); }
 .lone { width: min(20rem, 80%); margin-top: 2rem; transform: rotate(-2deg); }
