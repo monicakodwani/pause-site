@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Whole life view</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(hanken-400.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(hanken-500.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(hanken-600.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#dfe5f6,#1d2340);--ink:light-dark(#171c3a,#f0f2ff);--soft:light-dark(#434b75,#bcc5ec);--line:light-dark(#b3bddf,#3d4675);--sheet:light-dark(#ffffff,#2a3159);
+--c0:light-dark(#a82a5c,#e0688f);--c1:light-dark(#c04c22,#ee8a5c);--c2:light-dark(#8a6500,#e3b545);--c3:light-dark(#176a5e,#55b5a3);--c4:light-dark(#3a4fae,#8ea2f2);--b0:#a3275a;--b1:#bd4a20;--b2:#8c6604;--b3:#14695d;--b4:#374ba8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.4 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+header{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{margin:0;font-weight:500;font-size:clamp(28px,8vw,40px);line-height:1.05;letter-spacing:-.025em}
+#mode{flex:none;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#filters{display:flex;gap:20px;padding:0 20px}
+#filters button{min-height:44px;color:var(--soft);border-bottom:2px solid transparent}
+#filters [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#field{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.area{position:absolute;left:20px;font-weight:600;font-size:15px;line-height:18px;pointer-events:none;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg)}
+.it{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;touch-action:none}
+.it i{position:absolute;left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff}
+.it.ready i{outline:2px solid #fff;outline-offset:2.5px}
+.it b{position:absolute;left:10px;font-weight:500;font-size:14px;line-height:18px;white-space:nowrap;color:#fff}
+.it[aria-pressed=true] b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.it.dim{opacity:.18}
+#sheet{background:var(--sheet);padding:14px 20px 8px;min-height:158px}
+#sheet h2{margin:0;font-weight:600;font-size:21px;line-height:1.2}
+#sheet p{margin:3px 0 0;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:4px}
+.acts button{min-height:44px;font-weight:600}
+.acts .go{background:var(--ink);color:var(--sheet);padding:0 18px;border-radius:22px}
+nav{background:var(--sheet);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{min-height:50px;color:var(--soft)}
+nav [aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 2px 0 var(--ink)}
+#list{flex:1;min-height:0;overflow:auto;padding:6px 20px 24px}#list div{columns:300px;column-gap:40px}
+#list section{break-inside:avoid;padding-top:14px}
+#list h2{margin:0 0 2px;font-size:22px;font-weight:500;letter-spacing:-.01em}
+#list button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:36px;text-align:left;align-items:center;border-top:1px solid var(--line)}
+#list time{flex:none;color:var(--soft)}
+#list .ready span::after{content:" ready";font-weight:600;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><h1 id="title">Today</h1><button id="mode">See as a list</button></header>
+<div id="filters" role="group" aria-label="Show"></div>
+<div id="field"><canvas id="cv" aria-hidden="true"></canvas></div>
+<div id="list" hidden></div>
+<div id="sheet" aria-live="polite"></div>
+<nav aria-label="Zoom"></nav>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const AREAS=['People','Home','Trips','Health','Money'];
+// Sample items: area, days from today (fraction = time of day), name, weight, note, ready (something is prepared), length in days
+const RAW=[
+[0,.42,'Reply to Maya',3,'She wrote on Friday. A two-line draft is ready.',1],[0,2.75,'Call Dad',2,'You usually talk midweek.'],[0,4.5,'Thank Lena',1,'For the ride home.'],[0,6.8,'Dinner with Priya',2,'7:15 pm. Nothing to prepare.'],[0,11,'Sam’s birthday',3,'Three gift ideas are ready, all under $40.',1],[0,20.5,'Check in with Jo',1,'Last spoke in November.'],[0,45,'Wedding reply due',2,'It can wait until two weeks before.'],
+[1,.76,'Laundry',2,'About every five days.'],[1,1.7,'Groceries',2,'The usual list plus coffee.'],[1,5.4,'Change the sheets',1,'Every other week.'],[1,9.5,'Fix the kitchen tap',2,'It drips, but nothing is getting worse.'],[1,33,'Renew home insurance',3,'Ends in 33 days. Prices are worth comparing in week three.'],[1,75,'Clear the hall closet',1,'No date. It only sits here so it isn’t in your head.'],
+[2,1.4,'Book the airport train',2,'Friday 7:40 is the one that fits your flight.',1],[2,3.6,'Check passport date',2,'Two minutes. A new one would take weeks.'],[2,8.5,'Buy an adapter',1,'Portugal uses type F plugs.'],[2,16.7,'Pack',3,'A list from your last trip is waiting.'],[2,18.3,'Lisbon',5,'Five nights. Itinerary, budget and clothes live inside.',0,5],[2,60,'Look at summer flights',1,'Too early to matter.'],
+[3,.46,'Dentist',3,'11:00. Leave at 10:35.'],[3,.6,'Walk',1,'Ten minutes, after lunch.'],[3,7.4,'Refill prescription',3,'You have nine days left.'],[3,14.4,'Blood test',2,'8:30 am, no breakfast before.'],[3,40.5,'Eye test',1,'Every two years.'],[3,70,'5 km run',2,'Ten weeks of training fits.'],
+[4,3.5,'Phone bill',2,'$48. Paying on the day is fine.'],[4,4.3,'Rent',4,'Leaves automatically. The balance covers it.'],[4,6.5,'Look at the month',1,'You have $310 free until payday.'],[4,13.5,'Card payment',3,'$220. Set aside already.'],[4,50,'Gather tax papers',3,'Nothing to do until the forms arrive.'],[4,90,'File taxes',4,'Two weeks before the deadline.']];
+let items=RAW.map((r,i)=>({id:i,a:r[0],d:r[1],n:r[2],w:r[3],note:r[4],ready:!!r[5],len:r[6]||0,k:1}));
+const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()),at=d=>new Date(mid.getFullYear(),mid.getMonth(),mid.getDate()+Math.floor(d)),nowD=(now-mid)/864e5;
+const fmt=(d,o)=>at(d).toLocaleDateString('en-US',o);
+const when=d=>{const n=Math.floor(d);return n<0?fmt(d,{month:'short',day:'numeric'}):n===0?'Today':n===1?'Tomorrow':n<7?fmt(d,{weekday:'long'}):fmt(d,{month:'short',day:'numeric'})};
+const Z=[['Day',.29,.67],['Week',-.6,7.4],['Month',-2,32],['Season',-5,97]],MIN=.4,MAX=130;
+let v={a:Z[1][1],s:Z[1][2]},sel=null,filter='all',listing=false,undo=null,raf=0,W=0,H=0;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const field=$('#field'),cv=$('#cv'),cx=cv.getContext('2d');
+AREAS.forEach((n,j)=>{const e=document.createElement('span');e.className='area';e.textContent=n;e.style.color=`var(--c${j})`;field.append(e)});
+const areaEls=[...document.querySelectorAll('.area')];
+items.forEach(t=>{const b=document.createElement('button');b.className='it'+(t.ready?' ready':'');b.innerHTML=`<i></i><b>${esc(t.n)}</b>`;b.setAttribute('aria-label',`${t.n}, ${AREAS[t.a]}, ${when(t.d)}`);b.onclick=()=>{if(moved)return;pick(t)};b.onfocus=()=>{if(b.matches(':focus-visible')&&(t.d<v.a||t.d>v.a+v.s))fly(t.d-v.s/2,v.s)};field.append(b);t.el=b;t.lab=b.lastChild});
+const X=d=>(d-v.a)/v.s*W,AX=26;
+let lane=0;
+const mid_=(j,x)=>AX+j*lane+lane*.6+Math.sin(x/W*3.6+j*1.4+v.a*.1)*lane*.1;
+function half(j,d){const s=Math.max(v.s*.05,.02);let h=0;for(const t of items)if(t.a===j&&t.k>0){const g=d<t.d?t.d-d:d>t.d+t.len?d-t.d-t.len:0;h+=t.k*t.w*Math.exp(-((g/s)**2))}return Math.max(17,lane*.205)+lane*.22*Math.tanh(h/5)}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+let pal=[];
+function colors(){const p=document.createElement('i');document.body.append(p);const get=c=>{p.style.color=c;return getComputedStyle(p).color};pal={c:AREAS.map((_,j)=>get(`var(--b${j})`)),hi:AREAS.map((_,j)=>get(`color-mix(in srgb,var(--b${j}),#ffd9c8 55%)`)),lo:AREAS.map((_,j)=>get(`color-mix(in srgb,var(--b${j}),#12082e 55%)`)),ink:get('var(--ink)'),soft:get('var(--soft)'),line:get('var(--line)')};p.remove()}
+function ticks(){const o=[];if(v.s<2.2){const st=v.s<.9?3:6;for(let h=Math.ceil(v.a*24/st)*st;h/24<v.a+v.s;h+=st){const q=((h%24)+24)%24;o.push([h/24,q===0?fmt(h/24,{weekday:'short'}):q%12===0?'noon':(q%12)+(q<12?' am':' pm')])}}
+else if(v.s<13)for(let d=Math.ceil(v.a);d<v.a+v.s;d++)o.push([d,fmt(d,W/v.s>60?{weekday:'short',day:'numeric'}:{weekday:'short'})]);
+else if(v.s<50){for(let d=Math.ceil(v.a);d<v.a+v.s;d++)if(at(d).getDay()===1)o.push([d,fmt(d,{month:'short',day:'numeric'})])}
+else for(let d=Math.ceil(v.a);d<v.a+v.s;d++)if(at(d).getDate()===1)o.push([d,fmt(d,{month:'long'})]);return o}
+function draw(){
+ const r=devicePixelRatio||1;if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+ cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,W,H);lane=(H-AX)/5;
+ cx.font='500 13px "Hanken Grotesk",system-ui,sans-serif';cx.textBaseline='middle';cx.lineWidth=1;
+ for(const [d,l] of ticks()){const x=X(d);cx.strokeStyle=pal.line;cx.beginPath();cx.moveTo(x,AX);cx.lineTo(x,H);cx.stroke();cx.fillStyle=pal.soft;const w=cx.measureText(l).width;if(x+w<W-4)cx.fillText(l,x+4,13)}
+ const n=Math.ceil(W/5),xs=Array.from({length:n+1},(_,i)=>i*W/n);
+ for(let j=0;j<5;j++){
+  const m=xs.map(x=>mid_(j,x)),h=xs.map(x=>half(j,v.a+x/W*v.s));
+  const band=(p,q,c,al=1)=>{cx.globalAlpha=al;cx.fillStyle=c;cx.beginPath();xs.forEach((x,i)=>cx.lineTo(x,m[i]+h[i]*p(i)));for(let i=n;i>=0;i--)cx.lineTo(xs[i],m[i]+h[i]*q(i));cx.fill();cx.globalAlpha=1};
+  cx.save();cx.translate(0,8);band(()=>-.5,()=>1,pal.lo[j],.16);cx.restore();
+  band(()=>-1,()=>1,pal.c[j]);
+  // cloth, not tube: flat planes with crisp edges that cross as the ribbon turns
+  const w=(k,o)=>i=>Math.max(-1,Math.min(1,Math.sin(xs[i]/W*k+j*1.7+o+v.a*.16)*1.25-.25));
+  band(()=>-1,w(3.1,0),pal.hi[j],.2);band(()=>-1,i=>w(3.1,0)(i)*.55-.45,pal.hi[j],.2);
+  band(w(2.3,2.4),()=>1,pal.lo[j],.24);band(i=>w(2.3,2.4)(i)*.5+.5,()=>1,pal.lo[j],.2);
+ }
+ const x=X(nowD);if(x>0&&x<W){cx.strokeStyle=pal.ink;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x,AX-4);cx.lineTo(x,H);cx.stroke()}
+ areaEls.forEach((e,j)=>e.style.top=AX+j*lane+2+'px');
+ // labels: most important first, two rows if there is room, otherwise the dot alone
+ const rows=1,used=[],fits=t=>filter==='all'||(filter==='ready'?t.ready:t.d<7);
+ for(const t of [...items].sort((p,q)=>(q===sel)-(p===sel)||fits(q)-fits(p)||(q.w+q.ready)-(p.w+p.ready)||p.d-q.d)){
+  const x=X(t.d),vis=t.k>.5&&x>-16&&x<W+16;t.el.hidden=!vis;if(!vis)continue;
+  const y=mid_(t.a,x),hh=half(t.a,t.d);t.el.style.transform=`translate(${x.toFixed(1)}px,${(y-8).toFixed(1)}px)`;
+  t.el.classList.toggle('dim',!fits(t));t.el.setAttribute('aria-pressed',t===sel);t.lw??=t.lab.offsetWidth;
+  const shift=Math.min(0,W-10-(x-6+t.lw)),x0=x-6+shift;let row=-1;
+  for(let q=0;q<rows&&row<0;q++)if(x0>2&&!used.some(u=>u[0]===t.a&&u[1]===q&&x0<u[3]+10&&x0+t.lw>u[2]-10))row=q;
+  if(row<0&&t===sel)row=0;t.lab.style.visibility=row<0||(!fits(t)&&t!==sel)?'hidden':'visible';if(row<0||!fits(t))continue;
+  used.push([t.a,row,x0,x0+t.lw]);t.lab.style.left=10+shift+'px';t.lab.style.top='23px'}
+ const c=v.a+v.s/2;$('#title').textContent=v.s<1.6?(Math.floor(c)===0?'Today':fmt(c,{weekday:'long',day:'numeric'})):v.s<13?(v.a>-2&&v.a<1?'This week':fmt(Math.max(v.a+.5,0),{month:'short',day:'numeric'})+' to '+fmt(v.a+v.s-.5,{month:'short',day:'numeric'})):fmt(v.a+v.s*.08,{month:'short'})+(at(v.a+v.s*.08).getMonth()===at(v.a+v.s*.97).getMonth()?'':' to '+fmt(v.a+v.s*.97,{month:'short'}));
+ let near=0;Z.forEach((z,i)=>{if(Math.abs(Math.log(v.s/z[2]))<Math.abs(Math.log(v.s/Z[near][2])))near=i});[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===near));
+}
+const paint=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!listing)draw()})};
+let anim=0;
+function run(ms,step,end){cancelAnimationFrame(anim);if(calm()){step(1);draw();end?.();return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms);step(1-(1-p)**4);draw();if(p<1)anim=requestAnimationFrame(f);else end?.()};anim=requestAnimationFrame(f)}
+function fly(a,s){const o={...v},c0=o.a+(nowD-o.a)*0;run(700,p=>{v.s=Math.exp(Math.log(o.s)+(Math.log(s)-Math.log(o.s))*p);const f=Math.abs(s-o.s)<1e-6?p:(v.s-o.s)/(s-o.s);v.a=o.a+(a-o.a)*f})}
+const clamp=()=>{v.s=Math.min(MAX,Math.max(MIN,v.s));v.a=Math.min(130-v.s*.5,Math.max(-v.s*.5-8,v.a))};
+
+function sheet(){const e=$('#sheet');
+ if(sel){const t=sel;e.innerHTML=`<h2>${esc(t.n)}</h2><p>${esc(when(t.d))}. ${esc(t.note)}</p><div class="acts"><button class="go" data-a="done">Done</button><button data-a="early">Earlier</button><button data-a="late">Later</button><button data-a="close">Close</button></div>`}
+ else if(undo)e.innerHTML=`<h2>${esc(undo.n)} is done</h2><p>${items.length-1} things left in view.</p><div class="acts"><button class="go" data-a="undo">Undo</button><button data-a="close">Close</button></div>`;
+ else{const r=items.filter(t=>t.ready&&t.k),l=items.filter(t=>t.d>=7&&t.k);e.innerHTML=`<h2>${r.length?r.length+' ready to finish':'Nothing waiting'}</h2><p>${r.length?esc(r.map(t=>t.n).join(', '))+'. ':''}${l.length} more have dates after this week.</p><p style="font-size:14px;margin-top:8px">Sample details. Drag to move, pinch to zoom.</p>`}
+}
+$('#sheet').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;const t=sel;
+ if(a==='done'){undo=t;sel=null;sheet();fade(t,0);filters();list()}
+ else if(a==='undo'){const u=undo;undo=null;sel=u;fade(u,1);sheet();filters();list()}
+ else if(a==='close'){sel=undo=null;sheet();paint()}
+ else{const o=t.d,to=Math.max(o%1,o+(a==='late'?1:-1));t.el.setAttribute('aria-label',`${t.n}, ${AREAS[t.a]}, ${when(to)}`);run(450,p=>{t.d=o+(to-o)*p},()=>{t.d=to;sheet();filters();list();$(`#sheet [data-a=${a}]`)?.focus({preventScroll:true})})}};
+function fade(t,k){const o=t.k;run(500,p=>{t.k=o+(k-o)*p},()=>{t.k=k;sheetCount()})}
+function sheetCount(){if(undo&&!sel)$('#sheet p').textContent=items.filter(t=>t.k).length+' things left in view.'}
+function pick(t){sel=t;undo=null;sheet();if(listing)return;const x=X(t.d);if(x<30||x>W-30)fly(t.d-v.s/2,v.s);else paint()}
+function filters(){const live=items.filter(t=>t.k&&t!==undo),c={all:live.length,week:live.filter(t=>t.d<7).length,ready:live.filter(t=>t.ready).length};
+ $('#filters').innerHTML=[['all','Everything'],['week','Next 7 days'],['ready','Ready']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l} ${c[k]}</button>`).join('')}
+$('#filters').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;filters();$(`[data-f=${filter}]`).focus({preventScroll:true});list();paint()};
+function list(){$('#list').innerHTML='<div>'+AREAS.map((n,j)=>{const r=items.filter(t=>t.a===j&&t.k&&t!==undo&&(filter==='all'||(filter==='ready'?t.ready:t.d<7))).sort((p,q)=>p.d-q.d);return r.length?`<section><h2 style="color:var(--c${j})">${n}</h2>${r.map(t=>`<button data-i="${t.id}" class="${t.ready?'ready':''}"><span>${esc(t.n)}</span><time>${esc(when(t.d))}</time></button>`).join('')}</section>`:''}).join('')+'</div>'}
+$('#list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)pick(items[+b.dataset.i])};
+$('#mode').onclick=()=>{listing=!listing;$('#list').hidden=!listing;field.hidden=listing;$('nav').hidden=listing;$('#mode').textContent=listing?'See as ribbons':'See as a list';if(listing){list();$('#title').textContent='Everything'}else{size()}};
+$('nav').innerHTML=Z.map(z=>`<button>${z[0]}</button>`).join('');
+[...$('nav').children].forEach((b,i)=>b.onclick=()=>fly(Z[i][1],Z[i][2]));
+
+// drag, pinch and wheel
+const pts=new Map();let moved=false,start=null;
+const grab=()=>{const p=[...pts.values()];start={v:{...v},c:p.reduce((s,q)=>s+q.x,0)/p.length,g:p.length>1?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}};
+field.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);if(!pts.size)moved=false;pts.set(e.pointerId,{x:e.clientX-field.getBoundingClientRect().left,y:e.clientY});grab()});
+addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX-field.getBoundingClientRect().left,y:e.clientY});const p=[...pts.values()],c=p.reduce((s,q)=>s+q.x,0)/p.length,g=p.length>1?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0;
+ if(!moved&&Math.abs(c-start.c)<6&&Math.abs(g-start.g)<6)return;moved=true;const f=start.v.a+start.c/W*start.v.s;v.s=start.g&&g?start.v.s*start.g/g:start.v.s;v.s=Math.min(MAX,Math.max(MIN,v.s));v.a=f-c/W*v.s;clamp();paint()});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(pts.delete(e.pointerId)&&pts.size)grab()});
+field.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const x=e.clientX-field.getBoundingClientRect().left;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))v.a+=e.deltaX/W*v.s;else{const f=v.a+x/W*v.s;v.s=Math.min(MAX,Math.max(MIN,v.s*Math.exp(e.deltaY*.0025)));v.a=f-x/W*v.s}clamp();paint()},{passive:false});
+function size(){W=field.clientWidth;H=field.clientHeight;if(W&&H)draw()}
+const ro=new ResizeObserver(size);
+colors();filters();sheet();ro.observe(field);
+document.fonts?.ready.then(()=>{items.forEach(t=>delete t.lw);paint()});
+const mo=new MutationObserver(()=>{colors();paint()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colors();paint()});
+}
+</script>
+</body>
+</html>
